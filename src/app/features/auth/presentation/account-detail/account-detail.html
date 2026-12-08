@@ -1,0 +1,36 @@
+<div class="detail">
+    <a routerLink="/admin/contas" class="detail__back">← Voltar às contas</a>
+
+    @if (account(); as acc) {
+        <pz-panel [heading]="acc.loginIdentifier">
+            <dl class="detail__fields">
+                <dt>Papéis</dt>
+                <dd>{{ rolesLabel() }}</dd>
+                <dt>Status</dt>
+                <dd>{{ acc.status }}</dd>
+                <dt>Criada em</dt>
+                <dd>{{ acc.createdAt | date: 'short' }}</dd>
+                <dt>Atualizada em</dt>
+                <dd>{{ acc.updatedAt | date: 'short' }}</dd>
+            </dl>
+
+            @if (error()) {
+                <p class="detail__error" role="alert">{{ error() }}</p>
+            }
+
+            <div class="detail__actions">
+                @if (isActive()) {
+                    <pz-button variant="outline" [loading]="working()" (click)="onDeactivate()">
+                        Desativar
+                    </pz-button>
+                } @else {
+                    <pz-button [loading]="working()" (click)="onReactivate()">Reativar</pz-button>
+                }
+            </div>
+        </pz-panel>
+    } @else if (error()) {
+        <p class="detail__error" role="alert">{{ error() }}</p>
+    } @else {
+        <p class="pz-small">Carregando…</p>
+    }
+</div>

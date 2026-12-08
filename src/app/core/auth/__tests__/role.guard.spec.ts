@@ -9,7 +9,8 @@ function runGuard(guard: CanActivateFn): boolean | UrlTree {
     return TestBed.runInInjectionContext(
         () =>
             guard({} as ActivatedRouteSnapshot, { url: '/admin' } as RouterStateSnapshot) as
-                boolean | UrlTree,
+                | boolean
+                | UrlTree,
     );
 }
 
@@ -24,20 +25,20 @@ describe('requireRoles (guard por papel)', () => {
         router = TestBed.inject(Router);
     });
 
-    it('sem sessão → redireciona ao acesso', () => {
+    it('sem sessão → redireciona ao acesso preservando o returnUrl', () => {
         const result = runGuard(requireRoles(Role.ADMINISTRADOR));
 
         expect(result).toBeInstanceOf(UrlTree);
-        expect(router.serializeUrl(result as UrlTree)).toBe('/acesso');
+        expect(router.serializeUrl(result as UrlTree)).toBe('/acesso?returnUrl=%2Fadmin');
     });
 
-    it('autenticado sem o papel exigido → volta ao início', () => {
+    it('autenticado sem o papel exigido → superfície não autorizado', () => {
         session.start('token', { subject: 'u1', roles: [Role.CLIENTE] });
 
         const result = runGuard(requireRoles(Role.ADMINISTRADOR, Role.GERENTE));
 
         expect(result).toBeInstanceOf(UrlTree);
-        expect(router.serializeUrl(result as UrlTree)).toBe('/');
+        expect(router.serializeUrl(result as UrlTree)).toBe('/nao-autorizado');
     });
 
     it('autenticado com o papel exigido → libera', () => {

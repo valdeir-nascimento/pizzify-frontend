@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { LoadingService } from '@core/http/loading-service';
+import { SessionStore } from '@core/auth/session-store';
+import { ACCESS_ROUTE } from '@core/auth/auth-routes';
 import { PzNav, PzNavItem } from '../nav/pz-nav';
 import { PzToast } from '../toast/pz-toast';
 import { ThemeService } from '../theme/theme-service';
@@ -8,7 +10,7 @@ import { ThemeService } from '../theme/theme-service';
 /**
  * Cromo comum das superfícies: cabeçalho (marca + navegação + alternância de tema),
  * barra de carregamento global, área de conteúdo projetada e pilha de toasts.
- * Preserva o tema entre superfícies (estado global em `ThemeService`).
+ * Reflete a sessão (portador atual + sair) e preserva o tema entre superfícies.
  */
 @Component({
     selector: 'pz-app-shell',
@@ -24,4 +26,11 @@ export class PzAppShell {
 
     readonly loading = inject(LoadingService);
     readonly theme = inject(ThemeService);
+    readonly session = inject(SessionStore);
+    private readonly router = inject(Router);
+
+    logout(): void {
+        this.session.clear();
+        void this.router.navigate([ACCESS_ROUTE]);
+    }
 }

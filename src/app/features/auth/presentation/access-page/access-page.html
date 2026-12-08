@@ -1,0 +1,32 @@
+<div class="access">
+    <pz-panel heading="Acesso">
+        <div class="access__tabs" role="tablist" aria-label="Acesso">
+            <button
+                type="button"
+                role="tab"
+                class="access__tab"
+                [class.access__tab--active]="tab() === 'login'"
+                [attr.aria-selected]="tab() === 'login'"
+                (click)="select('login')"
+            >
+                Entrar
+            </button>
+            <button
+                type="button"
+                role="tab"
+                class="access__tab"
+                [class.access__tab--active]="tab() === 'registro'"
+                [attr.aria-selected]="tab() === 'registro'"
+                (click)="select('registro')"
+            >
+                Criar conta
+            </button>
+        </div>
+
+        @if (tab() === 'login') {
+            <pz-login-form />
+        } @else {
+            <pz-register-form />
+        }
+    </pz-panel>
+</div>

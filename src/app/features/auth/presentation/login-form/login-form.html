@@ -1,0 +1,24 @@
+<form class="auth-form" (submit)="onSubmit($event)" novalidate>
+    <pz-input
+        label="E-mail"
+        type="email"
+        autoComplete="email"
+        [(value)]="email"
+        [error]="emailError()"
+    />
+    <pz-input
+        label="Senha"
+        type="password"
+        autoComplete="current-password"
+        [(value)]="password"
+        [error]="passwordError()"
+    />
+
+    @if (generalError()) {
+        <p class="auth-form__error" role="alert">{{ generalError() }}</p>
+    }
+
+    <div class="auth-form__actions">
+        <pz-button type="submit" [loading]="submitting()">Entrar</pz-button>
+    </div>
+</form>

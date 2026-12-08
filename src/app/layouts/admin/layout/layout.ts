@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Role } from '@core/auth/role';
+import { SessionStore } from '@core/auth/session-store';
 import { PzAppShell } from '@shared/ui/app-shell/pz-app-shell';
 import { PzNavItem } from '@shared/ui/nav/pz-nav';
 
@@ -10,5 +12,14 @@ import { PzNavItem } from '@shared/ui/nav/pz-nav';
     templateUrl: './layout.html',
 })
 export class AdminLayout {
-    readonly nav: readonly PzNavItem[] = [{ label: 'Visão geral', path: '/admin', exact: true }];
+    private readonly session = inject(SessionStore);
+
+    // Navegação ciente do papel: "Contas" só aparece para o ADMINISTRADOR.
+    readonly nav = computed<readonly PzNavItem[]>(() => {
+        const items: PzNavItem[] = [{ label: 'Visão geral', path: '/admin', exact: true }];
+        if (this.session.hasRole(Role.ADMINISTRADOR)) {
+            items.push({ label: 'Contas', path: '/admin/contas' });
+        }
+        return items;
+    });
 }

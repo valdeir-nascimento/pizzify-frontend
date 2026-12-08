@@ -42,8 +42,17 @@ quando violadas.
 ### Superfícies e rotas
 
 - `/` — Cliente (loja) · `/admin` — Painel (equipe/admin, guard por papel) · `/entregador` — Entregador
+- `/acesso` — login e auto-registro (público) · `/nao-autorizado` — papel insuficiente.
 - Carregamento **lazy** por superfície/domínio; rota inválida → not-found dentro do layout.
 - `/ui-kit` — vitrine do design system (dev).
+
+### Autenticação e acesso (feature 027)
+
+- Consome o backend 013 (`identity`): login/auto-registro públicos e gestão de contas (`/admin/contas`,
+  só-ADMINISTRADOR). Ativa a camada de auth da 014 com dados reais.
+- Sessão por token opaco + papéis (sem decodificar JWT), persistida em `localStorage`; logout é local.
+- `requireRoles` desvia ao `/acesso` com `returnUrl` quando não há sessão; 401/403 tratados no
+  `errorInterceptor`. Papéis do backend (inglês) são traduzidos por ACL de borda (`role-codec`).
 
 ## Configuração por ambiente (sem recompilar)
 

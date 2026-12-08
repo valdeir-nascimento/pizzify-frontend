@@ -35,10 +35,10 @@ test.describe('Shell e superfícies', () => {
   });
 
   test('a superfície do Painel exige sessão com papel de equipe', async ({ page }) => {
-    // Sem sessão: o conteúdo do painel NÃO aparece (o guard bloqueia e cai no not-found).
+    // Sem sessão: o guard desvia ao acesso preservando o destino pretendido (returnUrl).
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Visão geral' })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible();
+    await expect(page).toHaveURL(/\/acesso\?returnUrl=%2Fadmin/);
 
     // Com sessão de administrador (semeada no localStorage da origem): o painel abre.
     await page.evaluate(() => {

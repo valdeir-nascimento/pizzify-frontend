@@ -1,0 +1,43 @@
+.provision {
+    max-width: 480px;
+    margin: var(--pz-space-6) auto;
+    padding: 0 var(--pz-space-4);
+}
+
+.provision__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-4);
+}
+
+.provision__roles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-2);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 20%, transparent);
+    border-radius: var(--pz-radius-md);
+    padding: var(--pz-space-3) var(--pz-space-4);
+}
+
+.provision__roles legend {
+    font: var(--pz-text-label);
+    padding: 0 var(--pz-space-2);
+}
+
+.provision__role {
+    display: flex;
+    align-items: center;
+    gap: var(--pz-space-2);
+    font: var(--pz-text-body);
+}
+
+.provision__error {
+    margin: 0;
+    color: var(--pz-danger);
+    font: var(--pz-text-small);
+}
+
+.provision__actions {
+    display: flex;
+    justify-content: flex-end;
+}

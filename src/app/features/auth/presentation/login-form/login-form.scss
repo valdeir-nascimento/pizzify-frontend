@@ -1,0 +1,16 @@
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-4);
+}
+
+.auth-form__error {
+    margin: 0;
+    color: var(--pz-danger);
+    font: var(--pz-text-small);
+}
+
+.auth-form__actions {
+    display: flex;
+    justify-content: flex-end;
+}

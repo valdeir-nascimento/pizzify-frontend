@@ -1,0 +1,47 @@
+<div class="accounts">
+    <header class="accounts__head">
+        <h1 class="pz-title-2">Contas de acesso</h1>
+        <a routerLink="nova"><pz-button>Nova conta</pz-button></a>
+    </header>
+
+    <pz-panel heading="Contas">
+        <div class="accounts__filters">
+            <label class="accounts__filter">
+                Papel
+                <select (change)="onRoleFilter($any($event.target).value)">
+                    <option value="">Todos</option>
+                    @for (role of roles; track role) {
+                        <option [value]="role">{{ role }}</option>
+                    }
+                </select>
+            </label>
+            <label class="accounts__filter">
+                Status
+                <select (change)="onStatusFilter($any($event.target).value)">
+                    <option value="">Todos</option>
+                    @for (status of statuses; track status) {
+                        <option [value]="status">{{ status }}</option>
+                    }
+                </select>
+            </label>
+        </div>
+
+        @if (loading()) {
+            <p class="pz-small">Carregando…</p>
+        } @else if (accounts().length === 0) {
+            <p class="pz-small">Nenhuma conta encontrada.</p>
+        } @else {
+            <ul class="accounts__list">
+                @for (account of accounts(); track account.id) {
+                    <li class="accounts__item">
+                        <a [routerLink]="[account.id]" class="accounts__link">
+                            <span class="accounts__email">{{ account.loginIdentifier }}</span>
+                            <span class="accounts__roles">{{ rolesLabel(account) }}</span>
+                            <span class="accounts__status">{{ account.status }}</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+    </pz-panel>
+</div>

@@ -1,0 +1,46 @@
+<div class="provision">
+    <pz-panel heading="Provisionar conta">
+        <form class="provision__form" (submit)="onSubmit($event)" novalidate>
+            <pz-input
+                label="E-mail"
+                type="email"
+                autoComplete="off"
+                [(value)]="email"
+                [error]="emailError()"
+            />
+            <pz-input
+                label="Senha inicial"
+                type="password"
+                autoComplete="new-password"
+                hint="A senha deve ter ao menos 8 caracteres."
+                [(value)]="password"
+                [error]="passwordError()"
+            />
+
+            <fieldset class="provision__roles">
+                <legend>Papéis</legend>
+                @for (role of provisionableRoles; track role) {
+                    <label class="provision__role">
+                        <input
+                            type="checkbox"
+                            [checked]="isSelected(role)"
+                            (change)="toggleRole(role)"
+                        />
+                        {{ role }}
+                    </label>
+                }
+                @if (rolesError()) {
+                    <span class="provision__error" role="alert">{{ rolesError() }}</span>
+                }
+            </fieldset>
+
+            @if (generalError()) {
+                <p class="provision__error" role="alert">{{ generalError() }}</p>
+            }
+
+            <div class="provision__actions">
+                <pz-button type="submit" [loading]="submitting()">Provisionar</pz-button>
+            </div>
+        </form>
+    </pz-panel>
+</div>

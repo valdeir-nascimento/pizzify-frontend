@@ -22,6 +22,13 @@ export const routes: Routes = [
                 loadComponent: () => import('@layouts/admin/home/home').then((m) => m.AdminHome),
             },
             {
+                // Gestão de contas: exclusiva do ADMINISTRADOR (mais restrita que a superfície).
+                path: 'contas',
+                canActivate: [requireRoles(Role.ADMINISTRADOR)],
+                loadChildren: () =>
+                    import('@features/auth/auth.routes').then((m) => m.authAccountsRoutes),
+            },
+            {
                 path: '**',
                 loadComponent: () =>
                     import('@shared/ui/not-found/not-found').then((m) => m.NotFound),
@@ -47,6 +54,17 @@ export const routes: Routes = [
                     import('@shared/ui/not-found/not-found').then((m) => m.NotFound),
             },
         ],
+    },
+    // Acesso público (login + autorregistro). Fora das superfícies e ANTES da raiz do
+    // cliente, para não cair no curinga/not-found do layout do cliente.
+    {
+        path: 'acesso',
+        loadChildren: () => import('@features/auth/auth.routes').then((m) => m.authAccessRoutes),
+    },
+    {
+        path: 'nao-autorizado',
+        loadComponent: () =>
+            import('@shared/ui/not-authorized/not-authorized').then((m) => m.NotAuthorized),
     },
     // Superfície do Cliente (loja) — raiz. Vem por último: casa '' e tudo que não for
     // /admin ou /entregador; o curinga interno cai no not-found dentro do layout do cliente.

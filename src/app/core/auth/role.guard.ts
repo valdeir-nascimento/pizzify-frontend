@@ -1,26 +1,28 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router, UrlTree } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { SessionStore } from './session-store';
 import { Role } from './role';
-import { ACCESS_ROUTE, HOME_ROUTE } from './auth-routes';
+import { ACCESS_ROUTE, NOT_AUTHORIZED_ROUTE, RETURN_URL_PARAM } from './auth-routes';
 
 /**
  * Guard funcional por papel (coarse, espelha a autorização da 013):
- * - sem sessão → encaminha ao acesso;
- * - sessão sem papel exigido → volta à superfície do cliente;
+ * - sem sessão → encaminha ao acesso preservando o destino pretendido (returnUrl);
+ * - sessão sem o papel exigido → superfície "não autorizado";
  * - caso contrário, libera.
  */
 export function requireRoles(...roles: readonly Role[]): CanActivateFn {
-    return (): boolean | UrlTree => {
+    return (_route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree => {
         const session = inject(SessionStore);
         const router = inject(Router);
 
         if (!session.isAuthenticated()) {
-            return router.createUrlTree([ACCESS_ROUTE]);
+            return router.createUrlTree([ACCESS_ROUTE], {
+                queryParams: { [RETURN_URL_PARAM]: state.url },
+            });
         }
         if (session.hasAnyRole(roles)) {
             return true;
         }
-        return router.createUrlTree([HOME_ROUTE]);
+        return router.createUrlTree([NOT_AUTHORIZED_ROUTE]);
     };
 }

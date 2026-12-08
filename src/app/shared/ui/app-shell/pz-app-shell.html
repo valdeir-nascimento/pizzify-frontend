@@ -18,6 +18,14 @@
         >
             {{ theme.mode() === 'dark' ? '☀' : '☾' }}
         </button>
+        @if (session.isAuthenticated()) {
+            <span class="shell__user" title="Portador autenticado">
+                {{ session.principal()?.displayName }}
+            </span>
+            <button class="shell__logout" type="button" (click)="logout()">Sair</button>
+        } @else {
+            <a class="shell__login" routerLink="/acesso">Entrar</a>
+        }
     </header>
     <main class="shell__main"><ng-content /></main>
     <pz-toast />

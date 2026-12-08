@@ -15,7 +15,53 @@
         "loading": "Carregando…"
     },
     "nav": {
-        "home": "Início"
+        "home": "Início",
+        "contas": "Contas",
+        "sair": "Sair"
+    },
+    "auth": {
+        "acesso": {
+            "titulo": "Acesso",
+            "abaLogin": "Entrar",
+            "abaRegistro": "Criar conta"
+        },
+        "login": {
+            "titulo": "Entrar",
+            "email": "E-mail",
+            "senha": "Senha",
+            "entrar": "Entrar",
+            "credencialInvalida": "Credencial inválida. Verifique o e-mail e a senha."
+        },
+        "registro": {
+            "titulo": "Criar conta",
+            "email": "E-mail",
+            "senha": "Senha",
+            "criar": "Criar conta",
+            "dica": "A senha deve ter ao menos 8 caracteres."
+        },
+        "contas": {
+            "titulo": "Contas de acesso",
+            "nova": "Nova conta",
+            "filtroPapel": "Papel",
+            "filtroStatus": "Status",
+            "todos": "Todos",
+            "vazio": "Nenhuma conta encontrada.",
+            "provisionar": "Provisionar",
+            "papeis": "Papéis",
+            "senhaInicial": "Senha inicial",
+            "desativar": "Desativar",
+            "reativar": "Reativar",
+            "status": {
+                "ATIVA": "Ativa",
+                "INATIVA": "Inativa"
+            }
+        },
+        "naoAutorizado": "Acesso não autorizado para o seu perfil.",
+        "erros": {
+            "emailDuplicado": "Este e-mail já está cadastrado.",
+            "semPapel": "Selecione ao menos um papel.",
+            "naoEncontrada": "Conta não encontrada."
+        }
     },
     "notFound": {
         "title": "Página não encontrada",

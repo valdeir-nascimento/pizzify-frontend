@@ -1,0 +1,28 @@
+.access {
+    max-width: 420px;
+    margin: var(--pz-space-10) auto;
+    padding: 0 var(--pz-space-4);
+}
+
+.access__tabs {
+    display: flex;
+    gap: var(--pz-space-2);
+    margin-bottom: var(--pz-space-6);
+    border-bottom: 1px solid color-mix(in srgb, var(--pz-text-muted) 15%, transparent);
+}
+
+.access__tab {
+    flex: 1;
+    padding: var(--pz-space-3) var(--pz-space-4);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--pz-text-muted);
+    font: var(--pz-text-label);
+    cursor: pointer;
+}
+
+.access__tab--active {
+    color: var(--pz-brand);
+    border-bottom-color: var(--pz-brand);
+}
