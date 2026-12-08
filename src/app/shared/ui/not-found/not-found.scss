@@ -1,0 +1,14 @@
+.nf {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pz-space-3);
+    text-align: center;
+    padding: var(--pz-space-8) var(--pz-space-5);
+}
+
+a {
+    text-decoration: none;
+}

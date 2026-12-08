@@ -1,0 +1,21 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "color-no-hex": true,
+    "value-keyword-case": null,
+    "scss/dollar-variable-pattern": null,
+    "selector-class-pattern": null,
+    "custom-property-pattern": null,
+    "no-descending-specificity": null,
+    "declaration-empty-line-before": null
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/tokens.scss"],
+      "rules": {
+        "color-no-hex": null
+      }
+    }
+  ],
+  "ignoreFiles": ["dist/**", ".angular/**", "coverage/**", "node_modules/**"]
+}

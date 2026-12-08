@@ -1,0 +1,10 @@
+<span class="pz-stat__label">{{ label() }}</span>
+<strong class="pz-stat__value">{{ value() }}</strong>
+<div class="pz-stat__foot">
+    @if (delta() !== null) {
+        <span class="pz-stat__delta" [class]="'pz-stat__delta--' + tone()">{{ delta() }}</span>
+    }
+    @if (hint()) {
+        <span class="pz-stat__hint">{{ hint() }}</span>
+    }
+</div>

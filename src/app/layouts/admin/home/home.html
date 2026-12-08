@@ -1,0 +1,15 @@
+<section class="admin">
+    <h1 class="pz-title-1">Visão geral</h1>
+    <div class="admin__grid">
+        <pz-stat-card label="Pedidos hoje" [value]="128" [delta]="12" hint="vs. ontem" />
+        <pz-stat-card label="Faturamento" value="R$ 4.320" [delta]="8" hint="vs. ontem" />
+        <pz-stat-card
+            label="Tempo médio"
+            value="18 min"
+            [delta]="-5"
+            [inverse]="true"
+            hint="queda é boa"
+        />
+        <pz-stat-card label="Cancelamentos" [value]="3" [delta]="-1" [inverse]="true" />
+    </div>
+</section>

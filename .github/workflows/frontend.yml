@@ -1,0 +1,39 @@
+name: frontend
+
+on:
+  push:
+    branches: [main, '014-frontend-foundation']
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint + fronteiras (ESLint/Sheriff) + Stylelint
+        run: npm run lint
+      - name: Prova negativa de fronteira
+        run: npm run verify:boundaries
+      - name: Testes unitários e de componente
+        run: npm run test:ci
+      - name: Build de produção (budgets)
+        run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Instala navegadores do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: E2E (Playwright)
+        run: npm run e2e

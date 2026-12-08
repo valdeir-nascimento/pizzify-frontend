@@ -24,16 +24,28 @@ export function notificationFromError(status: number, body: unknown): Notificati
 function errorFromStatus(status: number): NotificationError {
     switch (status) {
         case 401:
-            return NotificationError.of('auth.unauthenticated','Sua sessão expirou. Entre novamente.',);
+            return NotificationError.of(
+                'auth.unauthenticated',
+                'Sua sessão expirou. Entre novamente.',
+            );
         case 403:
             return NotificationError.of('auth.forbidden', 'Você não tem permissão para esta ação.');
         case 404:
             return NotificationError.of('resource.notFound', 'Recurso não encontrado.');
         case 0:
-            return NotificationError.of('network.unavailable','Não foi possível conectar ao servidor.',);
+            return NotificationError.of(
+                'network.unavailable',
+                'Não foi possível conectar ao servidor.',
+            );
         default:
             return status >= 500
-                ? NotificationError.of('server.error','Ocorreu um erro no servidor. Tente novamente.',)
-                : NotificationError.of('request.invalid','Não foi possível concluir a solicitação.',);
+                ? NotificationError.of(
+                      'server.error',
+                      'Ocorreu um erro no servidor. Tente novamente.',
+                  )
+                : NotificationError.of(
+                      'request.invalid',
+                      'Não foi possível concluir a solicitação.',
+                  );
     }
 }

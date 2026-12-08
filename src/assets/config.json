@@ -1,6 +1,6 @@
 {
-  "apiBaseUrl": "http://localhost:8080",
-  "environmentName": "dev",
-  "requestTimeoutMs": 30000,
-  "featureFlags": {}
+    "apiBaseUrl": "http://localhost:8080",
+    "environmentName": "dev",
+    "requestTimeoutMs": 30000,
+    "featureFlags": {}
 }

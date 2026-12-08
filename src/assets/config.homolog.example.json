@@ -1,0 +1,6 @@
+{
+    "apiBaseUrl": "https://api.homolog.pizzify.example.com",
+    "environmentName": "homolog",
+    "requestTimeoutMs": 30000,
+    "featureFlags": {}
+}

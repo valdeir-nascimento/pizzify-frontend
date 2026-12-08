@@ -1,0 +1,7 @@
+@if (heading()) {
+    <header class="pz-panel__head">
+        <h2 class="pz-panel__title">{{ heading() }}</h2>
+        <div class="pz-panel__actions"><ng-content select="[slot=actions]" /></div>
+    </header>
+}
+<div class="pz-panel__body"><ng-content /></div>

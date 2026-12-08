@@ -1,59 +1,65 @@
-# PizzifyFrontend
+# pizzify-frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Frontend do Pizzify — **Angular 22** (standalone, signals, zoneless) com **Clean Architecture por
+feature**, espelhando a disciplina do `pizzify-backend`. Esta é a **base arquitetural** (feature
+014): shared kernel, design system, camada HTTP, shell com 3 superfícies e um domínio-exemplo que
+serve de molde para os domínios 015–027.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- Angular 22 + Angular Material 3 (tematização por tokens)
+- Sheriff (`@softarc/sheriff`) — fronteiras de módulo (equivalente ao ArchUnit)
+- Transloco — i18n pt-BR em runtime
+- Vitest + Testing Library + Playwright — testes nos 3 níveis; MSW para simular a API
 
-```bash
-ng serve
+## Scripts
+
+| Script | Finalidade |
+|---|---|
+| `npm start` | Dev server (lê `src/assets/config.json`) |
+| `npm run build` | Build de produção |
+| `npm test` | Unitário + componente (Vitest / Testing Library) |
+| `npm run test:ct` | Idem, sem watch (componentes incluídos) |
+| `npm run e2e` | E2E (Playwright) |
+| `npm run lint` | ESLint + **Sheriff** (fronteiras) + Stylelint |
+| `npm run verify:boundaries` | Prova que o lint barra um import proibido no domínio |
+
+## Arquitetura
+
+```text
+src/app/
+├── core/        # singletons (config, http, result, auth, i18n, error) — não dependem de features
+├── shared/ui/   # design system / UI kit (pz-button, pz-input, pz-card, pz-toast, pz-nav…)
+├── layouts/     # layouts por superfície (Cliente, Painel, Entregador)
+└── features/    # domínios (015–027), um diretório por domínio; _example é o molde
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Dependências apontam ao domínio: `presentation → application → domain`;
+`infrastructure → application (ports)`; `core/` e `shared/` são transversais e **não** dependem de
+`features/`. As regras vivem em [`sheriff.config.ts`](./sheriff.config.ts) e quebram o `lint`/CI
+quando violadas.
 
-## Code scaffolding
+### Superfícies e rotas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- `/` — Cliente (loja) · `/admin` — Painel (equipe/admin, guard por papel) · `/entregador` — Entregador
+- Carregamento **lazy** por superfície/domínio; rota inválida → not-found dentro do layout.
+- `/ui-kit` — vitrine do design system (dev).
 
-```bash
-ng generate component component-name
-```
+## Configuração por ambiente (sem recompilar)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+`src/assets/config.json` é lido no bootstrap e exposto como `AppConfig` (injetável, somente leitura).
+Troque o arquivo no deploy por ambiente (veja `config.prod.example.json` / `config.homolog.example.json`)
+para mudar `apiBaseUrl` **sem rebuild**. Flags de build ficam em `src/environments/`.
 
-```bash
-ng generate --help
-```
+## Como adicionar um domínio
 
-## Building
+Siga o molde em [`docs/feature-template.md`](./docs/feature-template.md) e o
+[`features/_example/`](./src/app/features/_example/). Resumo: crie as 4 camadas + a raiz de
+composição `<dominio>.routes.ts` (vincula porta→adapter), registre a rota lazy na superfície certa e
+cubra com testes nos 3 níveis.
 
-To build the project run:
+## Tema e tokens
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Fonte única da aparência em [`src/styles/tokens.scss`](./src/styles/tokens.scss) (claro/escuro por
+`[data-theme]`). Componentes consomem **apenas tokens** (0 cor fixa fora de `tokens.scss`, garantido
+por Stylelint). Fonte **Plus Jakarta Sans** self-hosted.

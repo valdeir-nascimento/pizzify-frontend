@@ -1,0 +1,91 @@
+:host {
+    display: inline-flex;
+}
+
+.pz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pz-space-2);
+    min-height: var(--pz-touch-min);
+    padding: 0 var(--pz-space-5);
+    border-radius: var(--pz-radius-pill);
+    border: 1px solid transparent;
+    font: var(--pz-text-label);
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.05s ease;
+}
+
+.pz-btn--sm {
+    min-height: 36px;
+    padding: 0 var(--pz-space-4);
+    font: var(--pz-text-small);
+    font-weight: 600;
+}
+
+.pz-btn:active {
+    transform: translateY(1px);
+}
+
+.pz-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--pz-focus-ring);
+}
+
+.pz-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.pz-btn--primary {
+    background: var(--pz-brand);
+    color: var(--pz-on-brand);
+}
+
+.pz-btn--primary:hover:not(:disabled) {
+    background: var(--pz-brand-hover);
+}
+
+.pz-btn--outline {
+    background: transparent;
+    color: var(--pz-brand);
+    border-color: var(--pz-brand);
+}
+
+.pz-btn--outline:hover:not(:disabled) {
+    background: var(--pz-brand-soft);
+}
+
+.pz-btn--ghost {
+    background: transparent;
+    color: var(--pz-text);
+}
+
+.pz-btn--ghost:hover:not(:disabled) {
+    background: var(--pz-bg-subtle);
+}
+
+.pz-btn__spinner {
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: pz-btn-spin 0.6s linear infinite;
+}
+
+@keyframes pz-btn-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pz-btn__spinner {
+        animation-duration: 1.5s;
+    }
+}

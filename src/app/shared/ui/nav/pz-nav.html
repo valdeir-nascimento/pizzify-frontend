@@ -1,0 +1,27 @@
+<nav class="pz-nav" [class.pz-nav--open]="open()">
+    <button
+        class="pz-nav__toggle"
+        type="button"
+        [attr.aria-expanded]="open()"
+        aria-label="Alternar navegação"
+        (click)="toggle()"
+    >
+        ☰
+    </button>
+    <ul class="pz-nav__list">
+        @for (item of items(); track item.path) {
+            <li>
+                <a
+                    class="pz-nav__link"
+                    [routerLink]="item.path"
+                    routerLinkActive="pz-nav__link--active"
+                    [routerLinkActiveOptions]="{ exact: !!item.exact }"
+                    ariaCurrentWhenActive="page"
+                    (click)="close()"
+                >
+                    {{ item.label }}
+                </a>
+            </li>
+        }
+    </ul>
+</nav>

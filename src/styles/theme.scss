@@ -4,17 +4,23 @@
 @use '@angular/material' as mat;
 
 html {
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$red-palette,
-        tertiary: mat.$orange-palette,
-      ),
-      typography: (
-        plain-family: ('Plus Jakarta Sans', sans-serif),
-        brand-family: ('Plus Jakarta Sans', sans-serif),
-      ),
-      density: 0,
-    )
-  );
+    @include mat.theme(
+        (
+            color: (
+                primary: mat.$red-palette,
+                tertiary: mat.$orange-palette,
+            ),
+            typography: (
+                plain-family: (
+                    'Plus Jakarta Sans',
+                    sans-serif,
+                ),
+                brand-family: (
+                    'Plus Jakarta Sans',
+                    sans-serif,
+                ),
+            ),
+            density: 0,
+        )
+    );
 }

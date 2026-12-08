@@ -1,0 +1,18 @@
+:host {
+    display: block;
+    background: var(--pz-bg);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 15%, transparent);
+    border-radius: var(--pz-radius-lg);
+    box-shadow: var(--pz-shadow-sm);
+    padding: var(--pz-space-6);
+}
+
+:host(.pz-card--interactive) {
+    transition:
+        box-shadow 0.15s ease,
+        transform 0.1s ease;
+}
+
+:host(.pz-card--interactive:hover) {
+    box-shadow: var(--pz-shadow-md);
+}

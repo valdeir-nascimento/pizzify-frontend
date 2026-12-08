@@ -1,23 +1,24 @@
-// Folha de estilos global. Ordem: tema Material → tokens do protótipo → base.
+// Folha de estilos global. Ordem: tema Material → tokens do protótipo → tipografia → base.
 @use './styles/theme';
 @use './styles/tokens';
+@use './styles/typography';
 
 html,
 body {
-  height: 100%;
+    height: 100%;
 }
 
 body {
-  margin: 0;
-  font-family: var(--pz-font-sans);
-  background: var(--pz-bg);
-  color: var(--pz-text);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    font-family: var(--pz-font-sans);
+    background: var(--pz-bg);
+    color: var(--pz-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 // Acessibilidade: foco sempre visível com o anel do protótipo.
 *:focus-visible {
-  outline: none;
-  box-shadow: var(--pz-focus-ring);
+    outline: none;
+    box-shadow: var(--pz-focus-ring);
 }

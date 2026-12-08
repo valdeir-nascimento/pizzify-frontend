@@ -1,0 +1,81 @@
+<div class="catalog">
+    <header class="catalog__head">
+        <h1 class="pz-title-1">UI Kit — Pizzify</h1>
+        <pz-button variant="outline" size="sm" (click)="theme.toggle()">
+            Tema: {{ theme.mode() }}
+        </pz-button>
+    </header>
+
+    <section>
+        <h2 class="pz-title-3">Navegação</h2>
+        <pz-nav [items]="navItems" />
+    </section>
+
+    <section>
+        <h2 class="pz-title-3">Botões</h2>
+        <div class="row">
+            <pz-button>Primário</pz-button>
+            <pz-button variant="outline">Contorno</pz-button>
+            <pz-button variant="ghost">Fantasma</pz-button>
+            <pz-button size="sm">Pequeno</pz-button>
+            <pz-button [loading]="true">Carregando</pz-button>
+            <pz-button [disabled]="true">Desabilitado</pz-button>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="pz-title-3">Campos</h2>
+        <div class="grid">
+            <pz-input label="Nome" hint="Como aparece no pedido" [(value)]="nome" />
+            <pz-input label="E-mail" type="email" error="E-mail inválido." [(value)]="email" />
+            <pz-input label="Telefone" placeholder="(11) 90000-0000" [required]="true" />
+        </div>
+    </section>
+
+    <section>
+        <h2 class="pz-title-3">Cartões</h2>
+        <div class="grid">
+            <pz-card>Conteúdo simples em um cartão.</pz-card>
+            <pz-panel heading="Resumo">
+                <pz-button slot="actions" variant="ghost" size="sm">Ação</pz-button>
+                Corpo do painel com seções.
+            </pz-panel>
+            <pz-stat-card label="Pedidos hoje" [value]="128" [delta]="12" hint="vs. ontem" />
+            <pz-stat-card
+                label="Tempo médio"
+                value="18 min"
+                [delta]="-5"
+                [inverse]="true"
+                hint="queda é boa"
+            />
+        </div>
+    </section>
+
+    <section>
+        <h2 class="pz-title-3">Tipografia</h2>
+        <p class="pz-display">Display</p>
+        <p class="pz-title-2">Título 2</p>
+        <p class="pz-body">Corpo de texto padrão.</p>
+        <p class="pz-price">R$ 49,90</p>
+    </section>
+
+    <section>
+        <h2 class="pz-title-3">Toasts</h2>
+        <div class="row">
+            <pz-button
+                variant="outline"
+                size="sm"
+                (click)="toast.success('Salvo!', 'Pedido criado.')"
+            >
+                Sucesso
+            </pz-button>
+            <pz-button
+                variant="outline"
+                size="sm"
+                (click)="toast.danger('Falhou', 'Tente de novo.')"
+            >
+                Erro
+            </pz-button>
+        </div>
+    </section>
+</div>

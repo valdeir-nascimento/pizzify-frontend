@@ -1,0 +1,28 @@
+<div class="page">
+    <h1 class="pz-title-1">Domínio-exemplo</h1>
+    <p class="pz-body">
+        Molde ponta a ponta (tela → caso de uso → adapter → domínio) para as features 015–027.
+    </p>
+
+    <pz-panel heading="Criar exemplo">
+        <form (submit)="onCreate($event)">
+            <pz-input
+                label="Nome"
+                hint="Ao menos 2 caracteres"
+                [(value)]="name"
+                [error]="nameError()"
+            />
+            <div class="actions">
+                <pz-button type="submit" [loading]="saving()">Criar</pz-button>
+            </div>
+        </form>
+    </pz-panel>
+
+    @if (created(); as example) {
+        <pz-example-card [example]="example" />
+    }
+
+    @if (generalError()) {
+        <p class="pz-small error" role="alert">{{ generalError() }}</p>
+    }
+</div>

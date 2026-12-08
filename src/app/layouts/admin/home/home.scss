@@ -1,0 +1,14 @@
+.admin {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: var(--pz-space-8) var(--pz-space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-5);
+}
+
+.admin__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--pz-space-4);
+}

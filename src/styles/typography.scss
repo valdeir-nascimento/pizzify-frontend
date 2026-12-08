@@ -1,0 +1,87 @@
+// Tipografia — Plus Jakarta Sans self-hosted (woff2 variável, pesos 200–800).
+// Escala derivada do protótipo (display → overline + price).
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('/assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('/assets/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+        U+2C60-2C7F, U+A720-A7FF;
+}
+
+// Escala tipográfica (tokens independentes de tema).
+:root {
+    --pz-text-display: 700 2.5rem/1.1 var(--pz-font-sans);
+    --pz-text-title-1: 700 2rem/1.15 var(--pz-font-sans);
+    --pz-text-title-2: 600 1.5rem/1.2 var(--pz-font-sans);
+    --pz-text-title-3: 600 1.25rem/1.25 var(--pz-font-sans);
+    --pz-text-body-lg: 400 1.125rem/1.5 var(--pz-font-sans);
+    --pz-text-body: 400 1rem/1.5 var(--pz-font-sans);
+    --pz-text-label: 600 0.875rem/1.3 var(--pz-font-sans);
+    --pz-text-small: 400 0.8125rem/1.4 var(--pz-font-sans);
+    --pz-text-overline: 600 0.6875rem/1.2 var(--pz-font-sans);
+    --pz-text-price: 700 1.5rem/1.1 var(--pz-font-sans);
+}
+
+// Utilitários de texto (apresentação pura; consumidos pelo UI kit e telas).
+.pz-display {
+    font: var(--pz-text-display);
+    letter-spacing: -0.02em;
+}
+
+.pz-title-1 {
+    font: var(--pz-text-title-1);
+    letter-spacing: -0.015em;
+}
+
+.pz-title-2 {
+    font: var(--pz-text-title-2);
+}
+
+.pz-title-3 {
+    font: var(--pz-text-title-3);
+}
+
+.pz-body-lg {
+    font: var(--pz-text-body-lg);
+}
+
+.pz-body {
+    font: var(--pz-text-body);
+}
+
+.pz-label {
+    font: var(--pz-text-label);
+}
+
+.pz-small {
+    font: var(--pz-text-small);
+    color: var(--pz-text-muted);
+}
+
+.pz-overline {
+    font: var(--pz-text-overline);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pz-text-muted);
+}
+
+.pz-price {
+    font: var(--pz-text-price);
+    color: var(--pz-brand);
+}

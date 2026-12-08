@@ -1,0 +1,24 @@
+<div class="shell">
+    @if (loading.isLoading()) {
+        <div class="shell__progress" role="progressbar" aria-label="Carregando"></div>
+    }
+    <header class="shell__header">
+        <a class="shell__brand" [routerLink]="homePath()">
+            <span class="shell__dot" aria-hidden="true"></span>
+            {{ brand() }}
+        </a>
+        <pz-nav [items]="navItems()" />
+        <button
+            class="shell__theme"
+            type="button"
+            [attr.aria-label]="
+                theme.mode() === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
+            "
+            (click)="theme.toggle()"
+        >
+            {{ theme.mode() === 'dark' ? '☀' : '☾' }}
+        </button>
+    </header>
+    <main class="shell__main"><ng-content /></main>
+    <pz-toast />
+</div>

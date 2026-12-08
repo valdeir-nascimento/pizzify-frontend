@@ -1,0 +1,13 @@
+<button
+    [type]="type()"
+    [disabled]="disabled() || loading()"
+    [attr.aria-busy]="loading() ? 'true' : null"
+    [class]="'pz-btn pz-btn--' + variant() + ' pz-btn--' + size()"
+>
+    @if (loading()) {
+        <span class="pz-btn__spinner" aria-hidden="true"></span>
+    }
+    <ng-content select="[slot=start]" />
+    <span class="pz-btn__label"><ng-content /></span>
+    <ng-content select="[slot=end]" />
+</button>

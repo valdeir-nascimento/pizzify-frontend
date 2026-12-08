@@ -1,6 +1,6 @@
 {
-  "apiBaseUrl": "https://api.pizzify.example.com",
-  "environmentName": "prod",
-  "requestTimeoutMs": 20000,
-  "featureFlags": {}
+    "apiBaseUrl": "https://api.pizzify.example.com",
+    "environmentName": "prod",
+    "requestTimeoutMs": 20000,
+    "featureFlags": {}
 }

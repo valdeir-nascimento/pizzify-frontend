@@ -1,0 +1,29 @@
+<div class="pz-field">
+    @if (label()) {
+        <label class="pz-field__label" [for]="inputId">
+            {{ label() }}
+            @if (required()) {
+                <span class="pz-field__req" aria-hidden="true">*</span>
+            }
+        </label>
+    }
+    <input
+        class="pz-field__control"
+        [id]="inputId"
+        [class.pz-field__control--error]="hasError()"
+        [type]="type()"
+        [value]="value()"
+        [placeholder]="placeholder()"
+        [required]="required()"
+        [attr.autocomplete]="autoComplete()"
+        [attr.aria-invalid]="hasError() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (input)="onInput($event)"
+    />
+    @if (hint() && !hasError()) {
+        <span class="pz-field__hint" [id]="hintId">{{ hint() }}</span>
+    }
+    @if (hasError()) {
+        <span class="pz-field__error" [id]="errorId" role="alert">{{ error() }}</span>
+    }
+</div>

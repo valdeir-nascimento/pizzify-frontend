@@ -1,0 +1,34 @@
+.catalog {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--pz-space-8) var(--pz-space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-8);
+}
+
+.catalog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pz-space-4);
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-4);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pz-space-3);
+    align-items: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--pz-space-4);
+}
