@@ -1,0 +1,95 @@
+// Tokens visuais — fonte única da aparência, derivados do protótipo (Pizzify-prototipo.html).
+// Componentes consomem APENAS estes tokens (0 cor fixa fora deste arquivo). Tema por [data-theme].
+
+:root,
+:root[data-theme='light'] {
+  // Marca
+  --pz-brand: #e3102c;
+  --pz-brand-hover: #c00a22;
+  --pz-brand-soft: #ffeef0;
+  --pz-brand-ink: #c00a22;
+
+  // Semânticas
+  --pz-success: #0a8f4e;
+  --pz-success-soft: #e7f7ee;
+  --pz-success-ink: #077a42;
+  --pz-warning: #f5a400;
+  --pz-warning-soft: #fff5dc;
+  --pz-warning-ink: #8a5c00;
+  --pz-danger: #e3102c;
+  --pz-danger-soft: #fdecec;
+  --pz-danger-ink: #b3261e;
+
+  // Superfície e texto
+  --pz-bg: #ffffff;
+  --pz-bg-subtle: #f6f6f8;
+  --pz-text: #16161a;
+  --pz-text-muted: #5e5e69;
+  --pz-ink-strong: #16161a;
+
+  // Sombras
+  --pz-shadow-sm: 0 1px 2px rgba(22, 22, 26, 0.06), 0 1px 1px rgba(22, 22, 26, 0.04);
+  --pz-shadow-md: 0 8px 24px rgba(22, 22, 26, 0.08);
+  --pz-shadow-lg: 0 24px 64px rgba(22, 22, 26, 0.14);
+
+  // Anel de foco (acessibilidade)
+  --pz-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #e3102c;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --pz-brand: #ff5468;
+  --pz-brand-hover: #ff7685;
+  --pz-brand-soft: #3a1219;
+  --pz-brand-ink: #ff8a97;
+
+  --pz-success: #3ad08a;
+  --pz-success-soft: #0f2a1d;
+  --pz-success-ink: #5fdca0;
+  --pz-warning: #ffbb33;
+  --pz-warning-soft: #33280c;
+  --pz-warning-ink: #ffcf66;
+  --pz-danger: #ff5468;
+  --pz-danger-soft: #3a1414;
+  --pz-danger-ink: #ff8f87;
+
+  --pz-bg: #0f0f12;
+  --pz-bg-subtle: #16161b;
+  --pz-text: #f4f4f6;
+  --pz-text-muted: #a8a8b3;
+  --pz-ink-strong: #f4f4f6;
+
+  --pz-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --pz-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --pz-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+  --pz-focus-ring: 0 0 0 2px #0f0f12, 0 0 0 4px #ff5468;
+
+  color-scheme: dark;
+}
+
+// Tokens independentes de tema (escala), do protótipo
+:root {
+  --pz-space-1: 4px;
+  --pz-space-2: 8px;
+  --pz-space-3: 12px;
+  --pz-space-4: 16px;
+  --pz-space-5: 20px;
+  --pz-space-6: 24px;
+  --pz-space-8: 32px;
+  --pz-space-10: 40px;
+  --pz-space-12: 48px;
+  --pz-space-16: 64px;
+
+  --pz-radius-sm: 10px;
+  --pz-radius-md: 14px;
+  --pz-radius-lg: 20px;
+  --pz-radius-xl: 28px;
+  --pz-radius-pill: 999px;
+
+  --pz-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  // Alvo de toque mínimo (acessibilidade)
+  --pz-touch-min: 44px;
+}

@@ -1,0 +1,23 @@
+// Folha de estilos global. Ordem: tema Material → tokens do protótipo → base.
+@use './styles/theme';
+@use './styles/tokens';
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--pz-font-sans);
+  background: var(--pz-bg);
+  color: var(--pz-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Acessibilidade: foco sempre visível com o anel do protótipo.
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--pz-focus-ring);
+}
