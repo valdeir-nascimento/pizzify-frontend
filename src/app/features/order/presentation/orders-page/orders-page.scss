@@ -206,3 +206,11 @@
 .orders__error {
     color: var(--pz-danger);
 }
+
+.orders__notice {
+    margin: 0;
+    padding: var(--pz-space-2) var(--pz-space-4);
+    border-radius: var(--pz-radius-md);
+    background: var(--pz-success-soft);
+    color: var(--pz-success-ink);
+}

@@ -174,3 +174,226 @@ chunk-Y77C3BLX.js   | product-routes |  9.17 kB |
 Application bundle generation complete. [0.625 seconds] - 2026-12-09T12:54:41.077Z
 
 Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.54 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-WDNK3S42.js   | order-routes | 12.14 kB | 
+
+Application bundle generation complete. [1.555 seconds] - 2026-12-09T13:18:45.811Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.54 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-E5QMO3FA.js   | order-routes | 14.44 kB | 
+
+Application bundle generation complete. [0.445 seconds] - 2026-12-09T13:18:48.589Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.54 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-L25RXPED.js   | orders-page  | 28.24 kB | 
+chunk-D6OSXLXB.js   | order-routes | 14.44 kB | 
+
+Application bundle generation complete. [0.943 seconds] - 2026-12-09T13:19:15.034Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.54 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-SHRPFSFL.js   | orders-page  | 28.36 kB | 
+chunk-X4AWTJSG.js   | order-routes | 13.54 kB | 
+chunk-4BPC224Q.js   | -            |  1.11 kB | 
+
+Application bundle generation complete. [0.719 seconds] - 2026-12-09T13:19:19.090Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.54 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-SIJ5CIVS.js   | orders-page  | 28.51 kB | 
+chunk-IPXJJUJN.js   | order-routes | 13.54 kB | 
+
+Application bundle generation complete. [0.686 seconds] - 2026-12-09T13:19:22.200Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.54 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-JI7TANH7.js   | orders-page  | 29.52 kB | 
+chunk-TWYNHROX.js   | order-routes | 13.54 kB | 
+
+Application bundle generation complete. [1.317 seconds] - 2026-12-09T13:19:28.884Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.54 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-ETVDYQCN.js   | orders-page  | 30.23 kB | 
+chunk-NVP4SQZZ.js   | order-routes | 13.54 kB | 
+
+Application bundle generation complete. [1.193 seconds] - 2026-12-09T13:19:33.478Z
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Application bundle generation failed. [0.560 seconds] - 2026-12-09T13:19:41.599Z
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2322: Type '"secondary"' is not assignable to type 'PzButtonVariant'.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/projetos/ws-pizzify/pizzify-frontend/src/app/features/order/presentation/orders-page/orders-page.html:75:48:
+[37m      75 │                                                 [32mvariant[37m="secondary"
+         ╵                                                 [32m~~~~~~~[0m
+
+  Error occurs in the template of component OrdersPage.
+
+    C:/projetos/ws-pizzify/pizzify-frontend/src/app/features/order/presentation/orders-page/orders-page.ts:36:17:
+[37m      36 │     templateUrl: [32m'./orders-page.html'[37m,
+         ╵                  [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names             |  Raw size
+main.js             | main              |  14.54 kB | 
+styles.css          | styles            |  13.79 kB | 
+chunk-EZ5DBQZZ.js   | -                 |   2.43 kB | 
+chunk-LDGAIOH6.js   | -                 |   1.90 kB | 
+chunk-6OHWZLNA.js   | -                 |   1.40 kB | 
+chunk-USHRG7HB.js   | -                 |   1.14 kB | 
+chunk-VUJOFXKG.js   | -                 | 987 bytes | 
+chunk-JSUBJTFP.js   | -                 | 589 bytes | 
+chunk-3R2SHS4A.js   | -                 | 476 bytes | 
+
+                    | Initial total     |  37.25 kB
+
+Lazy chunk files    | Names             |  Raw size
+chunk-RLPK7DW4.js   | cart-page         |  39.20 kB | 
+chunk-4J75JN2F.js   | -                 |  38.64 kB | 
+chunk-J7A7KXBQ.js   | -                 |  33.26 kB | 
+chunk-5OCC2PJS.js   | orders-page       |  32.05 kB | 
+chunk-WZUQYSDK.js   | categories-page   |  31.98 kB | 
+chunk-UFZ3SAVC.js   | place-order-page  |  30.60 kB | 
+chunk-YM7F5SJF.js   | access-page       |  29.90 kB | 
+chunk-5FEVQT74.js   | menu-page         |  29.28 kB | 
+chunk-RXGICWDR.js   | products-page     |  27.39 kB | 
+chunk-53DFXITA.js   | my-account-page   |  24.99 kB | 
+chunk-TTMALYJS.js   | order-detail-page |  23.32 kB | 
+chunk-27GD52GZ.js   | customer-form     |  19.56 kB | 
+chunk-2NFN2NXY.js   | product-form      |  19.15 kB | 
+chunk-EK5DTWCB.js   | my-orders-page    |  17.75 kB | 
+chunk-DEBAIOST.js   | customer-detail   |  15.34 kB | 
+...and 70 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [0.647 seconds] - 2026-12-09T13:19:51.085Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.54 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-PWHGJ3TT.js   | orders-page  | 32.49 kB | 
+chunk-O4NSQZJN.js   | order-routes | 13.54 kB | 
+
+Application bundle generation complete. [0.682 seconds] - 2026-12-09T13:19:59.637Z
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names          | Raw size
+main.js             | main           | 14.88 kB | 
+
+Lazy chunk files    | Names          | Raw size
+chunk-OKNG7UBD.js   | kitchen-page   | 29.60 kB | 
+chunk-GYC2USPZ.js   | example-page   | 12.51 kB | 
+chunk-NMUIJ647.js   | kitchen-routes |  5.21 kB | 
+chunk-KIT74OFR.js   | -              |  3.62 kB | 
+chunk-OHU4WZ5U.js   | example-routes |  2.26 kB | 
+
+Application bundle generation complete. [0.628 seconds] - 2026-12-09T13:20:07.131Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names  | Raw size
+main.js             | main   | 14.88 kB | 
+
+Lazy chunk files    | Names  | Raw size
+chunk-YW3BKCMF.js   | layout |  4.32 kB | 
+
+Application bundle generation complete. [0.877 seconds] - 2026-12-09T13:20:13.497Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names          | Raw size
+main.js             | main           | 14.88 kB | 
+
+Lazy chunk files    | Names          | Raw size
+chunk-SJQ5YOUW.js   | kitchen-page   | 29.60 kB | 
+chunk-4OYVZ72G.js   | kitchen-routes |  5.21 kB | 
+
+Application bundle generation complete. [0.932 seconds] - 2026-12-09T13:26:09.382Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names          | Raw size
+main.js             | main           | 14.88 kB | 
+
+Lazy chunk files    | Names          | Raw size
+chunk-UEOLCFHH.js   | kitchen-page   | 29.63 kB | 
+chunk-PCZCF2LB.js   | kitchen-routes |  5.21 kB | 
+
+Application bundle generation complete. [0.657 seconds] - 2026-12-09T13:28:20.305Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 14.88 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-LILIRACC.js   | orders-page  | 32.51 kB | 
+chunk-DLABM7FX.js   | order-routes | 13.54 kB | 
+
+Application bundle generation complete. [1.087 seconds] - 2026-12-09T13:34:45.372Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names          | Raw size
+main.js             | main           | 14.88 kB | 
+
+Lazy chunk files    | Names          | Raw size
+chunk-FRC26NSR.js   | kitchen-page   | 29.34 kB | 
+chunk-ZWQJ646A.js   | kitchen-routes |  5.21 kB | 
+chunk-2RDEMX6F.js   | -              |  3.62 kB | 
+
+Application bundle generation complete. [0.656 seconds] - 2026-12-09T13:49:44.847Z
+
+Page reload sent to client(s).

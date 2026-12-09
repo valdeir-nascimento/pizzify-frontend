@@ -3,11 +3,14 @@ import { OrdersGateway } from './application/ports/orders.gateway';
 import { CustomersLookupGateway } from './application/ports/customers-lookup.gateway';
 import { AddressesLookupGateway } from './application/ports/addresses-lookup.gateway';
 import { ProductsLookupGateway } from './application/ports/products-lookup.gateway';
+import { KitchenDispatchGateway } from './application/ports/kitchen-dispatch.gateway';
 import { OrdersHttpGateway } from './infrastructure/orders-http.gateway';
 import { CustomersLookupHttpGateway } from './infrastructure/customers-lookup-http.gateway';
 import { AddressesLookupHttpGateway } from './infrastructure/addresses-lookup-http.gateway';
 import { ProductsLookupHttpGateway } from './infrastructure/products-lookup-http.gateway';
+import { KitchenDispatchHttpGateway } from './infrastructure/kitchen-dispatch-http.gateway';
 import { PlaceOrderUseCase } from './application/place-order/place-order.use-case';
+import { DispatchToKitchenUseCase } from './application/dispatch-to-kitchen/dispatch-to-kitchen.use-case';
 import { ListOrdersUseCase } from './application/list-orders/list-orders.use-case';
 import { GetOrderUseCase } from './application/get-order/get-order.use-case';
 import { AdvanceOrderUseCase } from './application/advance-order/advance-order.use-case';
@@ -21,7 +24,9 @@ const orderProviders = [
     { provide: CustomersLookupGateway, useClass: CustomersLookupHttpGateway },
     { provide: AddressesLookupGateway, useClass: AddressesLookupHttpGateway },
     { provide: ProductsLookupGateway, useClass: ProductsLookupHttpGateway },
+    { provide: KitchenDispatchGateway, useClass: KitchenDispatchHttpGateway },
     PlaceOrderUseCase,
+    DispatchToKitchenUseCase,
     ListOrdersUseCase,
     GetOrderUseCase,
     AdvanceOrderUseCase,

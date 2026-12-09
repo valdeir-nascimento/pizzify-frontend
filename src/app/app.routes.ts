@@ -50,6 +50,13 @@ export const routes: Routes = [
                     import('@features/order/order.routes').then((m) => m.orderAdminRoutes),
             },
             {
+                // Painel da cozinha: fila de produção (cozinha/gerência/administração).
+                path: 'cozinha',
+                canActivate: [requireRoles(Role.COZINHA, Role.GERENTE, Role.ADMINISTRADOR)],
+                loadChildren: () =>
+                    import('@features/kitchen/kitchen.routes').then((m) => m.kitchenAdminRoutes),
+            },
+            {
                 path: '**',
                 loadComponent: () =>
                     import('@shared/ui/not-found/not-found').then((m) => m.NotFound),

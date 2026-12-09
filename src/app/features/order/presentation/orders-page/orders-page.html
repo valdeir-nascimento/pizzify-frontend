@@ -22,6 +22,10 @@
         <p class="orders__error pz-small" role="alert">{{ generalError() }}</p>
     }
 
+    @if (dispatchNotice()) {
+        <p class="orders__notice pz-small" role="status">{{ dispatchNotice() }}</p>
+    }
+
     @if (loading()) {
         <p class="pz-small">Carregando…</p>
     } @else if (isEmpty()) {
@@ -63,6 +67,16 @@
                                                 (click)="advance(order)"
                                             >
                                                 {{ actionLabel(order) }} →
+                                            </pz-button>
+                                        }
+                                        @if (canDispatch(order)) {
+                                            <pz-button
+                                                size="sm"
+                                                variant="outline"
+                                                [loading]="busyId() === order.id"
+                                                (click)="dispatch(order)"
+                                            >
+                                                Enviar para a cozinha
                                             </pz-button>
                                         }
                                     </div>

@@ -1,0 +1,77 @@
+<div class="kitchen">
+    <header class="kitchen__head">
+        <div>
+            <h1 class="pz-title-2">Cozinha</h1>
+            <p class="pz-small kitchen__subtitle">Acompanhe e avance a produção das comandas.</p>
+        </div>
+        <label class="kitchen__filter">
+            <span class="pz-small">Estado</span>
+            <select class="kitchen__select" (change)="onFilterChange($event)">
+                <option value="ALL">Todas</option>
+                @for (status of filterOptions; track status) {
+                    <option [value]="status">{{ statusLabel(status) }}</option>
+                }
+            </select>
+        </label>
+    </header>
+
+    @if (generalError()) {
+        <p class="kitchen__error pz-small" role="alert">{{ generalError() }}</p>
+    }
+
+    @if (loading()) {
+        <p class="pz-small">Carregando…</p>
+    } @else if (isEmpty()) {
+        <section class="kitchen-empty">
+            <span class="kitchen-empty__glyph" aria-hidden="true">🍳</span>
+            <p class="pz-small">Nenhuma comanda por aqui.</p>
+        </section>
+    } @else {
+        <div class="board">
+            @for (ticket of tickets(); track ticket.id) {
+                <article class="ticket" [class]="'ticket--' + tone(ticket.status)">
+                    <header class="ticket__head">
+                        <span class="ticket__id">#{{ shortId(ticket.id) }}</span>
+                        <span class="ticket__badge" [class]="'ticket__badge--' + tone(ticket.status)">
+                            {{ statusLabel(ticket.status) }}
+                        </span>
+                    </header>
+
+                    <ul class="ticket__items">
+                        @for (item of ticket.items; track item.productId) {
+                            <li class="ticket__item">
+                                <span class="ticket__thumb" aria-hidden="true">🍕</span>
+                                <span class="ticket__item-text">{{ item.quantity }}× {{ item.productName }}</span>
+                            </li>
+                        }
+                    </ul>
+
+                    @if (elapsed(ticket); as elapsedLabel) {
+                        <span class="pz-small ticket__elapsed">{{ elapsedLabel }}</span>
+                    }
+
+                    <div class="ticket__actions">
+                        @if (canStart(ticket) || canMarkReady(ticket)) {
+                            <pz-button
+                                [loading]="busyId() === ticket.id"
+                                (click)="advance(ticket)"
+                            >
+                                {{ actionLabel(ticket) }}
+                            </pz-button>
+                        }
+                        @if (canCancel(ticket)) {
+                            <button
+                                type="button"
+                                class="ticket__cancel"
+                                [disabled]="busyId() === ticket.id"
+                                (click)="cancel(ticket)"
+                            >
+                                Cancelar
+                            </button>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</div>

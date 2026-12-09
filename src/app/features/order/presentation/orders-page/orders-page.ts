@@ -9,6 +9,8 @@ import { ListOrdersQuery } from '../../application/list-orders/list-orders.query
 import { ListOrdersUseCase } from '../../application/list-orders/list-orders.use-case';
 import { AdvanceOrderCommand } from '../../application/advance-order/advance-order.command';
 import { AdvanceOrderUseCase } from '../../application/advance-order/advance-order.use-case';
+import { DispatchToKitchenCommand } from '../../application/dispatch-to-kitchen/dispatch-to-kitchen.command';
+import { DispatchToKitchenUseCase } from '../../application/dispatch-to-kitchen/dispatch-to-kitchen.use-case';
 import { ListActiveCustomersUseCase } from '../../application/lookups/list-active-customers.use-case';
 import { deliveryTypeLabel, orderStatusLabel } from '../order-labels';
 
@@ -37,6 +39,7 @@ const COLUMN_STATUSES: readonly OrderStatus[] = [
 export class OrdersPage implements OnInit {
     private readonly listOrders = inject(ListOrdersUseCase);
     private readonly advanceOrder = inject(AdvanceOrderUseCase);
+    private readonly dispatchToKitchen = inject(DispatchToKitchenUseCase);
     private readonly listCustomers = inject(ListActiveCustomersUseCase);
 
     readonly statusLabel = orderStatusLabel;
@@ -48,6 +51,7 @@ export class OrdersPage implements OnInit {
     readonly customerFilter = signal<string>('ALL');
     readonly busyId = signal<string | null>(null);
     readonly generalError = signal('');
+    readonly dispatchNotice = signal('');
 
     // Agrupa os pedidos em colunas por status (quadro kanban).
     readonly board = computed<readonly BoardColumn[]>(() => {
@@ -142,6 +146,26 @@ export class OrdersPage implements OnInit {
                     this.generalError.set(notification.errors[0]?.message ?? 'Não foi possível avançar o pedido.');
                 }
             },
+        );
+    }
+
+    /** Pedido em preparo pode ser enviado à cozinha (o backend só abre comanda nesse estado). */
+    canDispatch(order: OrderView): boolean {
+        return order.status === OrderStatus.EM_PREPARO;
+    }
+
+    async dispatch(order: OrderView): Promise<void> {
+        this.busyId.set(order.id);
+        this.dispatchNotice.set('');
+        this.generalError.set('');
+        const result = await this.dispatchToKitchen.execute(DispatchToKitchenCommand.of(order.id));
+        this.busyId.set(null);
+        result.fold(
+            () => this.dispatchNotice.set(`Pedido #${this.shortId(order.id)} enviado para a cozinha.`),
+            (notification) =>
+                this.generalError.set(
+                    notification.errors[0]?.message ?? 'Não foi possível enviar para a cozinha.',
+                ),
         );
     }
 
