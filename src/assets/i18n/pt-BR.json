@@ -112,6 +112,29 @@
             "criado": "Cadastro criado.",
             "atualizado": "Dados atualizados."
         },
+        "address": {
+            "titulo": "Endereços de entrega",
+            "vazio": "Nenhum endereço cadastrado.",
+            "padrao": "padrão",
+            "adicionar": "Adicionar endereço",
+            "novo": "Novo endereço",
+            "editarTitulo": "Editar endereço",
+            "editar": "Editar",
+            "remover": "Remover",
+            "definirPadrao": "Definir como padrão",
+            "salvar": "Salvar",
+            "cancelar": "Cancelar",
+            "adicionado": "Endereço adicionado.",
+            "atualizado": "Endereço atualizado.",
+            "removido": "Endereço removido.",
+            "padraoDefinido": "Endereço padrão atualizado.",
+            "erros": {
+                "ultimoEndereco": "Não é possível remover o único endereço do cliente.",
+                "clienteInativo": "Cliente inativo: operação não permitida.",
+                "naoEncontrado": "Endereço não encontrado.",
+                "generico": "Não foi possível concluir a operação."
+            }
+        },
         "status": {
             "ATIVO": "Ativo",
             "INATIVO": "Inativo"

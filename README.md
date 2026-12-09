@@ -65,6 +65,16 @@ quando violadas.
 - O backend 001 não liga `identity`↔`customer` nem tem endpoint "meus dados"; o vínculo conta↔cliente é
   **local** (`CustomerLinkStore`: mapa `subject→customerId` em `localStorage`).
 
+### Endereços de entrega (feature 016)
+
+- Consome o backend 002 (`customer-addresses`, sub-recursos do cliente): listar, adicionar, editar
+  (preservando id), remover (nunca o último) e definir padrão. Vive dentro de `features/customer`.
+- Componente reutilizável `address-manager`, embutido nas duas superfícies: detalhe do cliente
+  (`/admin/clientes/:id`, equipe) e `/minha-conta` (cliente).
+- As invariantes (≥ 1 endereço, exatamente 1 padrão, promoção automática) são do backend; a UI recarrega e
+  reflete após cada operação, e só previne a remoção do único endereço. Autopreenchimento por CEP (ViaCEP)
+  é a feature 017.
+
 ## Configuração por ambiente (sem recompilar)
 
 `src/assets/config.json` é lido no bootstrap e exposto como `AppConfig` (injetável, somente leitura).

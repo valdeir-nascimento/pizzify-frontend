@@ -85,6 +85,31 @@ export function aCustomerView() {
     return builder;
 }
 
+/** Corpo cru de `AddressResponse` (API 002, `default: boolean`) para MSW. */
+export function anAddressResponseBody(overrides?: {
+    id?: string;
+    street?: string;
+    number?: string;
+    complement?: string | null;
+    district?: string;
+    city?: string;
+    state?: string;
+    zipCode?: string;
+    default?: boolean;
+}) {
+    return {
+        id: overrides?.id ?? 'addr-1',
+        street: overrides?.street ?? 'Rua A',
+        number: overrides?.number ?? '100',
+        complement: overrides?.complement ?? null,
+        district: overrides?.district ?? 'Centro',
+        city: overrides?.city ?? 'São Paulo',
+        state: overrides?.state ?? 'SP',
+        zipCode: overrides?.zipCode ?? '01001000',
+        default: overrides?.default ?? false,
+    };
+}
+
 /** Corpo cru de `CustomerResponse` (API 001, status em inglês) para MSW. */
 export function aCustomerResponseBody(overrides?: {
     id?: string;

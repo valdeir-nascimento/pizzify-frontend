@@ -4,6 +4,7 @@ import { Notification } from '@core/result';
 import { PzButton } from '@shared/ui/button/pz-button';
 import { PzInput } from '@shared/ui/input/pz-input';
 import { PzPanel } from '@shared/ui/card/pz-panel';
+import { AddressManager } from '../address-manager/address-manager';
 import { CustomerView } from '../../application/common/views';
 import { NewAddressInput } from '../../domain/delivery-address';
 import { CreateCustomerCommand } from '../../application/create-customer/create-customer.command';
@@ -19,7 +20,7 @@ type AccountMode = 'loading' | 'create' | 'view';
 @Component({
     selector: 'pz-my-account-page',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [PzInput, PzButton, PzPanel],
+    imports: [PzInput, PzButton, PzPanel, AddressManager],
     templateUrl: './my-account-page.html',
     styleUrl: './my-account-page.scss',
 })

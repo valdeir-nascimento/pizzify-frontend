@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
 import { Result } from '@core/result';
 import { PzButton } from '@shared/ui/button/pz-button';
 import { PzPanel } from '@shared/ui/card/pz-panel';
+import { AddressManager } from '../address-manager/address-manager';
 import { CustomerView } from '../../application/common/views';
 import { CustomerStatus } from '../../domain/customer-status';
 import { GetCustomerQuery } from '../../application/get-customer/get-customer.query';
@@ -21,7 +22,7 @@ import { DeactivateCustomerUseCase } from '../../application/deactivate-customer
 @Component({
     selector: 'pz-customer-detail',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, DatePipe, PzPanel, PzButton],
+    imports: [RouterLink, DatePipe, PzPanel, PzButton, AddressManager],
     templateUrl: './customer-detail.html',
     styleUrl: './customer-detail.scss',
 })

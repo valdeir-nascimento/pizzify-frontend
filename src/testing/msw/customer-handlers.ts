@@ -117,3 +117,112 @@ function customerResponse(customer: CustomerBody): object {
         updatedAt: now,
     };
 }
+
+/* ----------------------------- Endereços (feature 016) ----------------------------- */
+
+interface AddressBody {
+    readonly id?: string;
+    readonly street?: string;
+    readonly number?: string;
+    readonly complement?: string | null;
+    readonly district?: string;
+    readonly city?: string;
+    readonly state?: string;
+    readonly zipCode?: string;
+    readonly default?: boolean;
+}
+
+export function addressResponse(address: AddressBody): object {
+    return {
+        id: address.id ?? 'addr-1',
+        street: address.street ?? 'Rua A',
+        number: address.number ?? '100',
+        complement: address.complement ?? null,
+        district: address.district ?? 'Centro',
+        city: address.city ?? 'São Paulo',
+        state: address.state ?? 'SP',
+        zipCode: address.zipCode ?? '01001000',
+        default: address.default ?? false,
+    };
+}
+
+export function listAddressesOk(
+    base: string,
+    customerId: string,
+    addresses: readonly AddressBody[],
+): RequestHandler {
+    return http.get(`${base}/customers/${customerId}/addresses`, () =>
+        HttpResponse.json(addresses.map(addressResponse), { status: 200 }),
+    );
+}
+
+export function addAddressOk(base: string, customerId: string, address: AddressBody): RequestHandler {
+    return http.post(`${base}/customers/${customerId}/addresses`, () =>
+        HttpResponse.json(addressResponse(address), { status: 201 }),
+    );
+}
+
+export function addAddressInvalid(base: string, customerId: string): RequestHandler {
+    return http.post(`${base}/customers/${customerId}/addresses`, () =>
+        HttpResponse.json(
+            {
+                errors: [
+                    { code: 'address.state.invalid', message: 'UF inválida.', field: 'state' },
+                    { code: 'address.zipcode.required', message: 'CEP é obrigatório.', field: 'zipCode' },
+                ],
+            },
+            { status: 422 },
+        ),
+    );
+}
+
+export function addAddressInactive(base: string, customerId: string): RequestHandler {
+    return http.post(`${base}/customers/${customerId}/addresses`, () =>
+        HttpResponse.json(
+            { errors: [{ code: 'customer.inactive', message: 'Cliente inativo.' }] },
+            { status: 409 },
+        ),
+    );
+}
+
+export function updateAddressOk(
+    base: string,
+    customerId: string,
+    addressId: string,
+    address: AddressBody,
+): RequestHandler {
+    return http.put(`${base}/customers/${customerId}/addresses/${addressId}`, () =>
+        HttpResponse.json(addressResponse({ id: addressId, ...address }), { status: 200 }),
+    );
+}
+
+export function removeAddressOk(base: string, customerId: string, addressId: string): RequestHandler {
+    return http.delete(
+        `${base}/customers/${customerId}/addresses/${addressId}`,
+        () => new HttpResponse(null, { status: 204 }),
+    );
+}
+
+export function removeAddressLastRemaining(
+    base: string,
+    customerId: string,
+    addressId: string,
+): RequestHandler {
+    return http.delete(`${base}/customers/${customerId}/addresses/${addressId}`, () =>
+        HttpResponse.json(
+            { errors: [{ code: 'address.last_remaining', message: 'Não é possível remover o último endereço.' }] },
+            { status: 409 },
+        ),
+    );
+}
+
+export function setDefaultAddressOk(
+    base: string,
+    customerId: string,
+    addressId: string,
+    address: AddressBody,
+): RequestHandler {
+    return http.put(`${base}/customers/${customerId}/addresses/${addressId}/default`, () =>
+        HttpResponse.json(addressResponse({ id: addressId, ...address, default: true }), { status: 200 }),
+    );
+}

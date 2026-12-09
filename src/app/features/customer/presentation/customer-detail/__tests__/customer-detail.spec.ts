@@ -8,11 +8,19 @@ import {
     getCustomerNotFound,
     deactivateCustomerOk,
     deactivateCustomerAlreadyInactive,
+    listAddressesOk,
 } from '@testing/msw';
 import { CustomersGateway } from '../../../application/ports/customers.gateway';
 import { CustomersHttpGateway } from '../../../infrastructure/customers-http.gateway';
+import { AddressesGateway } from '../../../application/ports/addresses.gateway';
+import { AddressesHttpGateway } from '../../../infrastructure/addresses-http.gateway';
 import { GetCustomerUseCase } from '../../../application/get-customer/get-customer.use-case';
 import { DeactivateCustomerUseCase } from '../../../application/deactivate-customer/deactivate-customer.use-case';
+import { ListAddressesUseCase } from '../../../application/list-addresses/list-addresses.use-case';
+import { AddAddressUseCase } from '../../../application/add-address/add-address.use-case';
+import { UpdateAddressUseCase } from '../../../application/update-address/update-address.use-case';
+import { RemoveAddressUseCase } from '../../../application/remove-address/remove-address.use-case';
+import { SetDefaultAddressUseCase } from '../../../application/set-default-address/set-default-address.use-case';
 import { CustomerDetail } from '../customer-detail';
 
 const BASE = 'http://localhost:8080';
@@ -31,8 +39,14 @@ function renderDetail(id: string) {
             provideRouter([]),
             { provide: ConfigStore, useFactory: configuredStore },
             { provide: CustomersGateway, useClass: CustomersHttpGateway },
+            { provide: AddressesGateway, useClass: AddressesHttpGateway },
             GetCustomerUseCase,
             DeactivateCustomerUseCase,
+            ListAddressesUseCase,
+            AddAddressUseCase,
+            UpdateAddressUseCase,
+            RemoveAddressUseCase,
+            SetDefaultAddressUseCase,
         ],
     });
 }
@@ -43,7 +57,10 @@ describe('CustomerDetail (MSW)', () => {
     afterAll(() => mswServer.close());
 
     it('exibe os dados do cliente', async () => {
-        mswServer.use(getCustomerOk(BASE, 'c1', { name: 'Maria Silva', email: 'maria@exemplo.com' }));
+        mswServer.use(
+            getCustomerOk(BASE, 'c1', { name: 'Maria Silva', email: 'maria@exemplo.com' }),
+            listAddressesOk(BASE, 'c1', []),
+        );
 
         await renderDetail('c1');
 
@@ -59,7 +76,7 @@ describe('CustomerDetail (MSW)', () => {
     });
 
     it('desativa e reflete o status INATIVO', async () => {
-        mswServer.use(getCustomerOk(BASE, 'c1', { status: 'ACTIVE' }));
+        mswServer.use(getCustomerOk(BASE, 'c1', { status: 'ACTIVE' }), listAddressesOk(BASE, 'c1', []));
         await renderDetail('c1');
         await waitFor(() => expect(screen.getByRole('button', { name: 'Desativar' })).toBeTruthy());
 
@@ -74,7 +91,7 @@ describe('CustomerDetail (MSW)', () => {
     });
 
     it('avisa ao tentar desativar um cliente já inativo', async () => {
-        mswServer.use(getCustomerOk(BASE, 'c1', { status: 'ACTIVE' }));
+        mswServer.use(getCustomerOk(BASE, 'c1', { status: 'ACTIVE' }), listAddressesOk(BASE, 'c1', []));
         await renderDetail('c1');
         await waitFor(() => expect(screen.getByRole('button', { name: 'Desativar' })).toBeTruthy());
 

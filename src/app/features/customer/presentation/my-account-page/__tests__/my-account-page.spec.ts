@@ -9,12 +9,20 @@ import {
     getCustomerOk,
     getCustomerNotFound,
     updateCustomerOk,
+    listAddressesOk,
 } from '@testing/msw';
 import { CustomersGateway } from '../../../application/ports/customers.gateway';
 import { CustomersHttpGateway } from '../../../infrastructure/customers-http.gateway';
+import { AddressesGateway } from '../../../application/ports/addresses.gateway';
+import { AddressesHttpGateway } from '../../../infrastructure/addresses-http.gateway';
 import { CreateCustomerUseCase } from '../../../application/create-customer/create-customer.use-case';
 import { GetCustomerUseCase } from '../../../application/get-customer/get-customer.use-case';
 import { UpdateCustomerUseCase } from '../../../application/update-customer/update-customer.use-case';
+import { ListAddressesUseCase } from '../../../application/list-addresses/list-addresses.use-case';
+import { AddAddressUseCase } from '../../../application/add-address/add-address.use-case';
+import { UpdateAddressUseCase } from '../../../application/update-address/update-address.use-case';
+import { RemoveAddressUseCase } from '../../../application/remove-address/remove-address.use-case';
+import { SetDefaultAddressUseCase } from '../../../application/set-default-address/set-default-address.use-case';
 import { CustomerLinkStore } from '../../customer-link-store';
 import { MyAccountPage } from '../my-account-page';
 
@@ -54,9 +62,15 @@ function renderPage() {
             provideRouter([]),
             { provide: ConfigStore, useFactory: configuredStore },
             { provide: CustomersGateway, useClass: CustomersHttpGateway },
+            { provide: AddressesGateway, useClass: AddressesHttpGateway },
             CreateCustomerUseCase,
             GetCustomerUseCase,
             UpdateCustomerUseCase,
+            ListAddressesUseCase,
+            AddAddressUseCase,
+            UpdateAddressUseCase,
+            RemoveAddressUseCase,
+            SetDefaultAddressUseCase,
             CustomerLinkStore,
         ],
     });
@@ -74,7 +88,10 @@ describe('MyAccountPage (MSW)', () => {
 
     it('sem vínculo: oferece criação com e-mail pré-preenchido, cria e vincula', async () => {
         seedSession();
-        mswServer.use(createCustomerOk(BASE, { id: 'c-new', email: SUBJECT }));
+        mswServer.use(
+            createCustomerOk(BASE, { id: 'c-new', email: SUBJECT }),
+            listAddressesOk(BASE, 'c-new', []),
+        );
         await renderPage();
 
         await waitFor(() => expect(screen.getByRole('heading', { name: 'Complete seu cadastro' })).toBeTruthy());
@@ -98,7 +115,10 @@ describe('MyAccountPage (MSW)', () => {
     it('com vínculo: mostra o cadastro e salva alterações', async () => {
         seedSession();
         seedLink('c1');
-        mswServer.use(getCustomerOk(BASE, 'c1', { name: 'Maria Silva', email: SUBJECT }));
+        mswServer.use(
+            getCustomerOk(BASE, 'c1', { name: 'Maria Silva', email: SUBJECT }),
+            listAddressesOk(BASE, 'c1', []),
+        );
         await renderPage();
 
         await waitFor(() => expect(screen.getByRole('heading', { name: 'Minha conta' })).toBeTruthy());

@@ -1,0 +1,90 @@
+<section class="addresses">
+    <header class="addresses__head">
+        <h2 class="pz-title-3">Endereços de entrega</h2>
+        @if (mode() === 'list') {
+            <pz-button size="sm" variant="outline" (click)="startAdd()">Adicionar endereço</pz-button>
+        }
+    </header>
+
+    @if (loading()) {
+        <p class="pz-small">Carregando…</p>
+    } @else if (mode() === 'list') {
+        @if (addresses().length === 0) {
+            <p class="pz-small">Nenhum endereço cadastrado.</p>
+        } @else {
+            <ul class="addresses__list">
+                @for (address of addresses(); track address.id) {
+                    <li class="addresses__item">
+                        <div class="addresses__data">
+                            <span class="addresses__line">
+                                {{ address.street }}, {{ address.number }}
+                                @if (address.complement) {
+                                    <span>— {{ address.complement }}</span>
+                                }
+                                @if (address.isDefault) {
+                                    <strong class="addresses__default">(padrão)</strong>
+                                }
+                            </span>
+                            <span class="pz-small">
+                                {{ address.district }} · {{ address.city }}/{{ address.state }} ·
+                                {{ address.zipCode }}
+                            </span>
+                        </div>
+                        <div class="addresses__actions">
+                            @if (!address.isDefault) {
+                                <pz-button
+                                    size="sm"
+                                    variant="ghost"
+                                    [loading]="busy()"
+                                    (click)="onSetDefault(address)"
+                                >
+                                    Definir como padrão
+                                </pz-button>
+                            }
+                            <pz-button size="sm" variant="ghost" (click)="startEdit(address)">
+                                Editar
+                            </pz-button>
+                            <pz-button
+                                size="sm"
+                                variant="ghost"
+                                [disabled]="!canRemove() || busy()"
+                                (click)="onRemove(address)"
+                            >
+                                Remover
+                            </pz-button>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (notice()) {
+            <p class="addresses__notice pz-small" role="status">{{ notice() }}</p>
+        }
+        @if (generalError()) {
+            <p class="addresses__error pz-small" role="alert">{{ generalError() }}</p>
+        }
+    } @else {
+        <form class="addresses__form" (submit)="onSubmit($event)" novalidate>
+            <h3 class="pz-small addresses__form-title">
+                {{ mode() === 'edit' ? 'Editar endereço' : 'Novo endereço' }}
+            </h3>
+            <pz-input label="Rua" [(value)]="street" [error]="streetError()" />
+            <pz-input label="Número" [(value)]="number" [error]="numberError()" />
+            <pz-input label="Complemento" [(value)]="complement" />
+            <pz-input label="Bairro" [(value)]="district" [error]="districtError()" />
+            <pz-input label="Cidade" [(value)]="city" [error]="cityError()" />
+            <pz-input label="UF" [(value)]="state" [error]="stateError()" />
+            <pz-input label="CEP" [(value)]="zipCode" [error]="zipCodeError()" />
+
+            @if (generalError()) {
+                <p class="addresses__error pz-small" role="alert">{{ generalError() }}</p>
+            }
+
+            <div class="addresses__form-actions">
+                <pz-button type="submit" [loading]="busy()">Salvar</pz-button>
+                <pz-button type="button" variant="ghost" (click)="cancel()">Cancelar</pz-button>
+            </div>
+        </form>
+    }
+</section>

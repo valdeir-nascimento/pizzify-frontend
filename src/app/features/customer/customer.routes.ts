@@ -6,9 +6,15 @@ import { ListCustomersUseCase } from './application/list-customers/list-customer
 import { UpdateCustomerUseCase } from './application/update-customer/update-customer.use-case';
 import { DeactivateCustomerUseCase } from './application/deactivate-customer/deactivate-customer.use-case';
 import { CustomersHttpGateway } from './infrastructure/customers-http.gateway';
+import { AddressesGateway } from './application/ports/addresses.gateway';
+import { AddressesHttpGateway } from './infrastructure/addresses-http.gateway';
+import { ListAddressesUseCase } from './application/list-addresses/list-addresses.use-case';
+import { AddAddressUseCase } from './application/add-address/add-address.use-case';
+import { UpdateAddressUseCase } from './application/update-address/update-address.use-case';
+import { RemoveAddressUseCase } from './application/remove-address/remove-address.use-case';
+import { SetDefaultAddressUseCase } from './application/set-default-address/set-default-address.use-case';
 import { CustomerLinkStore } from './presentation/customer-link-store';
 
-/** Provedores comuns às duas superfícies: liga a porta ao adapter HTTP e os casos de uso. */
 const customerProviders = [
     { provide: CustomersGateway, useClass: CustomersHttpGateway },
     CreateCustomerUseCase,
@@ -16,9 +22,14 @@ const customerProviders = [
     ListCustomersUseCase,
     UpdateCustomerUseCase,
     DeactivateCustomerUseCase,
+    { provide: AddressesGateway, useClass: AddressesHttpGateway },
+    ListAddressesUseCase,
+    AddAddressUseCase,
+    UpdateAddressUseCase,
+    RemoveAddressUseCase,
+    SetDefaultAddressUseCase,
 ];
 
-/** Gestão de clientes (equipe), montada sob /admin/clientes. */
 export const customerAdminRoutes: Routes = [
     {
         path: '',
@@ -49,7 +60,6 @@ export const customerAdminRoutes: Routes = [
     },
 ];
 
-/** Autosserviço "minha conta" (cliente), montado sob /minha-conta. */
 export const customerAccountRoutes: Routes = [
     {
         path: '',

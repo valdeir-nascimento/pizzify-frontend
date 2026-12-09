@@ -20,26 +20,7 @@
                 <dd>{{ c.updatedAt | date: 'short' }}</dd>
             </dl>
 
-            <h2 class="pz-title-3 detail__subtitle">Endereços</h2>
-            @if (c.addresses.length === 0) {
-                <p class="pz-small">Sem endereços cadastrados.</p>
-            } @else {
-                <ul class="detail__addresses">
-                    @for (address of c.addresses; track address.id) {
-                        <li>
-                            {{ address.street }}, {{ address.number }}
-                            @if (address.complement) {
-                                <span>— {{ address.complement }}</span>
-                            }
-                            · {{ address.district }} · {{ address.city }}/{{ address.state }} ·
-                            {{ address.zipCode }}
-                            @if (address.isDefault) {
-                                <strong class="detail__default">(padrão)</strong>
-                            }
-                        </li>
-                    }
-                </ul>
-            }
+            <pz-address-manager class="detail__subtitle" [customerId]="c.id" />
 
             <div class="detail__actions">
                 <a [routerLink]="['/admin/clientes', c.id, 'editar']">

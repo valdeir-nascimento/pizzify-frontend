@@ -53,22 +53,7 @@
 
             @if (mode() === 'view' && customer(); as c) {
                 <section class="my-account__addresses">
-                    <h2 class="pz-title-3">Meus endereços</h2>
-                    @if (c.addresses.length === 0) {
-                        <p class="pz-small">Sem endereços cadastrados.</p>
-                    } @else {
-                        <ul>
-                            @for (address of c.addresses; track address.id) {
-                                <li>
-                                    {{ address.street }}, {{ address.number }} · {{ address.district }} ·
-                                    {{ address.city }}/{{ address.state }} · {{ address.zipCode }}
-                                    @if (address.isDefault) {
-                                        <strong class="my-account__default">(padrão)</strong>
-                                    }
-                                </li>
-                            }
-                        </ul>
-                    }
+                    <pz-address-manager [customerId]="c.id" />
                 </section>
             }
         </pz-panel>
