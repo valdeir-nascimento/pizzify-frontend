@@ -1,0 +1,74 @@
+<div class="order-detail">
+    <header class="order-detail__head">
+        <h1 class="pz-title-2">Pedido</h1>
+        <pz-button variant="ghost" (click)="goBack()">Voltar</pz-button>
+    </header>
+
+    @if (loading()) {
+        <p class="pz-small">Carregando…</p>
+    } @else if (order(); as order) {
+        <pz-panel heading="Resumo">
+            <dl class="order-detail__facts">
+                <div class="order-detail__fact">
+                    <dt class="pz-small">Cliente</dt>
+                    <dd>{{ order.customerName }}</dd>
+                </div>
+                <div class="order-detail__fact">
+                    <dt class="pz-small">Telefone</dt>
+                    <dd>{{ order.customerPhone }}</dd>
+                </div>
+                <div class="order-detail__fact">
+                    <dt class="pz-small">Tipo</dt>
+                    <dd>{{ typeLabel(order.deliveryType) }}</dd>
+                </div>
+                <div class="order-detail__fact">
+                    <dt class="pz-small">Status</dt>
+                    <dd><span class="order-detail__status">{{ statusLabel(order.status) }}</span></dd>
+                </div>
+            </dl>
+
+            @if (order.deliveryAddress; as address) {
+                <div class="order-detail__address">
+                    <span class="pz-small">Endereço de entrega</span>
+                    <p>
+                        {{ address.street }}, {{ address.number }}@if (address.complement) {, {{ address.complement }}}
+                        — {{ address.district }}, {{ address.city }}/{{ address.state }} · {{ address.zipCode }}
+                    </p>
+                </div>
+            }
+        </pz-panel>
+
+        <pz-panel heading="Itens">
+            <ul class="order-detail__items">
+                @for (item of order.items; track item.productId) {
+                    <li class="order-detail__item">
+                        <span>{{ item.productName }}</span>
+                        <span class="pz-small">
+                            {{ item.unitPrice.format() }} × {{ item.quantity }} = {{ item.subtotal.format() }}
+                        </span>
+                    </li>
+                }
+            </ul>
+            <p class="order-detail__total">Total: <strong>{{ order.total.format() }}</strong></p>
+        </pz-panel>
+
+        @if (isStaff()) {
+            <div class="order-detail__actions">
+                @if (canAdvance()) {
+                    <pz-button [disabled]="busy()" (click)="onAdvance()">Avançar</pz-button>
+                }
+                @if (canCancel()) {
+                    <pz-button variant="ghost" [disabled]="busy()" (click)="onCancel()">Cancelar pedido</pz-button>
+                }
+            </div>
+        }
+
+        @if (notice()) {
+            <p class="order-detail__notice pz-small" role="status">{{ notice() }}</p>
+        }
+    }
+
+    @if (generalError()) {
+        <p class="order-detail__error pz-small" role="alert">{{ generalError() }}</p>
+    }
+</div>

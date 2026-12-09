@@ -16,7 +16,7 @@ import { SetDefaultAddressUseCase } from './application/set-default-address/set-
 import { CepLookupGateway } from './application/ports/cep-lookup.gateway';
 import { CepLookupHttpGateway } from './infrastructure/cep-lookup-http.gateway';
 import { LookupCepUseCase } from './application/lookup-cep/lookup-cep.use-case';
-import { CustomerLinkStore } from './presentation/customer-link-store';
+import { CustomerLinkStore } from '@core/auth/customer-link-store';
 
 const customerProviders = [
     { provide: CustomersGateway, useClass: CustomersHttpGateway },

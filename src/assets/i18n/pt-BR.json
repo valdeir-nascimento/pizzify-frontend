@@ -233,6 +233,113 @@
             "produtoPrecoInvalido": "Preço inválido.",
             "produtoNaoEncontrado": "Produto não encontrado.",
             "generico": "Não foi possível concluir a operação."
+        },
+        "carrinho": {
+            "adicionar": "Adicionar ao carrinho",
+            "adicionado": "Adicionado ao carrinho.",
+            "ver": "Ver carrinho",
+            "itens": "itens"
+        }
+    },
+    "order": {
+        "status": {
+            "RECEBIDO": "Recebido",
+            "EM_PREPARO": "Em preparo",
+            "SAIU_PARA_ENTREGA": "Saiu para entrega",
+            "PRONTO_PARA_RETIRADA": "Pronto para retirada",
+            "ENTREGUE": "Entregue",
+            "CANCELADO": "Cancelado"
+        },
+        "tipo": {
+            "ENTREGA": "Entrega",
+            "RETIRADA": "Retirada"
+        },
+        "lista": {
+            "titulo": "Pedidos",
+            "novo": "Novo pedido",
+            "vazio": "Nenhum pedido encontrado.",
+            "filtroCliente": "Cliente",
+            "filtroStatus": "Status",
+            "todos": "Todos",
+            "anterior": "Anterior",
+            "proxima": "Próxima",
+            "ver": "Ver"
+        },
+        "detalhe": {
+            "titulo": "Pedido",
+            "voltar": "Voltar",
+            "cliente": "Cliente",
+            "telefone": "Telefone",
+            "tipo": "Tipo",
+            "endereco": "Endereço de entrega",
+            "itens": "Itens",
+            "quantidade": "Qtd.",
+            "subtotal": "Subtotal",
+            "total": "Total",
+            "status": "Status",
+            "avancar": "Avançar",
+            "cancelar": "Cancelar pedido",
+            "criadoEm": "Criado em",
+            "atualizadoEm": "Atualizado em"
+        },
+        "novo": {
+            "titulo": "Novo pedido",
+            "cliente": "Cliente",
+            "selecioneCliente": "Selecione o cliente…",
+            "tipo": "Tipo",
+            "entrega": "Entrega",
+            "retirada": "Retirada",
+            "endereco": "Endereço",
+            "selecioneEndereco": "Selecione o endereço…",
+            "itens": "Itens",
+            "produto": "Produto",
+            "selecioneProduto": "Selecione um produto…",
+            "quantidade": "Quantidade",
+            "adicionarItem": "Adicionar item",
+            "remover": "Remover",
+            "registrar": "Registrar pedido",
+            "cancelar": "Cancelar",
+            "criado": "Pedido registrado."
+        },
+        "carrinho": {
+            "titulo": "Meu carrinho",
+            "vazio": "Seu carrinho está vazio.",
+            "item": "Item",
+            "quantidade": "Qtd.",
+            "subtotal": "Subtotal",
+            "total": "Total",
+            "remover": "Remover",
+            "continuar": "Continuar comprando",
+            "tipo": "Como deseja receber?",
+            "entrega": "Entrega",
+            "retirada": "Retirada",
+            "endereco": "Endereço de entrega",
+            "selecioneEndereco": "Selecione o endereço…",
+            "finalizar": "Finalizar pedido",
+            "semVinculo": "Complete seu cadastro em \"Minha conta\" antes de finalizar o pedido.",
+            "irParaConta": "Ir para Minha conta"
+        },
+        "meus": {
+            "titulo": "Meus pedidos",
+            "vazio": "Você ainda não tem pedidos.",
+            "ver": "Acompanhar",
+            "feitoEm": "Feito em"
+        },
+        "erros": {
+            "clienteObrigatorio": "Selecione um cliente.",
+            "clienteInvalido": "Cliente inválido ou inativo.",
+            "tipoObrigatorio": "Selecione o tipo de pedido.",
+            "itensObrigatorios": "Adicione ao menos um item.",
+            "quantidadeInvalida": "Quantidade inválida.",
+            "produtoInvalido": "Produto indisponível ou inexistente.",
+            "enderecoObrigatorio": "Selecione um endereço para entrega.",
+            "enderecoInvalido": "Endereço inválido.",
+            "enderecoNaoPermitido": "O endereço não pertence a este cliente.",
+            "naoEncontrado": "Pedido não encontrado.",
+            "transicaoInvalida": "O pedido já está em estado final.",
+            "cancelamentoNaoPermitido": "Este pedido não pode mais ser cancelado.",
+            "concorrencia": "O pedido mudou; recarregamos o estado atual.",
+            "generico": "Não foi possível concluir a operação."
         }
     },
     "notFound": {

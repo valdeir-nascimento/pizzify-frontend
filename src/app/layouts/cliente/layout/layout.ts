@@ -14,15 +14,20 @@ import { PzNavItem } from '@shared/ui/nav/pz-nav';
 export class ClienteLayout {
     private readonly session = inject(SessionStore);
 
-    // "Minha conta" só aparece para o cliente autenticado.
+    // Cardápio é público; carrinho, "meus pedidos" e "minha conta" só para o cliente autenticado.
     readonly nav = computed<readonly PzNavItem[]>(() => {
         const items: PzNavItem[] = [
             { label: 'Início', path: '/', exact: true },
+            { label: 'Cardápio', path: '/cardapio' },
             { label: 'Exemplo', path: '/exemplo' },
             { label: 'UI Kit', path: '/ui-kit' },
         ];
         if (this.session.hasRole(Role.CLIENTE)) {
-            items.push({ label: 'Minha conta', path: '/minha-conta' });
+            items.push(
+                { label: 'Carrinho', path: '/carrinho' },
+                { label: 'Meus pedidos', path: '/meus-pedidos' },
+                { label: 'Minha conta', path: '/minha-conta' },
+            );
         }
         return items;
     });

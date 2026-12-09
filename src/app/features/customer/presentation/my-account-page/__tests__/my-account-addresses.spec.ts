@@ -19,7 +19,7 @@ import { SetDefaultAddressUseCase } from '../../../application/set-default-addre
 import { CepLookupGateway } from '../../../application/ports/cep-lookup.gateway';
 import { CepLookupHttpGateway } from '../../../infrastructure/cep-lookup-http.gateway';
 import { LookupCepUseCase } from '../../../application/lookup-cep/lookup-cep.use-case';
-import { CustomerLinkStore } from '../../customer-link-store';
+import { CustomerLinkStore } from '@core/auth/customer-link-store';
 import { MyAccountPage } from '../my-account-page';
 
 const BASE = 'http://localhost:8080';

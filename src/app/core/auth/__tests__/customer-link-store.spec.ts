@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { Role } from '@core/auth/role';
-import { SessionStore } from '@core/auth/session-store';
+import { Role } from '../role';
+import { SessionStore } from '../session-store';
 import { CustomerLinkStore } from '../customer-link-store';
 
 describe('CustomerLinkStore', () => {

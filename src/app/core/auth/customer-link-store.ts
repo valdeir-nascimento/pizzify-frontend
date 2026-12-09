@@ -1,7 +1,14 @@
 import { Injectable, inject } from '@angular/core';
-import { SessionStore } from '@core/auth/session-store';
+import { SessionStore } from './session-store';
 
-@Injectable()
+/**
+ * Vínculo LOCAL entre a conta autenticada (por `principal.subject`) e o cliente
+ * (customerId) do domínio de Clientes. Não há endpoint para esse mapeamento, então
+ * ele é mantido no navegador. Vive no core (ao lado da sessão) por ser identidade
+ * transversal: tanto o autosserviço de clientes quanto o de pedidos o consultam,
+ * sem que uma feature importe a outra.
+ */
+@Injectable({ providedIn: 'root' })
 export class CustomerLinkStore {
     private static readonly STORAGE_KEY = 'pizzify.customer-link';
 

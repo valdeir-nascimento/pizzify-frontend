@@ -13,7 +13,7 @@ import { GetCustomerQuery } from '../../application/get-customer/get-customer.qu
 import { GetCustomerUseCase } from '../../application/get-customer/get-customer.use-case';
 import { UpdateCustomerCommand } from '../../application/update-customer/update-customer.command';
 import { UpdateCustomerUseCase } from '../../application/update-customer/update-customer.use-case';
-import { CustomerLinkStore } from '../customer-link-store';
+import { CustomerLinkStore } from '@core/auth/customer-link-store';
 
 type AccountMode = 'loading' | 'create' | 'view';
 

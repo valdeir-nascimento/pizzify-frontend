@@ -102,6 +102,31 @@ quando violadas.
   seções, já que o produto carrega apenas `categoryId`. Desativar categoria com produtos associados é
   bloqueado pelo backend (`category.has_products`) e refletido como mensagem.
 
+### Pedidos (feature 019)
+
+- Bounded context próprio `features/order`, consumindo o backend 005 (order-management) sem alterá-lo.
+  Duas superfícies:
+  - **Gestão (equipe)** em `/admin/pedidos` (guarda ATENDENTE/GERENTE/ADMINISTRADOR): lista paginada com
+    filtro por cliente e por status, registro de pedido (`/admin/pedidos/novo`: cliente ativo, tipo,
+    endereço do cliente quando entrega, linhas de item) e detalhe (`/admin/pedidos/:id`) com as ações
+    **Avançar**/**Cancelar** oferecidas apenas quando o ciclo de vida permite.
+  - **Autosserviço (cliente)** em `/carrinho` e `/meus-pedidos` (guarda CLIENTE): o cliente monta o pedido
+    pela vitrine 018 (`/cardapio` ganha "Adicionar ao carrinho"), revisa no carrinho, escolhe entrega/retirada
+    e finaliza; acompanha os próprios pedidos em `/meus-pedidos` (detalhe somente-leitura, sem ações).
+- **Carrinho em `core/cart`** (`CartStore`, `providedIn: 'root'`, cesta genérica persistida em
+  `localStorage` `pizzify.cart`) e **vínculo conta↔cliente em `core/auth`** (`CustomerLinkStore`, movido da
+  015): ambos vivem no core porque o Sheriff isola features entre si — a vitrine (`features/product`) e os
+  pedidos (`features/order`) compartilham o carrinho sem se importarem.
+- **ACL de leitura no frontend**: a feature `order` tem seus próprios gateways de consulta a clientes ativos
+  (`/customers?status=ACTIVE`), endereços do cliente (`/customers/{id}/addresses`) e produtos disponíveis
+  (`/products?availability=AVAILABLE`), sem depender de outra feature.
+- Domínio: VOs `Quantity` (inteiro ≥ 1) e `Money` (centavos, BRL), `OrderDraft` que acumula erros
+  (`order.validation_failed`), enums `OrderStatus` (RECEBIDO/EM_PREPARO/SAIU_PARA_ENTREGA/
+  PRONTO_PARA_RETIRADA/ENTREGUE/CANCELADO) e `DeliveryType` (ENTREGA/RETIRADA) traduzidos na borda por
+  codecs EN↔PT. `OrderLifecycle` decide próxima etapa por tipo (entrega × retirada), elegibilidade de
+  cancelamento e estado terminal; conflitos do backend (409 `transition.invalid`/`cancel.not_allowed`/
+  `concurrent_modification`) exibem mensagem e recarregam o estado vigente.
+
 ## Configuração por ambiente (sem recompilar)
 
 `src/assets/config.json` é lido no bootstrap e exposto como `AppConfig` (injetável, somente leitura).

@@ -1,8 +1,17 @@
 <div class="menu">
     <header class="menu__head">
-        <h1 class="pz-title-2">Cardápio</h1>
-        <p class="pz-small menu__subtitle">Escolha entre os itens disponíveis.</p>
+        <div>
+            <h1 class="pz-title-2">Cardápio</h1>
+            <p class="pz-small menu__subtitle">Escolha entre os itens disponíveis.</p>
+        </div>
+        <a routerLink="/carrinho">
+            <pz-button variant="ghost">Ver carrinho ({{ cartCount() }})</pz-button>
+        </a>
     </header>
+
+    @if (addedNotice()) {
+        <p class="menu__notice pz-small" role="status">{{ addedNotice() }}</p>
+    }
 
     @if (loading()) {
         <p class="pz-small">Carregando cardápio…</p>
@@ -22,7 +31,10 @@
                                     <span class="pz-small menu__desc">{{ product.description }}</span>
                                 }
                             </div>
-                            <span class="menu__price">{{ product.price.format() }}</span>
+                            <div class="menu__buy">
+                                <span class="menu__price">{{ product.price.format() }}</span>
+                                <pz-button size="sm" (click)="addToCart(product)">Adicionar ao carrinho</pz-button>
+                            </div>
                         </li>
                     }
                 </ul>

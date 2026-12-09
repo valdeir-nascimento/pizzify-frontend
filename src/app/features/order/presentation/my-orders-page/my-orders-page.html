@@ -1,0 +1,34 @@
+<div class="my-orders">
+    <header class="my-orders__head">
+        <h1 class="pz-title-2">Meus pedidos</h1>
+    </header>
+
+    <pz-panel heading="Pedidos">
+        @if (!hasLink()) {
+            <p class="my-orders__notice pz-small" role="status">
+                Complete seu cadastro em "Minha conta" para ver seus pedidos.
+            </p>
+            <a routerLink="/minha-conta"><pz-button variant="ghost">Ir para Minha conta</pz-button></a>
+        } @else if (loading()) {
+            <p class="pz-small">Carregando…</p>
+        } @else if (orders().length === 0) {
+            <p class="pz-small">Você ainda não tem pedidos.</p>
+        } @else {
+            <ul class="my-orders__list">
+                @for (order of orders(); track order.id) {
+                    <li class="my-orders__item">
+                        <div class="my-orders__data">
+                            <span class="my-orders__total">{{ order.total.format() }}</span>
+                            <span class="pz-small my-orders__meta">{{ statusLabel(order.status) }}</span>
+                        </div>
+                        <a [routerLink]="[order.id]"><pz-button size="sm" variant="ghost">Acompanhar</pz-button></a>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (generalError()) {
+            <p class="my-orders__error pz-small" role="alert">{{ generalError() }}</p>
+        }
+    </pz-panel>
+</div>

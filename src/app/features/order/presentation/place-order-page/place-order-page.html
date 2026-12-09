@@ -1,0 +1,111 @@
+<div class="place-order">
+    <header class="place-order__head">
+        <h1 class="pz-title-2">Novo pedido</h1>
+        <a routerLink="/admin/pedidos"><pz-button variant="ghost">Voltar</pz-button></a>
+    </header>
+
+    <pz-panel heading="Dados do pedido">
+        <form class="place-order__form" (submit)="onSubmit($event)" novalidate>
+            <label class="place-order__field">
+                <span class="pz-small">Cliente</span>
+                <select class="place-order__select" (change)="onCustomerChange($event)">
+                    <option value="" [selected]="customerId() === ''">Selecione o cliente…</option>
+                    @for (customer of customers(); track customer.id) {
+                        <option [value]="customer.id" [selected]="customer.id === customerId()">
+                            {{ customer.name }}
+                        </option>
+                    }
+                </select>
+                @if (customerError()) {
+                    <span class="place-order__error pz-small" role="alert">{{ customerError() }}</span>
+                }
+            </label>
+
+            <label class="place-order__field">
+                <span class="pz-small">Tipo</span>
+                <select class="place-order__select" (change)="onTypeChange($event)">
+                    <option [value]="DeliveryType.ENTREGA" [selected]="deliveryType() === DeliveryType.ENTREGA">
+                        Entrega
+                    </option>
+                    <option [value]="DeliveryType.RETIRADA" [selected]="deliveryType() === DeliveryType.RETIRADA">
+                        Retirada
+                    </option>
+                </select>
+            </label>
+
+            @if (isDelivery()) {
+                <label class="place-order__field">
+                    <span class="pz-small">Endereço</span>
+                    <select class="place-order__select" (change)="onAddressChange($event)">
+                        <option value="" [selected]="addressId() === ''">Selecione o endereço…</option>
+                        @for (address of addresses(); track address.id) {
+                            <option [value]="address.id" [selected]="address.id === addressId()">
+                                {{ address.label }}
+                            </option>
+                        }
+                    </select>
+                    @if (addressError()) {
+                        <span class="place-order__error pz-small" role="alert">{{ addressError() }}</span>
+                    }
+                </label>
+            }
+
+            <fieldset class="place-order__items">
+                <legend class="pz-small">Itens</legend>
+
+                <div class="place-order__add">
+                    <select class="place-order__select" aria-label="Produto" (change)="onProductChange($event)">
+                        <option value="" [selected]="draftProductId() === ''">Selecione um produto…</option>
+                        @for (product of products(); track product.id) {
+                            <option [value]="product.id" [selected]="product.id === draftProductId()">
+                                {{ product.name }} — {{ product.price.format() }}
+                            </option>
+                        }
+                    </select>
+                    <input
+                        class="place-order__qty"
+                        type="number"
+                        min="1"
+                        aria-label="Quantidade"
+                        [value]="draftQuantity()"
+                        (input)="onQuantityInput($event)"
+                    />
+                    <pz-button type="button" variant="ghost" (click)="addItem()">Adicionar item</pz-button>
+                </div>
+
+                @if (items().length > 0) {
+                    <ul class="place-order__list">
+                        @for (line of items(); track line.productId) {
+                            <li class="place-order__line">
+                                <span>{{ line.productName }}</span>
+                                <span class="pz-small">× {{ line.quantity }}</span>
+                                <pz-button
+                                    type="button"
+                                    size="sm"
+                                    variant="ghost"
+                                    (click)="removeItem(line.productId)"
+                                >
+                                    Remover
+                                </pz-button>
+                            </li>
+                        }
+                    </ul>
+                }
+                @if (itemsError()) {
+                    <span class="place-order__error pz-small" role="alert">{{ itemsError() }}</span>
+                }
+            </fieldset>
+
+            @if (generalError()) {
+                <p class="place-order__error pz-small" role="alert">{{ generalError() }}</p>
+            }
+
+            <div class="place-order__actions">
+                <pz-button type="submit" [loading]="submitting()" [disabled]="!canSubmit()">
+                    Registrar pedido
+                </pz-button>
+                <a routerLink="/admin/pedidos"><pz-button type="button" variant="ghost">Cancelar</pz-button></a>
+            </div>
+        </form>
+    </pz-panel>
+</div>

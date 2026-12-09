@@ -43,6 +43,13 @@ export const routes: Routes = [
                     import('@features/product/product.routes').then((m) => m.productAdminRoutes),
             },
             {
+                // Gestão de pedidos: lista/registro/ciclo de vida (equipe).
+                path: 'pedidos',
+                canActivate: [requireRoles(Role.ATENDENTE, Role.GERENTE, Role.ADMINISTRADOR)],
+                loadChildren: () =>
+                    import('@features/order/order.routes').then((m) => m.orderAdminRoutes),
+            },
+            {
                 path: '**',
                 loadComponent: () =>
                     import('@shared/ui/not-found/not-found').then((m) => m.NotFound),
@@ -114,6 +121,19 @@ export const routes: Routes = [
                 canActivate: [requireRoles(Role.CLIENTE)],
                 loadChildren: () =>
                     import('@features/customer/customer.routes').then((m) => m.customerAccountRoutes),
+            },
+            {
+                // Carrinho + checkout do cliente.
+                path: 'carrinho',
+                canActivate: [requireRoles(Role.CLIENTE)],
+                loadChildren: () => import('@features/order/order.routes').then((m) => m.orderCartRoutes),
+            },
+            {
+                // Acompanhamento dos pedidos do próprio cliente.
+                path: 'meus-pedidos',
+                canActivate: [requireRoles(Role.CLIENTE)],
+                loadChildren: () =>
+                    import('@features/order/order.routes').then((m) => m.orderMyOrdersRoutes),
             },
             {
                 path: '**',

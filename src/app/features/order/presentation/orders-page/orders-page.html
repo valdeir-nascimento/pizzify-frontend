@@ -1,0 +1,75 @@
+<div class="orders">
+    <header class="orders__head">
+        <h1 class="pz-title-2">Pedidos</h1>
+        <a routerLink="novo"><pz-button>Novo pedido</pz-button></a>
+    </header>
+
+    <pz-panel heading="Pedidos">
+        <div class="orders__filters">
+            <label class="orders__filter">
+                <span class="pz-small">Cliente</span>
+                <select class="orders__select" (change)="onCustomerChange($event)">
+                    <option value="ALL">Todos</option>
+                    @for (customer of customers(); track customer.id) {
+                        <option [value]="customer.id">{{ customer.name }}</option>
+                    }
+                </select>
+            </label>
+
+            <div class="orders__filter">
+                <span class="pz-small">Status</span>
+                <div class="orders__chips">
+                    <pz-button
+                        size="sm"
+                        [variant]="statusFilter() === 'ALL' ? 'primary' : 'ghost'"
+                        (click)="setStatusFilter('ALL')"
+                    >
+                        Todos
+                    </pz-button>
+                    @for (status of statusOptions; track status) {
+                        <pz-button
+                            size="sm"
+                            [variant]="statusFilter() === status ? 'primary' : 'ghost'"
+                            (click)="setStatusFilter(status)"
+                        >
+                            {{ statusLabel(status) }}
+                        </pz-button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (loading()) {
+            <p class="pz-small">Carregando…</p>
+        } @else if (orders().length === 0) {
+            <p class="pz-small">Nenhum pedido encontrado.</p>
+        } @else {
+            <ul class="orders__list">
+                @for (order of orders(); track order.id) {
+                    <li class="orders__item">
+                        <div class="orders__data">
+                            <span class="orders__customer">{{ order.customerName }}</span>
+                            <span class="pz-small orders__meta">
+                                {{ typeLabel(order.deliveryType) }} · {{ order.total.format() }} ·
+                                {{ statusLabel(order.status) }}
+                            </span>
+                        </div>
+                        <div class="orders__actions">
+                            <a [routerLink]="[order.id]"><pz-button size="sm" variant="ghost">Ver</pz-button></a>
+                        </div>
+                    </li>
+                }
+            </ul>
+
+            <div class="orders__pager">
+                <pz-button variant="ghost" [disabled]="!hasPrev()" (click)="prev()">Anterior</pz-button>
+                <span class="pz-small">Página {{ page() + 1 }} de {{ totalPages() }}</span>
+                <pz-button variant="ghost" [disabled]="!hasNext()" (click)="next()">Próxima</pz-button>
+            </div>
+        }
+
+        @if (generalError()) {
+            <p class="orders__error pz-small" role="alert">{{ generalError() }}</p>
+        }
+    </pz-panel>
+</div>
