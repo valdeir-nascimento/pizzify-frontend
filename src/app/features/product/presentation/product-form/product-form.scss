@@ -1,0 +1,44 @@
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-4);
+    max-width: 640px;
+}
+
+.product-form__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pz-space-3);
+}
+
+.product-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-3);
+}
+
+.product-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-1);
+}
+
+.product-form__textarea,
+.product-form__select {
+    padding: var(--pz-space-2);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 30%, transparent);
+    border-radius: var(--pz-radius-sm);
+    background: var(--pz-surface);
+    color: var(--pz-text);
+    font: inherit;
+}
+
+.product-form__actions {
+    display: flex;
+    gap: var(--pz-space-3);
+}
+
+.product-form__error {
+    color: var(--pz-danger);
+}

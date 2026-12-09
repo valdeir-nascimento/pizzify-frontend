@@ -151,6 +151,90 @@
             "enderecoObrigatorio": "Ao menos um endereço de entrega é obrigatório."
         }
     },
+    "product": {
+        "menu": {
+            "titulo": "Cardápio",
+            "subtitulo": "Escolha entre os itens disponíveis.",
+            "carregando": "Carregando cardápio…",
+            "vazio": "Nenhum item disponível no momento."
+        },
+        "lista": {
+            "titulo": "Cardápio",
+            "produtos": "Produtos",
+            "categorias": "Categorias",
+            "novo": "Novo produto",
+            "vazio": "Nenhum produto encontrado.",
+            "filtroCategoria": "Categoria",
+            "filtroDisponibilidade": "Disponibilidade",
+            "todas": "Todas",
+            "disponiveis": "Disponíveis",
+            "indisponiveis": "Indisponíveis",
+            "editar": "Editar",
+            "tornarIndisponivel": "Tornar indisponível",
+            "tornarDisponivel": "Tornar disponível",
+            "anterior": "Anterior",
+            "proxima": "Próxima",
+            "disponivel": "Disponível",
+            "indisponivel": "Indisponível",
+            "indisponivelFeito": "Produto tornado indisponível.",
+            "disponivelFeito": "Produto tornado disponível."
+        },
+        "form": {
+            "novo": "Novo produto",
+            "editar": "Editar produto",
+            "voltar": "Voltar",
+            "nome": "Nome",
+            "descricao": "Descrição (opcional)",
+            "categoria": "Categoria",
+            "selecione": "Selecione…",
+            "preco": "Preço (R$)",
+            "cadastrar": "Cadastrar",
+            "salvar": "Salvar",
+            "cancelar": "Cancelar",
+            "criado": "Produto criado.",
+            "atualizado": "Produto atualizado."
+        },
+        "categorias": {
+            "titulo": "Categorias do cardápio",
+            "voltar": "Voltar ao cardápio",
+            "painel": "Categorias",
+            "nova": "Nova categoria",
+            "editar": "Editar categoria",
+            "nome": "Nome",
+            "salvar": "Salvar",
+            "cancelar": "Cancelar",
+            "vazio": "Nenhuma categoria encontrada.",
+            "todas": "Todas",
+            "ativas": "Ativas",
+            "inativas": "Inativas",
+            "ativa": "Ativa",
+            "inativa": "Inativa",
+            "desativar": "Desativar",
+            "reativar": "Reativar",
+            "criada": "Categoria criada.",
+            "atualizada": "Categoria atualizada.",
+            "desativada": "Categoria desativada.",
+            "reativada": "Categoria reativada."
+        },
+        "status": {
+            "ATIVA": "Ativa",
+            "INATIVA": "Inativa"
+        },
+        "disponibilidade": {
+            "DISPONIVEL": "Disponível",
+            "INDISPONIVEL": "Indisponível"
+        },
+        "erros": {
+            "categoriaNomeDuplicado": "Já existe uma categoria com esse nome.",
+            "categoriaComProdutos": "Há produtos associados; reassocie-os antes de desativar.",
+            "categoriaNaoEncontrada": "Categoria não encontrada.",
+            "produtoNomeDuplicado": "Já existe um produto com esse nome.",
+            "produtoCategoriaInvalida": "Categoria inválida para o produto.",
+            "produtoPrecoInvalido": "Preço inválido.",
+            "produtoNaoEncontrado": "Produto não encontrado.",
+            "generico": "Não foi possível concluir a operação."
+        }
+    },
     "notFound": {
         "title": "Página não encontrada",
         "message": "O endereço acessado não existe ou foi movido.",

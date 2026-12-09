@@ -1,0 +1,53 @@
+<div class="product-form">
+    <header class="product-form__head">
+        <h1 class="pz-title-2">{{ isEdit() ? 'Editar produto' : 'Novo produto' }}</h1>
+        <a routerLink="/admin/cardapio"><pz-button variant="ghost">Voltar</pz-button></a>
+    </header>
+
+    <pz-panel [heading]="isEdit() ? 'Dados do produto' : 'Cadastrar produto'">
+        <form class="product-form__form" (submit)="onSubmit($event)" novalidate>
+            <pz-input label="Nome" [(value)]="name" [error]="nameError()" />
+
+            <label class="product-form__field">
+                <span class="pz-small">Descrição (opcional)</span>
+                <textarea
+                    class="product-form__textarea"
+                    rows="3"
+                    [value]="description()"
+                    (input)="description.set($any($event.target).value)"
+                ></textarea>
+                @if (descriptionError()) {
+                    <span class="product-form__error pz-small" role="alert">{{ descriptionError() }}</span>
+                }
+            </label>
+
+            <label class="product-form__field">
+                <span class="pz-small">Categoria</span>
+                <select class="product-form__select" (change)="onCategorySelect($event)">
+                    <option value="" [selected]="categoryId() === ''">Selecione…</option>
+                    @for (category of categories(); track category.id) {
+                        <option [value]="category.id" [selected]="category.id === categoryId()">
+                            {{ category.name }}
+                        </option>
+                    }
+                </select>
+                @if (categoryError()) {
+                    <span class="product-form__error pz-small" role="alert">{{ categoryError() }}</span>
+                }
+            </label>
+
+            <pz-input label="Preço (R$)" [(value)]="price" [error]="priceError()" />
+
+            @if (generalError()) {
+                <p class="product-form__error pz-small" role="alert">{{ generalError() }}</p>
+            }
+
+            <div class="product-form__actions">
+                <pz-button type="submit" [loading]="submitting()">
+                    {{ isEdit() ? 'Salvar' : 'Cadastrar' }}
+                </pz-button>
+                <a routerLink="/admin/cardapio"><pz-button type="button" variant="ghost">Cancelar</pz-button></a>
+            </div>
+        </form>
+    </pz-panel>
+</div>

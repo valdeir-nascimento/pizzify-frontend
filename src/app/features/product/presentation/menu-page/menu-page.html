@@ -1,0 +1,32 @@
+<div class="menu">
+    <header class="menu__head">
+        <h1 class="pz-title-2">Cardápio</h1>
+        <p class="pz-small menu__subtitle">Escolha entre os itens disponíveis.</p>
+    </header>
+
+    @if (loading()) {
+        <p class="pz-small">Carregando cardápio…</p>
+    } @else if (error()) {
+        <p class="menu__error pz-small" role="alert">{{ error() }}</p>
+    } @else if (isEmpty()) {
+        <p class="pz-small">Nenhum item disponível no momento.</p>
+    } @else if (menu(); as menu) {
+        @for (section of menu.sections; track section.category.id) {
+            <pz-panel [heading]="section.category.name">
+                <ul class="menu__list">
+                    @for (product of section.products; track product.id) {
+                        <li class="menu__item">
+                            <div class="menu__data">
+                                <span class="menu__name">{{ product.name }}</span>
+                                @if (product.description) {
+                                    <span class="pz-small menu__desc">{{ product.description }}</span>
+                                }
+                            </div>
+                            <span class="menu__price">{{ product.price.format() }}</span>
+                        </li>
+                    }
+                </ul>
+            </pz-panel>
+        }
+    }
+</div>

@@ -85,6 +85,23 @@ quando violadas.
 - Degradação graciosa: formato inválido (local), CEP não encontrado (404), fonte indisponível (503) e
   timeout exibem mensagem e mantêm o cadastro manual da 016 intacto. Vive dentro de `features/customer`.
 
+### Cardápio (feature 018)
+
+- Bounded context próprio `features/product` (independente de `customer`; o Sheriff isola features entre si),
+  consumindo o backend 004 (product-catalog) sem alterá-lo. Duas superfícies:
+  - **Gestão (equipe)** em `/admin/cardapio` (guarda ATENDENTE/GERENTE/ADMINISTRADOR): CRUD de produtos
+    (`/admin/cardapio`, `.../novo`, `.../:id/editar`) e de categorias (`/admin/cardapio/categorias`), além de
+    alternar disponibilidade do produto e ativar/desativar categoria.
+  - **Vitrine (cliente)** em `/cardapio` (rota pública, sob a raiz cliente): somente leitura, agrupa os
+    produtos disponíveis por categoria ativa; categorias sem produtos disponíveis são omitidas.
+- Domínio: VO `Price` (centavos inteiros, aceita "39,90"/"39.90"/39.9, formata em BRL), `CategoryName`,
+  `ProductName`, `ProductDescription`; enums `CategoryStatus` (ATIVA/INATIVA) e `ProductAvailability`
+  (DISPONIVEL/INDISPONIVEL) traduzidos na borda por codecs (`ACTIVE↔ATIVA`, `AVAILABLE↔DISPONIVEL`),
+  espelhando o status-codec da 015.
+- `LoadMenuUseCase` compõe duas leituras (categorias ativas + produtos disponíveis, `size=100`) e monta as
+  seções, já que o produto carrega apenas `categoryId`. Desativar categoria com produtos associados é
+  bloqueado pelo backend (`category.has_products`) e refletido como mensagem.
+
 ## Configuração por ambiente (sem recompilar)
 
 `src/assets/config.json` é lido no bootstrap e exposto como `AppConfig` (injetável, somente leitura).

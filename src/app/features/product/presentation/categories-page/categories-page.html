@@ -1,0 +1,109 @@
+<div class="categories">
+    <header class="categories__head">
+        <h1 class="pz-title-2">Categorias do cardápio</h1>
+        <div class="categories__head-actions">
+            <a routerLink=".."><pz-button variant="ghost">Voltar ao cardápio</pz-button></a>
+            @if (mode() === 'list') {
+                <pz-button (click)="startAdd()">Nova categoria</pz-button>
+            }
+        </div>
+    </header>
+
+    <pz-panel heading="Categorias">
+        @if (mode() !== 'list') {
+            <form class="categories__form" (submit)="onSubmit($event)" novalidate>
+                <h2 class="pz-small categories__form-title">
+                    {{ mode() === 'edit' ? 'Editar categoria' : 'Nova categoria' }}
+                </h2>
+                <pz-input label="Nome" [(value)]="name" [error]="nameError()" />
+                @if (generalError()) {
+                    <p class="categories__error pz-small" role="alert">{{ generalError() }}</p>
+                }
+                <div class="categories__form-actions">
+                    <pz-button type="submit" [loading]="busy()">Salvar</pz-button>
+                    <pz-button type="button" variant="ghost" (click)="cancel()">Cancelar</pz-button>
+                </div>
+            </form>
+        } @else {
+            <div class="categories__filters">
+                <pz-button
+                    size="sm"
+                    [variant]="filter() === 'ALL' ? 'primary' : 'ghost'"
+                    (click)="setFilter('ALL')"
+                >
+                    Todas
+                </pz-button>
+                <pz-button
+                    size="sm"
+                    [variant]="filter() === CategoryStatus.ATIVA ? 'primary' : 'ghost'"
+                    (click)="setFilter(CategoryStatus.ATIVA)"
+                >
+                    Ativas
+                </pz-button>
+                <pz-button
+                    size="sm"
+                    [variant]="filter() === CategoryStatus.INATIVA ? 'primary' : 'ghost'"
+                    (click)="setFilter(CategoryStatus.INATIVA)"
+                >
+                    Inativas
+                </pz-button>
+            </div>
+
+            @if (loading()) {
+                <p class="pz-small">Carregando…</p>
+            } @else if (categories().length === 0) {
+                <p class="pz-small">Nenhuma categoria encontrada.</p>
+            } @else {
+                <ul class="categories__list">
+                    @for (category of categories(); track category.id) {
+                        <li class="categories__item">
+                            <div class="categories__data">
+                                <span class="categories__name">{{ category.name }}</span>
+                                <span class="pz-small categories__status">
+                                    {{ category.status === CategoryStatus.ATIVA ? 'Ativa' : 'Inativa' }}
+                                </span>
+                            </div>
+                            <div class="categories__actions">
+                                <pz-button size="sm" variant="ghost" (click)="startEdit(category)">
+                                    Editar
+                                </pz-button>
+                                @if (category.status === CategoryStatus.ATIVA) {
+                                    <pz-button
+                                        size="sm"
+                                        variant="ghost"
+                                        [disabled]="busy()"
+                                        (click)="onDeactivate(category)"
+                                    >
+                                        Desativar
+                                    </pz-button>
+                                } @else {
+                                    <pz-button
+                                        size="sm"
+                                        variant="ghost"
+                                        [disabled]="busy()"
+                                        (click)="onReactivate(category)"
+                                    >
+                                        Reativar
+                                    </pz-button>
+                                }
+                            </div>
+                        </li>
+                    }
+                </ul>
+
+                <div class="categories__pager">
+                    <pz-button variant="ghost" [disabled]="!hasPrev()" (click)="prev()">Anterior</pz-button>
+                    <span class="pz-small">Página {{ page() + 1 }} de {{ totalPages() }}</span>
+                    <pz-button variant="ghost" [disabled]="!hasNext()" (click)="next()">Próxima</pz-button>
+                </div>
+            }
+
+            @if (notice()) {
+                <p class="categories__notice pz-small" role="status">{{ notice() }}</p>
+            }
+            @if (generalError()) {
+                <p class="categories__error pz-small" role="alert">{{ generalError() }}</p>
+            }
+        }
+    </pz-panel>
+</div>

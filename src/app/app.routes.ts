@@ -36,6 +36,13 @@ export const routes: Routes = [
                     import('@features/customer/customer.routes').then((m) => m.customerAdminRoutes),
             },
             {
+                // Gestão do cardápio: categorias e produtos (equipe).
+                path: 'cardapio',
+                canActivate: [requireRoles(Role.ATENDENTE, Role.GERENTE, Role.ADMINISTRADOR)],
+                loadChildren: () =>
+                    import('@features/product/product.routes').then((m) => m.productAdminRoutes),
+            },
+            {
                 path: '**',
                 loadComponent: () =>
                     import('@shared/ui/not-found/not-found').then((m) => m.NotFound),
@@ -94,6 +101,12 @@ export const routes: Routes = [
                 path: 'ui-kit',
                 loadComponent: () =>
                     import('@shared/ui/catalog/ui-kit-catalog').then((m) => m.UiKitCatalog),
+            },
+            {
+                // Vitrine do cardápio: navegação pública dos itens disponíveis.
+                path: 'cardapio',
+                loadChildren: () =>
+                    import('@features/product/product.routes').then((m) => m.productCatalogRoutes),
             },
             {
                 // Minha conta: autosserviço do cliente autenticado.

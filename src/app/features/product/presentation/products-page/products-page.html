@@ -1,0 +1,107 @@
+<div class="products">
+    <header class="products__head">
+        <h1 class="pz-title-2">Cardápio</h1>
+        <div class="products__head-actions">
+            <a routerLink="categorias"><pz-button variant="ghost">Categorias</pz-button></a>
+            <a routerLink="novo"><pz-button>Novo produto</pz-button></a>
+        </div>
+    </header>
+
+    <pz-panel heading="Produtos">
+        <div class="products__filters">
+            <label class="products__filter">
+                <span class="pz-small">Categoria</span>
+                <select class="products__select" (change)="onCategoryChange($event)">
+                    <option value="ALL">Todas</option>
+                    @for (category of categories(); track category.id) {
+                        <option [value]="category.id">{{ category.name }}</option>
+                    }
+                </select>
+            </label>
+
+            <div class="products__filter">
+                <span class="pz-small">Disponibilidade</span>
+                <div class="products__chips">
+                    <pz-button
+                        size="sm"
+                        [variant]="availabilityFilter() === 'ALL' ? 'primary' : 'ghost'"
+                        (click)="setAvailabilityFilter('ALL')"
+                    >
+                        Todas
+                    </pz-button>
+                    <pz-button
+                        size="sm"
+                        [variant]="availabilityFilter() === ProductAvailability.DISPONIVEL ? 'primary' : 'ghost'"
+                        (click)="setAvailabilityFilter(ProductAvailability.DISPONIVEL)"
+                    >
+                        Disponíveis
+                    </pz-button>
+                    <pz-button
+                        size="sm"
+                        [variant]="availabilityFilter() === ProductAvailability.INDISPONIVEL ? 'primary' : 'ghost'"
+                        (click)="setAvailabilityFilter(ProductAvailability.INDISPONIVEL)"
+                    >
+                        Indisponíveis
+                    </pz-button>
+                </div>
+            </div>
+        </div>
+
+        @if (loading()) {
+            <p class="pz-small">Carregando…</p>
+        } @else if (products().length === 0) {
+            <p class="pz-small">Nenhum produto encontrado.</p>
+        } @else {
+            <ul class="products__list">
+                @for (product of products(); track product.id) {
+                    <li class="products__item">
+                        <div class="products__data">
+                            <span class="products__name">{{ product.name }}</span>
+                            <span class="pz-small products__meta">
+                                {{ categoryName(product.categoryId) }} · {{ product.price.format() }} ·
+                                {{ product.availability === ProductAvailability.DISPONIVEL ? 'Disponível' : 'Indisponível' }}
+                            </span>
+                        </div>
+                        <div class="products__actions">
+                            <a [routerLink]="[product.id, 'editar']">
+                                <pz-button size="sm" variant="ghost">Editar</pz-button>
+                            </a>
+                            @if (product.availability === ProductAvailability.DISPONIVEL) {
+                                <pz-button
+                                    size="sm"
+                                    variant="ghost"
+                                    [disabled]="busy()"
+                                    (click)="onDeactivate(product)"
+                                >
+                                    Tornar indisponível
+                                </pz-button>
+                            } @else {
+                                <pz-button
+                                    size="sm"
+                                    variant="ghost"
+                                    [disabled]="busy()"
+                                    (click)="onReactivate(product)"
+                                >
+                                    Tornar disponível
+                                </pz-button>
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+
+            <div class="products__pager">
+                <pz-button variant="ghost" [disabled]="!hasPrev()" (click)="prev()">Anterior</pz-button>
+                <span class="pz-small">Página {{ page() + 1 }} de {{ totalPages() }}</span>
+                <pz-button variant="ghost" [disabled]="!hasNext()" (click)="next()">Próxima</pz-button>
+            </div>
+        }
+
+        @if (notice()) {
+            <p class="products__notice pz-small" role="status">{{ notice() }}</p>
+        }
+        @if (generalError()) {
+            <p class="products__error pz-small" role="alert">{{ generalError() }}</p>
+        }
+    </pz-panel>
+</div>
