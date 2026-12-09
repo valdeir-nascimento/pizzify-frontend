@@ -133,6 +133,12 @@
                 "clienteInativo": "Cliente inativo: operação não permitida.",
                 "naoEncontrado": "Endereço não encontrado.",
                 "generico": "Não foi possível concluir a operação."
+            },
+            "cep": {
+                "buscar": "Buscar CEP",
+                "invalido": "CEP inválido. Informe 8 dígitos.",
+                "naoEncontrado": "CEP não encontrado.",
+                "indisponivel": "Preenchimento automático indisponível. Preencha manualmente."
             }
         },
         "status": {

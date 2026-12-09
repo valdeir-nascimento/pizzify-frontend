@@ -75,6 +75,16 @@ quando violadas.
   reflete após cada operação, e só previne a remoção do único endereço. Autopreenchimento por CEP (ViaCEP)
   é a feature 017.
 
+### Autopreenchimento por CEP (feature 017)
+
+- Ação opcional "Buscar CEP" no subformulário do `address-manager` (adicionar/editar), servindo as duas
+  superfícies sem rotas novas. Consome o endpoint do próprio backend Pizzify (`GET /cep/{cep}`, feature 003),
+  que isola o ViaCEP por ACL server-side — o navegador nunca fala com o ViaCEP.
+- VO `Cep` valida/normaliza 8 dígitos **antes** de consultar; a busca preenche logradouro, bairro, cidade e
+  UF (sugestão editável) e nunca toca número/complemento.
+- Degradação graciosa: formato inválido (local), CEP não encontrado (404), fonte indisponível (503) e
+  timeout exibem mensagem e mantêm o cadastro manual da 016 intacto. Vive dentro de `features/customer`.
+
 ## Configuração por ambiente (sem recompilar)
 
 `src/assets/config.json` é lido no bootstrap e exposto como `AppConfig` (injetável, somente leitura).

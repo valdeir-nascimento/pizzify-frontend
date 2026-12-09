@@ -226,3 +226,69 @@ export function setDefaultAddressOk(
         HttpResponse.json(addressResponse({ id: addressId, ...address, default: true }), { status: 200 }),
     );
 }
+
+/* ----------------------------- CEP lookup (feature 017) ----------------------------- */
+
+interface CepLookupBody {
+    readonly cep?: string;
+    readonly street?: string;
+    readonly district?: string;
+    readonly city?: string;
+    readonly state?: string;
+}
+
+export function lookupCepOk(base: string, cep: CepLookupBody): RequestHandler {
+    return http.get(`${base}/cep/:cep`, () =>
+        HttpResponse.json(
+            {
+                cep: cep.cep ?? '01001000',
+                street: cep.street ?? 'Praça da Sé',
+                district: cep.district ?? 'Sé',
+                city: cep.city ?? 'São Paulo',
+                state: cep.state ?? 'SP',
+            },
+            { status: 200 },
+        ),
+    );
+}
+
+/** CEP geral de cidade: logradouro e bairro vazios (dado válido, não erro). */
+export function lookupCepCityOnly(base: string): RequestHandler {
+    return http.get(`${base}/cep/:cep`, () =>
+        HttpResponse.json(
+            { cep: '01000000', street: '', district: '', city: 'São Paulo', state: 'SP' },
+            { status: 200 },
+        ),
+    );
+}
+
+export function lookupCepNotFound(base: string): RequestHandler {
+    return http.get(`${base}/cep/:cep`, () =>
+        HttpResponse.json(
+            { errors: [{ code: 'cep.not_found', message: 'CEP não encontrado.' }] },
+            { status: 404 },
+        ),
+    );
+}
+
+export function lookupCepUnavailable(base: string): RequestHandler {
+    return http.get(`${base}/cep/:cep`, () =>
+        HttpResponse.json(
+            { errors: [{ code: 'cep.lookup_unavailable', message: 'Consulta de CEP indisponível.' }] },
+            { status: 503 },
+        ),
+    );
+}
+
+export function lookupCepInvalid(base: string): RequestHandler {
+    return http.get(`${base}/cep/:cep`, () =>
+        HttpResponse.json(
+            {
+                errors: [
+                    { code: 'customer.validation_failed', message: 'CEP inválido.', field: 'zipCode' },
+                ],
+            },
+            { status: 422 },
+        ),
+    );
+}

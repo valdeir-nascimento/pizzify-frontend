@@ -16,6 +16,9 @@ import { AddAddressUseCase } from '../../../application/add-address/add-address.
 import { UpdateAddressUseCase } from '../../../application/update-address/update-address.use-case';
 import { RemoveAddressUseCase } from '../../../application/remove-address/remove-address.use-case';
 import { SetDefaultAddressUseCase } from '../../../application/set-default-address/set-default-address.use-case';
+import { CepLookupGateway } from '../../../application/ports/cep-lookup.gateway';
+import { CepLookupHttpGateway } from '../../../infrastructure/cep-lookup-http.gateway';
+import { LookupCepUseCase } from '../../../application/lookup-cep/lookup-cep.use-case';
 import { CustomerLinkStore } from '../../customer-link-store';
 import { MyAccountPage } from '../my-account-page';
 
@@ -44,6 +47,8 @@ function renderPage() {
             UpdateAddressUseCase,
             RemoveAddressUseCase,
             SetDefaultAddressUseCase,
+            { provide: CepLookupGateway, useClass: CepLookupHttpGateway },
+            LookupCepUseCase,
             CustomerLinkStore,
         ],
     });

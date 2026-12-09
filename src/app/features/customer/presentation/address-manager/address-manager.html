@@ -75,7 +75,22 @@
             <pz-input label="Bairro" [(value)]="district" [error]="districtError()" />
             <pz-input label="Cidade" [(value)]="city" [error]="cityError()" />
             <pz-input label="UF" [(value)]="state" [error]="stateError()" />
-            <pz-input label="CEP" [(value)]="zipCode" [error]="zipCodeError()" />
+
+            <div class="addresses__cep">
+                <pz-input label="CEP" [(value)]="zipCode" [error]="zipCodeError()" />
+                <pz-button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    [loading]="cepBusy()"
+                    (click)="onLookupCep()"
+                >
+                    Buscar CEP
+                </pz-button>
+            </div>
+            @if (cepNotice()) {
+                <p class="addresses__cep-notice pz-small" role="status">{{ cepNotice() }}</p>
+            }
 
             @if (generalError()) {
                 <p class="addresses__error pz-small" role="alert">{{ generalError() }}</p>

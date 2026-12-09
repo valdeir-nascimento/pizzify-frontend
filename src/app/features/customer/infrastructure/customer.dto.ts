@@ -44,6 +44,14 @@ export interface CustomerResponseDto {
     readonly updatedAt: string;
 }
 
+export interface CepLookupResponseDto {
+    readonly cep: string;
+    readonly street: string;
+    readonly district: string;
+    readonly city: string;
+    readonly state: string;
+}
+
 export interface CustomerPageDto {
     readonly content: readonly CustomerResponseDto[];
     readonly page: number;

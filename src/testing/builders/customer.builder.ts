@@ -110,6 +110,23 @@ export function anAddressResponseBody(overrides?: {
     };
 }
 
+/** Corpo cru de `CepLookupResponse` (API 003, feature 017) para MSW. */
+export function aCepLookupResponseBody(overrides?: {
+    cep?: string;
+    street?: string;
+    district?: string;
+    city?: string;
+    state?: string;
+}) {
+    return {
+        cep: overrides?.cep ?? '01001000',
+        street: overrides?.street ?? 'Praça da Sé',
+        district: overrides?.district ?? 'Sé',
+        city: overrides?.city ?? 'São Paulo',
+        state: overrides?.state ?? 'SP',
+    };
+}
+
 /** Corpo cru de `CustomerResponse` (API 001, status em inglês) para MSW. */
 export function aCustomerResponseBody(overrides?: {
     id?: string;

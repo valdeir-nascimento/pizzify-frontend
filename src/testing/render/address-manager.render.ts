@@ -8,6 +8,9 @@ import { AddAddressUseCase } from '@features/customer/application/add-address/ad
 import { UpdateAddressUseCase } from '@features/customer/application/update-address/update-address.use-case';
 import { RemoveAddressUseCase } from '@features/customer/application/remove-address/remove-address.use-case';
 import { SetDefaultAddressUseCase } from '@features/customer/application/set-default-address/set-default-address.use-case';
+import { CepLookupGateway } from '@features/customer/application/ports/cep-lookup.gateway';
+import { CepLookupHttpGateway } from '@features/customer/infrastructure/cep-lookup-http.gateway';
+import { LookupCepUseCase } from '@features/customer/application/lookup-cep/lookup-cep.use-case';
 import { AddressManager } from '@features/customer/presentation/address-manager/address-manager';
 
 export const ADDRESS_BASE = 'http://localhost:8080';
@@ -36,6 +39,8 @@ export function renderAddressManager(customerId = 'cus-1') {
             UpdateAddressUseCase,
             RemoveAddressUseCase,
             SetDefaultAddressUseCase,
+            { provide: CepLookupGateway, useClass: CepLookupHttpGateway },
+            LookupCepUseCase,
         ],
     });
 }

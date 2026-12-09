@@ -68,6 +68,21 @@
     gap: var(--pz-space-3);
 }
 
+.addresses__cep {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--pz-space-2);
+}
+
+.addresses__cep > pz-input {
+    flex: 1 1 auto;
+}
+
+.addresses__cep-notice {
+    color: var(--pz-text-muted);
+    margin: 0;
+}
+
 .addresses__notice {
     color: var(--pz-brand);
 }

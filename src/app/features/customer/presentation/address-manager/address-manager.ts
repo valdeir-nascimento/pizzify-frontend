@@ -12,6 +12,9 @@ import { PzButton } from '@shared/ui/button/pz-button';
 import { PzInput } from '@shared/ui/input/pz-input';
 import { AddressView } from '../../application/common/views';
 import { NewAddressInput } from '../../domain/delivery-address';
+import { CepSuggestion } from '../../domain/cep-suggestion';
+import { LookupCepQuery } from '../../application/lookup-cep/lookup-cep.query';
+import { LookupCepUseCase } from '../../application/lookup-cep/lookup-cep.use-case';
 import { ListAddressesQuery } from '../../application/list-addresses/list-addresses.query';
 import { ListAddressesUseCase } from '../../application/list-addresses/list-addresses.use-case';
 import { AddAddressCommand } from '../../application/add-address/add-address.command';
@@ -38,6 +41,7 @@ export class AddressManager implements OnInit {
     private readonly updateAddress = inject(UpdateAddressUseCase);
     private readonly removeAddress = inject(RemoveAddressUseCase);
     private readonly setDefaultAddress = inject(SetDefaultAddressUseCase);
+    private readonly lookupCep = inject(LookupCepUseCase);
 
     readonly customerId = input.required<string>();
 
@@ -63,6 +67,9 @@ export class AddressManager implements OnInit {
     readonly cityError = signal('');
     readonly stateError = signal('');
     readonly zipCodeError = signal('');
+
+    readonly cepBusy = signal(false);
+    readonly cepNotice = signal('');
 
     readonly canRemove = computed(() => this.addresses().length > 1);
 
@@ -137,6 +144,49 @@ export class AddressManager implements OnInit {
             'Endereço padrão atualizado.',
         );
         this.busy.set(false);
+    }
+
+    async onLookupCep(): Promise<void> {
+        this.cepNotice.set('');
+        this.zipCodeError.set('');
+        this.cepBusy.set(true);
+        const result = await this.lookupCep.execute(LookupCepQuery.of(this.zipCode()));
+        this.cepBusy.set(false);
+        if (result.isSuccess()) {
+            this.applySuggestion(result.value());
+        } else {
+            this.applyCepError(result.notification());
+        }
+    }
+
+    private applySuggestion(suggestion: CepSuggestion): void {
+        if (suggestion.street) {
+            this.street.set(suggestion.street);
+        }
+        if (suggestion.district) {
+            this.district.set(suggestion.district);
+        }
+        if (suggestion.city) {
+            this.city.set(suggestion.city);
+        }
+        if (suggestion.state) {
+            this.state.set(suggestion.state);
+        }
+        this.zipCode.set(this.zipCode().replace(/\D/g, ''));
+    }
+
+    private applyCepError(notification: Notification): void {
+        const error = notification.errors[0];
+        const code = error?.code ?? '';
+        if (code === 'cep.invalid' || code === 'customer.validation_failed') {
+            this.zipCodeError.set(error?.message ?? 'CEP inválido. Informe 8 dígitos.');
+            return;
+        }
+        if (code === 'cep.not_found' || code === 'resource.notFound') {
+            this.cepNotice.set('CEP não encontrado.');
+            return;
+        }
+        this.cepNotice.set('Preenchimento automático indisponível. Preencha manualmente.');
     }
 
     private async load(): Promise<void> {
@@ -215,5 +265,6 @@ export class AddressManager implements OnInit {
     private resetFeedback(): void {
         this.notice.set('');
         this.generalError.set('');
+        this.cepNotice.set('');
     }
 }
