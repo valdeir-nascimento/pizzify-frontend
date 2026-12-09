@@ -1,0 +1,76 @@
+<div class="my-account">
+    @if (mode() === 'loading') {
+        <p class="pz-small">Carregando…</p>
+    } @else {
+        <pz-panel [heading]="mode() === 'create' ? 'Complete seu cadastro' : 'Minha conta'">
+            <form class="my-account__form" (submit)="onSubmit($event)" novalidate>
+                <pz-input label="Nome" autoComplete="name" [(value)]="name" [error]="nameError()" />
+                <pz-input
+                    label="E-mail"
+                    type="email"
+                    autoComplete="email"
+                    [(value)]="email"
+                    [error]="emailError()"
+                />
+                <pz-input
+                    label="Telefone"
+                    type="tel"
+                    autoComplete="tel"
+                    hint="Com DDD, 10 a 13 dígitos."
+                    [(value)]="phone"
+                    [error]="phoneError()"
+                />
+
+                @if (mode() === 'create') {
+                    <fieldset class="my-account__address">
+                        <legend>Endereço de entrega</legend>
+                        <pz-input label="Rua" [(value)]="street" />
+                        <pz-input label="Número" [(value)]="number" />
+                        <pz-input label="Complemento" [(value)]="complement" />
+                        <pz-input label="Bairro" [(value)]="district" />
+                        <pz-input label="Cidade" [(value)]="city" />
+                        <pz-input label="UF" [(value)]="state" />
+                        <pz-input label="CEP" [(value)]="zipCode" />
+                        @if (addressError()) {
+                            <span class="my-account__error" role="alert">{{ addressError() }}</span>
+                        }
+                    </fieldset>
+                }
+
+                @if (generalError()) {
+                    <p class="my-account__error" role="alert">{{ generalError() }}</p>
+                }
+                @if (notice()) {
+                    <p class="my-account__notice" role="status">{{ notice() }}</p>
+                }
+
+                <div class="my-account__actions">
+                    <pz-button type="submit" [loading]="submitting()">
+                        {{ mode() === 'create' ? 'Criar cadastro' : 'Salvar' }}
+                    </pz-button>
+                </div>
+            </form>
+
+            @if (mode() === 'view' && customer(); as c) {
+                <section class="my-account__addresses">
+                    <h2 class="pz-title-3">Meus endereços</h2>
+                    @if (c.addresses.length === 0) {
+                        <p class="pz-small">Sem endereços cadastrados.</p>
+                    } @else {
+                        <ul>
+                            @for (address of c.addresses; track address.id) {
+                                <li>
+                                    {{ address.street }}, {{ address.number }} · {{ address.district }} ·
+                                    {{ address.city }}/{{ address.state }} · {{ address.zipCode }}
+                                    @if (address.isDefault) {
+                                        <strong class="my-account__default">(padrão)</strong>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    }
+                </section>
+            }
+        </pz-panel>
+    }
+</div>

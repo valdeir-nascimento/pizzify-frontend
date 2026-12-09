@@ -54,6 +54,17 @@ quando violadas.
 - `requireRoles` desvia ao `/acesso` com `returnUrl` quando não há sessão; 401/403 tratados no
   `errorInterceptor`. Papéis do backend (inglês) são traduzidos por ACL de borda (`role-codec`).
 
+### Clientes (feature 015)
+
+- Consome o backend 001 (`customer`): CRUD + desativação. Duas superfícies sobre os mesmos casos de uso:
+  - **Gestão (equipe)** em `/admin/clientes` (`ATENDENTE`/`GERENTE`/`ADMINISTRADOR`): listar (paginado),
+    consultar, cadastrar (`/novo`), editar (`/:id/editar`) e desativar. O backend 001 **não reativa**.
+  - **Minha conta (cliente)** em `/minha-conta` (`CLIENTE`): autosserviço — completa o próprio cadastro e
+    passa a ver/editar os dados.
+- Status do backend (`ACTIVE/INACTIVE`) traduzido por ACL de borda (`status-codec`) para `ATIVO/INATIVO`.
+- O backend 001 não liga `identity`↔`customer` nem tem endpoint "meus dados"; o vínculo conta↔cliente é
+  **local** (`CustomerLinkStore`: mapa `subject→customerId` em `localStorage`).
+
 ## Configuração por ambiente (sem recompilar)
 
 `src/assets/config.json` é lido no bootstrap e exposto como `AppConfig` (injetável, somente leitura).

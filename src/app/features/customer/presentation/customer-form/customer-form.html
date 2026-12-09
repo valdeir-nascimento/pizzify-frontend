@@ -1,0 +1,48 @@
+<div class="customer-form">
+    <pz-panel [heading]="isEdit() ? 'Editar cliente' : 'Novo cliente'">
+        <form class="customer-form__form" (submit)="onSubmit($event)" novalidate>
+            <pz-input label="Nome" autoComplete="name" [(value)]="name" [error]="nameError()" />
+            <pz-input
+                label="E-mail"
+                type="email"
+                autoComplete="email"
+                [(value)]="email"
+                [error]="emailError()"
+            />
+            <pz-input
+                label="Telefone"
+                type="tel"
+                autoComplete="tel"
+                hint="Com DDD, 10 a 13 dígitos."
+                [(value)]="phone"
+                [error]="phoneError()"
+            />
+
+            @if (!isEdit()) {
+                <fieldset class="customer-form__address">
+                    <legend>Endereço de entrega</legend>
+                    <pz-input label="Rua" [(value)]="street" />
+                    <pz-input label="Número" [(value)]="number" />
+                    <pz-input label="Complemento" [(value)]="complement" />
+                    <pz-input label="Bairro" [(value)]="district" />
+                    <pz-input label="Cidade" [(value)]="city" />
+                    <pz-input label="UF" [(value)]="state" />
+                    <pz-input label="CEP" [(value)]="zipCode" />
+                    @if (addressError()) {
+                        <span class="customer-form__error" role="alert">{{ addressError() }}</span>
+                    }
+                </fieldset>
+            }
+
+            @if (generalError()) {
+                <p class="customer-form__error" role="alert">{{ generalError() }}</p>
+            }
+
+            <div class="customer-form__actions">
+                <pz-button type="submit" [loading]="submitting()">
+                    {{ isEdit() ? 'Salvar' : 'Cadastrar' }}
+                </pz-button>
+            </div>
+        </form>
+    </pz-panel>
+</div>

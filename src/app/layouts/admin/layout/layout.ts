@@ -14,9 +14,12 @@ import { PzNavItem } from '@shared/ui/nav/pz-nav';
 export class AdminLayout {
     private readonly session = inject(SessionStore);
 
-    // Navegação ciente do papel: "Contas" só aparece para o ADMINISTRADOR.
+    // Navegação ciente do papel: "Clientes" para a equipe de atendimento; "Contas" só p/ ADMIN.
     readonly nav = computed<readonly PzNavItem[]>(() => {
         const items: PzNavItem[] = [{ label: 'Visão geral', path: '/admin', exact: true }];
+        if (this.session.hasAnyRole([Role.ATENDENTE, Role.GERENTE, Role.ADMINISTRADOR])) {
+            items.push({ label: 'Clientes', path: '/admin/clientes' });
+        }
         if (this.session.hasRole(Role.ADMINISTRADOR)) {
             items.push({ label: 'Contas', path: '/admin/contas' });
         }

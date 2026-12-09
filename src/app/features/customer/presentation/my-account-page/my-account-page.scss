@@ -1,0 +1,56 @@
+.my-account__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-4);
+}
+
+.my-account__address {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-3);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 15%, transparent);
+    border-radius: var(--pz-radius-md);
+    padding: var(--pz-space-4);
+    margin: 0;
+}
+
+.my-account__address legend {
+    padding: 0 var(--pz-space-2);
+    color: var(--pz-text-muted);
+    font-size: var(--pz-text-label);
+}
+
+.my-account__error {
+    color: var(--pz-danger);
+    font-size: var(--pz-text-small);
+    margin: 0;
+}
+
+.my-account__notice {
+    color: var(--pz-brand);
+    font-size: var(--pz-text-small);
+    margin: 0;
+}
+
+.my-account__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.my-account__addresses {
+    margin-top: var(--pz-space-6);
+}
+
+.my-account__addresses ul {
+    list-style: none;
+    margin: var(--pz-space-2) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-2);
+    font-size: var(--pz-text-small);
+}
+
+.my-account__default {
+    color: var(--pz-brand);
+}

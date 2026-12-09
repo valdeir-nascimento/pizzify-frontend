@@ -1,0 +1,32 @@
+.customer-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-4);
+}
+
+.customer-form__address {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-3);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 15%, transparent);
+    border-radius: var(--pz-radius-md);
+    padding: var(--pz-space-4);
+    margin: 0;
+}
+
+.customer-form__address legend {
+    padding: 0 var(--pz-space-2);
+    color: var(--pz-text-muted);
+    font-size: var(--pz-text-label);
+}
+
+.customer-form__error {
+    color: var(--pz-danger);
+    font-size: var(--pz-text-small);
+    margin: 0;
+}
+
+.customer-form__actions {
+    display: flex;
+    justify-content: flex-end;
+}

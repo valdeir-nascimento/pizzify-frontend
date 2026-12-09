@@ -63,6 +63,65 @@
             "naoEncontrada": "Conta não encontrada."
         }
     },
+    "customer": {
+        "lista": {
+            "titulo": "Clientes",
+            "cadastrados": "Clientes cadastrados",
+            "novo": "Novo cliente",
+            "vazio": "Nenhum cliente encontrado.",
+            "anterior": "Anterior",
+            "proxima": "Próxima"
+        },
+        "detalhe": {
+            "voltar": "Clientes",
+            "email": "E-mail",
+            "telefone": "Telefone",
+            "status": "Status",
+            "criadoEm": "Criado em",
+            "atualizadoEm": "Atualizado em",
+            "enderecos": "Endereços",
+            "semEnderecos": "Sem endereços cadastrados.",
+            "editar": "Editar",
+            "desativar": "Desativar",
+            "naoEncontrado": "Cliente não encontrado."
+        },
+        "form": {
+            "novo": "Novo cliente",
+            "editar": "Editar cliente",
+            "nome": "Nome",
+            "email": "E-mail",
+            "telefone": "Telefone",
+            "telefoneDica": "Com DDD, 10 a 13 dígitos.",
+            "endereco": "Endereço de entrega",
+            "rua": "Rua",
+            "numero": "Número",
+            "complemento": "Complemento",
+            "bairro": "Bairro",
+            "cidade": "Cidade",
+            "uf": "UF",
+            "cep": "CEP",
+            "cadastrar": "Cadastrar",
+            "salvar": "Salvar"
+        },
+        "minhaConta": {
+            "titulo": "Minha conta",
+            "completar": "Complete seu cadastro",
+            "criar": "Criar cadastro",
+            "salvar": "Salvar",
+            "meusEnderecos": "Meus endereços",
+            "criado": "Cadastro criado.",
+            "atualizado": "Dados atualizados."
+        },
+        "status": {
+            "ATIVO": "Ativo",
+            "INATIVO": "Inativo"
+        },
+        "erros": {
+            "emailDuplicado": "Este e-mail já está cadastrado.",
+            "naoEncontrado": "Cliente não encontrado.",
+            "enderecoObrigatorio": "Ao menos um endereço de entrega é obrigatório."
+        }
+    },
     "notFound": {
         "title": "Página não encontrada",
         "message": "O endereço acessado não existe ou foi movido.",

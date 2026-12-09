@@ -1,0 +1,32 @@
+<div class="customers">
+    <header class="customers__head">
+        <h1 class="pz-title-2">Clientes</h1>
+        <a routerLink="novo"><pz-button>Novo cliente</pz-button></a>
+    </header>
+
+    <pz-panel heading="Clientes cadastrados">
+        @if (loading()) {
+            <p class="pz-small">Carregando…</p>
+        } @else if (customers().length === 0) {
+            <p class="pz-small">Nenhum cliente encontrado.</p>
+        } @else {
+            <ul class="customers__list">
+                @for (customer of customers(); track customer.id) {
+                    <li class="customers__item">
+                        <a [routerLink]="[customer.id]" class="customers__link">
+                            <span class="customers__name">{{ customer.name }}</span>
+                            <span class="customers__email">{{ customer.email }}</span>
+                            <span class="customers__status">{{ customer.status }}</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+
+            <div class="customers__pager">
+                <pz-button variant="ghost" [disabled]="!hasPrev()" (click)="prev()">Anterior</pz-button>
+                <span class="pz-small">Página {{ page() + 1 }} de {{ totalPages() }}</span>
+                <pz-button variant="ghost" [disabled]="!hasNext()" (click)="next()">Próxima</pz-button>
+            </div>
+        }
+    </pz-panel>
+</div>

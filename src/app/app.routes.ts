@@ -29,6 +29,13 @@ export const routes: Routes = [
                     import('@features/auth/auth.routes').then((m) => m.authAccountsRoutes),
             },
             {
+                // Gestão de clientes: equipe de atendimento/gerência/administração.
+                path: 'clientes',
+                canActivate: [requireRoles(Role.ATENDENTE, Role.GERENTE, Role.ADMINISTRADOR)],
+                loadChildren: () =>
+                    import('@features/customer/customer.routes').then((m) => m.customerAdminRoutes),
+            },
+            {
                 path: '**',
                 loadComponent: () =>
                     import('@shared/ui/not-found/not-found').then((m) => m.NotFound),
@@ -87,6 +94,13 @@ export const routes: Routes = [
                 path: 'ui-kit',
                 loadComponent: () =>
                     import('@shared/ui/catalog/ui-kit-catalog').then((m) => m.UiKitCatalog),
+            },
+            {
+                // Minha conta: autosserviço do cliente autenticado.
+                path: 'minha-conta',
+                canActivate: [requireRoles(Role.CLIENTE)],
+                loadChildren: () =>
+                    import('@features/customer/customer.routes').then((m) => m.customerAccountRoutes),
             },
             {
                 path: '**',
