@@ -1,32 +1,84 @@
-<div class="shell">
+<div class="shell" [class.shell--side]="layout() === 'side'">
     @if (loading.isLoading()) {
         <div class="shell__progress" role="progressbar" aria-label="Carregando"></div>
     }
-    <header class="shell__header">
-        <a class="shell__brand" [routerLink]="homePath()">
-            <span class="shell__dot" aria-hidden="true"></span>
-            {{ brand() }}
-        </a>
-        <pz-nav [items]="navItems()" />
-        <button
-            class="shell__theme"
-            type="button"
-            [attr.aria-label]="
-                theme.mode() === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
-            "
-            (click)="theme.toggle()"
-        >
-            {{ theme.mode() === 'dark' ? '☀' : '☾' }}
-        </button>
-        @if (session.isAuthenticated()) {
-            <span class="shell__user" title="Portador autenticado">
-                {{ session.principal()?.displayName }}
-            </span>
-            <button class="shell__logout" type="button" (click)="logout()">Sair</button>
-        } @else {
-            <a class="shell__login" routerLink="/acesso">Entrar</a>
-        }
-    </header>
-    <main class="shell__main"><ng-content /></main>
+
+    @if (layout() === 'side') {
+        <aside class="shell__sidebar">
+            <a class="shell__brand" [routerLink]="homePath()">
+                <span class="shell__dot" aria-hidden="true"></span>
+                {{ brand() }}
+            </a>
+            @if (roleTag()) {
+                <span class="shell__roletag">{{ roleTag() }}</span>
+            }
+
+            <nav class="shell__sidenav" aria-label="Navegação do painel">
+                @for (item of navItems(); track item.path) {
+                    <a
+                        class="shell__sidelink"
+                        [routerLink]="item.path"
+                        routerLinkActive="shell__sidelink--active"
+                        [routerLinkActiveOptions]="{ exact: !!item.exact }"
+                        ariaCurrentWhenActive="page"
+                    >
+                        {{ item.label }}
+                    </a>
+                }
+            </nav>
+
+            <div class="shell__sidefoot">
+                <button
+                    class="shell__theme"
+                    type="button"
+                    [attr.aria-label]="
+                        theme.mode() === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
+                    "
+                    (click)="theme.toggle()"
+                >
+                    {{ theme.mode() === 'dark' ? '☀' : '☾' }}
+                </button>
+                @if (session.isAuthenticated()) {
+                    <span class="shell__user" title="Portador autenticado">
+                        {{ session.principal()?.displayName }}
+                    </span>
+                    <button class="shell__logout" type="button" (click)="logout()">Sair</button>
+                } @else {
+                    <a class="shell__login" routerLink="/acesso">Entrar</a>
+                }
+            </div>
+        </aside>
+    } @else {
+        <header class="shell__header">
+            <a class="shell__brand" [routerLink]="homePath()">
+                <span class="shell__dot" aria-hidden="true"></span>
+                {{ brand() }}
+            </a>
+            <pz-nav [items]="navItems()" />
+            <button
+                class="shell__theme"
+                type="button"
+                [attr.aria-label]="
+                    theme.mode() === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
+                "
+                (click)="theme.toggle()"
+            >
+                {{ theme.mode() === 'dark' ? '☀' : '☾' }}
+            </button>
+            @if (session.isAuthenticated()) {
+                <span class="shell__user" title="Portador autenticado">
+                    {{ session.principal()?.displayName }}
+                </span>
+                <button class="shell__logout" type="button" (click)="logout()">Sair</button>
+            } @else {
+                <a class="shell__login" routerLink="/acesso">Entrar</a>
+            }
+        </header>
+    }
+
+    <main class="shell__main" [class.shell__main--side]="layout() === 'side'">
+        <ng-content />
+    </main>
+
     <pz-toast />
 </div>

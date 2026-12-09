@@ -1,22 +1,25 @@
 import { screen, fireEvent, waitFor } from '@testing-library/angular';
-import { mswServer, ordersPage, customersLookupOk } from '@testing/msw';
+import { mswServer, ordersPage, customersLookupOk, advanceOrderOk } from '@testing/msw';
 import { ORDER_BASE as BASE, renderOrderComponent } from '@testing/render/order.render';
 import { OrdersPage } from '../orders-page';
 
-describe('OrdersPage (MSW)', () => {
+describe('OrdersPage (quadro kanban, MSW)', () => {
     beforeAll(() => mswServer.listen({ onUnhandledRequest: 'error' } as never));
     afterEach(() => mswServer.resetHandlers());
     afterAll(() => mswServer.close());
 
-    it('lista pedidos com cliente, tipo, total e status', async () => {
+    it('mostra o pedido na coluna de status, com cliente, tipo e total', async () => {
         mswServer.use(
             customersLookupOk(BASE, [{ id: 'cus-1', name: 'Maria Souza' }]),
             ordersPage(BASE, [{ id: 'o1', customerName: 'Maria Souza', status: 'RECEIVED' }]),
         );
         await renderOrderComponent(OrdersPage);
-        const meta = await screen.findByText(/79,80/);
-        expect(meta.textContent).toContain('Entrega');
-        expect(meta.textContent).toContain('Recebido');
+        expect(await screen.findByText(/79,80/)).toBeTruthy();
+        // "Maria Souza" aparece no filtro e no card; basta confirmar que há card.
+        expect(screen.getAllByText('Maria Souza').length).toBeGreaterThan(0);
+        // Coluna "Recebido" é um heading; o tipo aparece na meta do card.
+        expect(screen.getByRole('heading', { name: 'Recebido' })).toBeTruthy();
+        expect(screen.getByText(/Entrega/)).toBeTruthy();
     });
 
     it('estado vazio quando não há pedidos', async () => {
@@ -25,14 +28,16 @@ describe('OrdersPage (MSW)', () => {
         expect(await screen.findByText('Nenhum pedido encontrado.')).toBeTruthy();
     });
 
-    it('filtra por status recarregando a lista', async () => {
+    it('avança um pedido pelo quadro', async () => {
         mswServer.use(
-            customersLookupOk(BASE, [{ id: 'cus-1', name: 'Maria Souza' }]),
-            ordersPage(BASE, [{ id: 'o1', customerName: 'Maria Souza' }]),
+            customersLookupOk(BASE, []),
+            ordersPage(BASE, [{ id: 'o1', customerName: 'Maria Souza', status: 'RECEIVED' }]),
+            advanceOrderOk(BASE, 'o1', { id: 'o1', status: 'PREPARING' }),
         );
         await renderOrderComponent(OrdersPage);
         await screen.findByText(/79,80/);
-        fireEvent.click(screen.getByRole('button', { name: 'Cancelado' }));
-        await waitFor(() => expect(screen.getByText(/79,80/)).toBeTruthy());
+        // Recebido → ação "Preparar"; após avançar, o card vira "Em preparo" (ação "Despachar").
+        fireEvent.click(screen.getByRole('button', { name: /Preparar/ }));
+        await waitFor(() => expect(screen.getByRole('button', { name: /Despachar/ })).toBeTruthy());
     });
 });

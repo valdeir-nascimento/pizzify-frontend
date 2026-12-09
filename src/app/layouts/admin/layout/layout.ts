@@ -14,6 +14,20 @@ import { PzNavItem } from '@shared/ui/nav/pz-nav';
 export class AdminLayout {
     private readonly session = inject(SessionStore);
 
+    // Rótulo do papel exibido na marca da barra lateral (maior privilégio primeiro).
+    readonly roleTag = computed<string>(() => {
+        if (this.session.hasRole(Role.ADMINISTRADOR)) {
+            return 'Administrador';
+        }
+        if (this.session.hasRole(Role.GERENTE)) {
+            return 'Gerente';
+        }
+        if (this.session.hasRole(Role.ATENDENTE)) {
+            return 'Atendente';
+        }
+        return 'Equipe';
+    });
+
     // Navegação ciente do papel: gestão (clientes/cardápio/pedidos) p/ a equipe; "Contas" só p/ ADMIN.
     readonly nav = computed<readonly PzNavItem[]>(() => {
         const items: PzNavItem[] = [{ label: 'Visão geral', path: '/admin', exact: true }];

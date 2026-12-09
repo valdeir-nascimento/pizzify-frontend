@@ -3,32 +3,44 @@
         <h1 class="pz-title-2">Meus pedidos</h1>
     </header>
 
-    <pz-panel heading="Pedidos">
-        @if (!hasLink()) {
+    @if (!hasLink()) {
+        <section class="orders-card orders-empty">
             <p class="my-orders__notice pz-small" role="status">
                 Complete seu cadastro em "Minha conta" para ver seus pedidos.
             </p>
             <a routerLink="/minha-conta"><pz-button variant="ghost">Ir para Minha conta</pz-button></a>
-        } @else if (loading()) {
-            <p class="pz-small">Carregando…</p>
-        } @else if (orders().length === 0) {
+        </section>
+    } @else if (loading()) {
+        <p class="pz-small">Carregando…</p>
+    } @else if (orders().length === 0) {
+        <section class="orders-card orders-empty">
+            <span class="orders-empty__glyph" aria-hidden="true">🧾</span>
             <p class="pz-small">Você ainda não tem pedidos.</p>
-        } @else {
-            <ul class="my-orders__list">
-                @for (order of orders(); track order.id) {
-                    <li class="my-orders__item">
-                        <div class="my-orders__data">
-                            <span class="my-orders__total">{{ order.total.format() }}</span>
-                            <span class="pz-small my-orders__meta">{{ statusLabel(order.status) }}</span>
+            <a routerLink="/cardapio"><pz-button>Ver cardápio</pz-button></a>
+        </section>
+    } @else {
+        <ul class="orders-list">
+            @for (order of orders(); track order.id) {
+                <li>
+                    <a class="order-card" [routerLink]="[order.id]">
+                        <div class="order-card__top">
+                            <span class="order-badge" [class]="'order-badge--' + statusTone(order.status)">
+                                {{ statusLabel(order.status) }}
+                            </span>
+                            <span class="pz-small order-card__type">{{ typeLabel(order.deliveryType) }}</span>
                         </div>
-                        <a [routerLink]="[order.id]"><pz-button size="sm" variant="ghost">Acompanhar</pz-button></a>
-                    </li>
-                }
-            </ul>
-        }
+                        <p class="order-card__items">{{ itemsSummary(order.items) }}</p>
+                        <div class="order-card__foot">
+                            <span class="order-card__total">{{ order.total.format() }}</span>
+                            <span class="order-card__cta">Acompanhar →</span>
+                        </div>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
 
-        @if (generalError()) {
-            <p class="my-orders__error pz-small" role="alert">{{ generalError() }}</p>
-        }
-    </pz-panel>
+    @if (generalError()) {
+        <p class="my-orders__error pz-small" role="alert">{{ generalError() }}</p>
+    }
 </div>

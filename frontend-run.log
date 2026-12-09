@@ -1,0 +1,176 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names             |  Raw size
+main.js             | main              |  14.54 kB | 
+styles.css          | styles            |  13.79 kB | 
+chunk-EZ5DBQZZ.js   | -                 |   2.43 kB | 
+chunk-LDGAIOH6.js   | -                 |   1.90 kB | 
+chunk-6OHWZLNA.js   | -                 |   1.40 kB | 
+chunk-USHRG7HB.js   | -                 |   1.14 kB | 
+chunk-VUJOFXKG.js   | -                 | 987 bytes | 
+chunk-JSUBJTFP.js   | -                 | 589 bytes | 
+chunk-3R2SHS4A.js   | -                 | 476 bytes | 
+
+                    | Initial total     |  37.25 kB
+
+Lazy chunk files    | Names             |  Raw size
+chunk-RLPK7DW4.js   | cart-page         |  39.20 kB | 
+chunk-4J75JN2F.js   | -                 |  38.64 kB | 
+chunk-JIAFYN6L.js   | -                 |  33.30 kB | 
+chunk-WZUQYSDK.js   | categories-page   |  31.98 kB | 
+chunk-UFZ3SAVC.js   | place-order-page  |  30.60 kB | 
+chunk-R46T47DE.js   | menu-page         |  29.57 kB | 
+chunk-EXZMPJVN.js   | orders-page       |  28.24 kB | 
+chunk-RXGICWDR.js   | products-page     |  27.39 kB | 
+chunk-53DFXITA.js   | my-account-page   |  24.99 kB | 
+chunk-TTMALYJS.js   | order-detail-page |  23.32 kB | 
+chunk-DJXHD43B.js   | access-page       |  22.62 kB | 
+chunk-27GD52GZ.js   | customer-form     |  19.56 kB | 
+chunk-2NFN2NXY.js   | product-form      |  19.15 kB | 
+chunk-EK5DTWCB.js   | my-orders-page    |  17.75 kB | 
+chunk-DEBAIOST.js   | customer-detail   |  15.34 kB | 
+...and 69 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [3.216 seconds] - 2026-12-09T12:33:04.676Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+[2m09:33:13[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/v1/auth/login[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[2m09:33:16[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/v1/auth/login[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[2m09:33:57[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/v1/auth/login[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Application bundle generation failed. [0.609 seconds] - 2026-12-09T12:35:10.432Z
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'pz-panel' is not a known element:
+1. If 'pz-panel' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
+2. If 'pz-panel' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message. Find more at https://next.angular.dev/errors/NG8001[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/projetos/ws-pizzify/pizzify-frontend/src/app/features/auth/presentation/access-page/access-page.html:2:4:
+[37m      2 │     [32m<pz-panel heading="Acesso">[37m
+        ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component AccessPage.
+
+    C:/projetos/ws-pizzify/pizzify-frontend/src/app/features/auth/presentation/access-page/access-page.ts:11:17:
+[37m      11 │     templateUrl: [32m'./access-page.html'[37m,
+         ╵                  [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Application bundle generation failed. [0.321 seconds] - 2026-12-09T12:37:38.920Z
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'pz-panel' is not a known element:
+1. If 'pz-panel' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
+2. If 'pz-panel' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message. Find more at https://next.angular.dev/errors/NG8001[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/projetos/ws-pizzify/pizzify-frontend/src/app/features/auth/presentation/access-page/access-page.html:2:4:
+[37m      2 │     [32m<pz-panel heading="Acesso">[37m
+        ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component AccessPage.
+
+    C:/projetos/ws-pizzify/pizzify-frontend/src/app/features/auth/presentation/access-page/access-page.ts:11:17:
+[37m      11 │     templateUrl: [32m'./access-page.html'[37m,
+         ╵                  [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names             |  Raw size
+main.js             | main              |  14.54 kB | 
+styles.css          | styles            |  13.79 kB | 
+chunk-EZ5DBQZZ.js   | -                 |   2.43 kB | 
+chunk-LDGAIOH6.js   | -                 |   1.90 kB | 
+chunk-6OHWZLNA.js   | -                 |   1.40 kB | 
+chunk-USHRG7HB.js   | -                 |   1.14 kB | 
+chunk-VUJOFXKG.js   | -                 | 987 bytes | 
+chunk-JSUBJTFP.js   | -                 | 589 bytes | 
+chunk-3R2SHS4A.js   | -                 | 476 bytes | 
+
+                    | Initial total     |  37.25 kB
+
+Lazy chunk files    | Names             |  Raw size
+chunk-RLPK7DW4.js   | cart-page         |  39.20 kB | 
+chunk-4J75JN2F.js   | -                 |  38.64 kB | 
+chunk-JIAFYN6L.js   | -                 |  33.30 kB | 
+chunk-WZUQYSDK.js   | categories-page   |  31.98 kB | 
+chunk-UFZ3SAVC.js   | place-order-page  |  30.60 kB | 
+chunk-R46T47DE.js   | menu-page         |  29.57 kB | 
+chunk-EXZMPJVN.js   | orders-page       |  28.24 kB | 
+chunk-RXGICWDR.js   | products-page     |  27.39 kB | 
+chunk-U62P4HLE.js   | access-page       |  25.35 kB | 
+chunk-53DFXITA.js   | my-account-page   |  24.99 kB | 
+chunk-TTMALYJS.js   | order-detail-page |  23.32 kB | 
+chunk-27GD52GZ.js   | customer-form     |  19.56 kB | 
+chunk-2NFN2NXY.js   | product-form      |  19.15 kB | 
+chunk-EK5DTWCB.js   | my-orders-page    |  17.75 kB | 
+chunk-DEBAIOST.js   | customer-detail   |  15.34 kB | 
+...and 69 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [0.378 seconds] - 2026-12-09T12:37:46.635Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names       | Raw size
+main.js             | main        | 14.54 kB | 
+
+Lazy chunk files    | Names       | Raw size
+chunk-YM7F5SJF.js   | access-page | 29.90 kB | 
+chunk-TSEJQH27.js   | auth-routes | 10.12 kB | 
+
+Application bundle generation complete. [0.262 seconds] - 2026-12-09T12:38:10.837Z
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names  | Raw size
+main.js             | main   | 14.54 kB | 
+
+Lazy chunk files    | Names  | Raw size
+chunk-WL5AD2ZL.js   | -      | 33.07 kB | 
+chunk-XZ35I2VW.js   | layout |  4.12 kB | 
+chunk-BBTTA5KX.js   | layout |  3.43 kB | 
+chunk-63GRURYB.js   | layout |  2.80 kB | 
+
+Application bundle generation complete. [0.444 seconds] - 2026-12-09T12:44:14.824Z
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names  | Raw size
+main.js             | main   | 14.54 kB | 
+
+Lazy chunk files    | Names  | Raw size
+chunk-J7A7KXBQ.js   | -      | 33.26 kB | 
+chunk-3IMYE47I.js   | layout |  4.12 kB | 
+chunk-UX4BTULN.js   | layout |  3.43 kB | 
+chunk-C3SE4DA2.js   | layout |  2.80 kB | 
+
+Application bundle generation complete. [0.315 seconds] - 2026-12-09T12:44:18.317Z
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names          | Raw size
+main.js             | main           | 14.54 kB | 
+
+Lazy chunk files    | Names          | Raw size
+chunk-5FEVQT74.js   | menu-page      | 29.28 kB | 
+chunk-Y77C3BLX.js   | product-routes |  9.17 kB | 
+
+Application bundle generation complete. [0.625 seconds] - 2026-12-09T12:54:41.077Z
+
+Page reload sent to client(s).

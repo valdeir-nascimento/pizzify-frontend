@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CartStore } from '@core/cart/cart-store';
+import { CartItem } from '@core/cart/cart-item';
 import { CustomerLinkStore } from '@core/auth/customer-link-store';
 import { Notification } from '@core/result';
 import { PzButton } from '@shared/ui/button/pz-button';
-import { PzPanel } from '@shared/ui/card/pz-panel';
 import { AddressOptionView } from '../../application/common/views';
 import { DeliveryType } from '../../domain/delivery-type';
 import { Money } from '../../domain/money';
@@ -16,7 +16,7 @@ import { ListCustomerAddressesUseCase } from '../../application/lookups/list-cus
 @Component({
     selector: 'pz-cart-page',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, PzPanel, PzButton],
+    imports: [RouterLink, PzButton],
     templateUrl: './cart-page.html',
     styleUrl: './cart-page.scss',
 })
@@ -30,6 +30,7 @@ export class CartPage implements OnInit {
     readonly DeliveryType = DeliveryType;
 
     readonly items = this.cart.items;
+    readonly itemCount = this.cart.count;
     readonly deliveryType = signal<DeliveryType>(DeliveryType.ENTREGA);
     readonly addressId = signal('');
     readonly addresses = signal<readonly AddressOptionView[]>([]);
@@ -59,17 +60,20 @@ export class CartPage implements OnInit {
         return Money.of(unitPrice).format();
     }
 
-    onQuantityInput(productId: string, event: Event): void {
-        const value = Math.trunc(Number((event.target as HTMLInputElement).value));
-        this.cart.setQuantity(productId, value);
+    inc(item: CartItem): void {
+        this.cart.setQuantity(item.productId, item.quantity + 1);
+    }
+
+    dec(item: CartItem): void {
+        this.cart.setQuantity(item.productId, item.quantity - 1);
     }
 
     removeItem(productId: string): void {
         this.cart.removeItem(productId);
     }
 
-    async onTypeChange(event: Event): Promise<void> {
-        this.deliveryType.set((event.target as HTMLSelectElement).value as DeliveryType);
+    async setType(type: DeliveryType): Promise<void> {
+        this.deliveryType.set(type);
         if (this.isDelivery() && this.hasLink()) {
             await this.loadAddresses();
         } else {

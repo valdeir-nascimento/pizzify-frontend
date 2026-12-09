@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { LoadingService } from '@core/http/loading-service';
 import { SessionStore } from '@core/auth/session-store';
 import { ACCESS_ROUTE } from '@core/auth/auth-routes';
@@ -15,7 +15,7 @@ import { ThemeService } from '../theme/theme-service';
 @Component({
     selector: 'pz-app-shell',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, PzNav, PzToast],
+    imports: [RouterLink, RouterLinkActive, PzNav, PzToast],
     templateUrl: './pz-app-shell.html',
     styleUrl: './pz-app-shell.scss',
 })
@@ -23,6 +23,10 @@ export class PzAppShell {
     readonly brand = input('Pizzify');
     readonly homePath = input('/');
     readonly navItems = input.required<readonly PzNavItem[]>();
+    /** 'top' = cabeçalho horizontal (cliente/entregador); 'side' = barra lateral (painel). */
+    readonly layout = input<'top' | 'side'>('top');
+    /** Rótulo opcional do papel exibido na marca da barra lateral. */
+    readonly roleTag = input('');
 
     readonly loading = inject(LoadingService);
     readonly theme = inject(ThemeService);

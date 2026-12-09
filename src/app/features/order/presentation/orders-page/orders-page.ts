@@ -1,28 +1,44 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PzButton } from '@shared/ui/button/pz-button';
-import { PzPanel } from '@shared/ui/card/pz-panel';
 import { CustomerOptionView, OrderView } from '../../application/common/views';
 import { OrderStatus } from '../../domain/order-status';
+import { DeliveryType } from '../../domain/delivery-type';
+import { OrderLifecycle } from '../../domain/order-lifecycle';
 import { ListOrdersQuery } from '../../application/list-orders/list-orders.query';
 import { ListOrdersUseCase } from '../../application/list-orders/list-orders.use-case';
+import { AdvanceOrderCommand } from '../../application/advance-order/advance-order.command';
+import { AdvanceOrderUseCase } from '../../application/advance-order/advance-order.use-case';
 import { ListActiveCustomersUseCase } from '../../application/lookups/list-active-customers.use-case';
 import { deliveryTypeLabel, orderStatusLabel } from '../order-labels';
 
-type StatusFilter = 'ALL' | OrderStatus;
+interface BoardColumn {
+    readonly status: OrderStatus;
+    readonly label: string;
+    readonly orders: readonly OrderView[];
+}
+
+const COLUMN_STATUSES: readonly OrderStatus[] = [
+    OrderStatus.RECEBIDO,
+    OrderStatus.EM_PREPARO,
+    OrderStatus.SAIU_PARA_ENTREGA,
+    OrderStatus.PRONTO_PARA_RETIRADA,
+    OrderStatus.ENTREGUE,
+    OrderStatus.CANCELADO,
+];
 
 @Component({
     selector: 'pz-orders-page',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, PzPanel, PzButton],
+    imports: [RouterLink, PzButton],
     templateUrl: './orders-page.html',
     styleUrl: './orders-page.scss',
 })
 export class OrdersPage implements OnInit {
     private readonly listOrders = inject(ListOrdersUseCase);
+    private readonly advanceOrder = inject(AdvanceOrderUseCase);
     private readonly listCustomers = inject(ListActiveCustomersUseCase);
 
-    readonly OrderStatus = OrderStatus;
     readonly statusLabel = orderStatusLabel;
     readonly typeLabel = deliveryTypeLabel;
 
@@ -30,21 +46,20 @@ export class OrdersPage implements OnInit {
     readonly customers = signal<readonly CustomerOptionView[]>([]);
     readonly loading = signal(false);
     readonly customerFilter = signal<string>('ALL');
-    readonly statusFilter = signal<StatusFilter>('ALL');
-    readonly page = signal(0);
-    readonly totalPages = signal(0);
+    readonly busyId = signal<string | null>(null);
     readonly generalError = signal('');
 
-    readonly hasPrev = computed(() => this.page() > 0);
-    readonly hasNext = computed(() => this.page() + 1 < this.totalPages());
-    readonly statusOptions: readonly OrderStatus[] = [
-        OrderStatus.RECEBIDO,
-        OrderStatus.EM_PREPARO,
-        OrderStatus.SAIU_PARA_ENTREGA,
-        OrderStatus.PRONTO_PARA_RETIRADA,
-        OrderStatus.ENTREGUE,
-        OrderStatus.CANCELADO,
-    ];
+    // Agrupa os pedidos em colunas por status (quadro kanban).
+    readonly board = computed<readonly BoardColumn[]>(() => {
+        const all = this.orders();
+        return COLUMN_STATUSES.map((status) => ({
+            status,
+            label: orderStatusLabel(status),
+            orders: all.filter((order) => order.status === status),
+        }));
+    });
+
+    readonly isEmpty = computed(() => this.orders().length === 0);
 
     ngOnInit(): void {
         void this.init();
@@ -60,20 +75,12 @@ export class OrdersPage implements OnInit {
         this.generalError.set('');
         const customerValue = this.customerFilter();
         const customerId = customerValue === 'ALL' ? undefined : customerValue;
-        const statusValue = this.statusFilter();
-        const status = statusValue === 'ALL' ? undefined : statusValue;
-        const result = await this.listOrders.execute(
-            ListOrdersQuery.of({ customerId, status, page: this.page() }),
-        );
+        const result = await this.listOrders.execute(ListOrdersQuery.of({ customerId, size: 100 }));
         this.loading.set(false);
         result.fold(
-            (pageView) => {
-                this.orders.set(pageView.content);
-                this.totalPages.set(pageView.totalPages);
-            },
+            (pageView) => this.orders.set(pageView.content),
             (notification) => {
                 this.orders.set([]);
-                this.totalPages.set(0);
                 this.generalError.set(notification.errors[0]?.message ?? 'Não foi possível carregar os pedidos.');
             },
         );
@@ -81,32 +88,65 @@ export class OrdersPage implements OnInit {
 
     onCustomerChange(event: Event): void {
         this.customerFilter.set((event.target as HTMLSelectElement).value);
-        this.page.set(0);
         void this.reload();
     }
 
-    setStatusFilter(value: StatusFilter): void {
-        this.statusFilter.set(value);
-        this.page.set(0);
-        void this.reload();
+    /** Pode avançar pela trilha do tipo (entrega × retirada)? */
+    canAdvance(order: OrderView): boolean {
+        return OrderLifecycle.podeAvancar(order.status, order.deliveryType);
+    }
+
+    /** Rótulo da ação de avanço conforme o estado atual. */
+    actionLabel(order: OrderView): string {
+        switch (order.status) {
+            case OrderStatus.RECEBIDO:
+                return 'Preparar';
+            case OrderStatus.EM_PREPARO:
+                return order.deliveryType === DeliveryType.ENTREGA ? 'Despachar' : 'Marcar pronto';
+            default:
+                return 'Entregue';
+        }
+    }
+
+    /** Horário curto (HH:MM) a partir do carimbo de criação. */
+    time(createdAt: string): string {
+        const date = new Date(createdAt);
+        return Number.isNaN(date.getTime())
+            ? ''
+            : date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    shortId(id: string): string {
+        return id.slice(0, 6);
+    }
+
+    itemsSummary(order: OrderView): string {
+        return order.items.map((item) => `${item.quantity}× ${item.productName}`).join(', ');
+    }
+
+    async advance(order: OrderView): Promise<void> {
+        this.busyId.set(order.id);
+        this.generalError.set('');
+        const result = await this.advanceOrder.execute(AdvanceOrderCommand.of(order.id));
+        this.busyId.set(null);
+        await result.fold(
+            async (updated) => {
+                this.orders.update((list) => list.map((o) => (o.id === updated.id ? updated : o)));
+            },
+            async (notification) => {
+                const code = notification.errors[0]?.code ?? '';
+                // Conflito: o pedido mudou no servidor; recarrega o quadro.
+                if (code === 'order.transition.invalid' || code === 'concurrent_modification') {
+                    await this.reload();
+                } else {
+                    this.generalError.set(notification.errors[0]?.message ?? 'Não foi possível avançar o pedido.');
+                }
+            },
+        );
     }
 
     customerName(id: string): string {
         return this.customers().find((c) => c.id === id)?.name ?? '—';
-    }
-
-    prev(): void {
-        if (this.hasPrev()) {
-            this.page.update((p) => p - 1);
-            void this.reload();
-        }
-    }
-
-    next(): void {
-        if (this.hasNext()) {
-            this.page.update((p) => p + 1);
-            void this.reload();
-        }
     }
 
     private async loadCustomers(): Promise<void> {

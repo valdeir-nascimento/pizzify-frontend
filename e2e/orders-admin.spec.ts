@@ -143,20 +143,19 @@ test.describe('Pedidos — gestão (equipe)', () => {
         await expect(page.getByText('Retirada')).toBeVisible();
     });
 
-    test('lista e filtra pedidos', async ({ page }) => {
+    test('mostra o pedido no quadro, na coluna de status', async ({ page }) => {
         await stubLookups(page);
         await page.route(ORDERS, (route) =>
             route.fulfill({
                 status: 200,
                 contentType: 'application/json',
-                body: JSON.stringify({ content: [orderBody()], page: 0, size: 20, totalElements: 1, totalPages: 1 }),
+                body: JSON.stringify({ content: [orderBody()], page: 0, size: 100, totalElements: 1, totalPages: 1 }),
             }),
         );
         await seedStaff(page);
 
         await page.goto('/admin/pedidos');
         await expect(page.getByText(/79,80/)).toBeVisible();
-        await page.getByRole('button', { name: 'Recebido' }).click();
-        await expect(page.getByText(/79,80/)).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Recebido' })).toBeVisible();
     });
 });

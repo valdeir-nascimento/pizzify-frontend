@@ -1,32 +1,50 @@
 <div class="access">
-    <pz-panel heading="Acesso">
-        <div class="access__tabs" role="tablist" aria-label="Acesso">
-            <button
-                type="button"
-                role="tab"
-                class="access__tab"
-                [class.access__tab--active]="tab() === 'login'"
-                [attr.aria-selected]="tab() === 'login'"
-                (click)="select('login')"
-            >
-                Entrar
-            </button>
-            <button
-                type="button"
-                role="tab"
-                class="access__tab"
-                [class.access__tab--active]="tab() === 'registro'"
-                [attr.aria-selected]="tab() === 'registro'"
-                (click)="select('registro')"
-            >
-                Criar conta
-            </button>
+    <!-- Painel decorativo (sem foto real: placeholder elegante da marca) -->
+    <section class="access__aside" aria-hidden="true">
+        <div class="access__brand">
+            <span class="access__brand-glyph">🍕</span>
+            <span class="access__brand-name">pizzify</span>
         </div>
+        <div class="access__aside-art">🍕</div>
+    </section>
 
-        @if (tab() === 'login') {
-            <pz-login-form />
-        } @else {
-            <pz-register-form />
-        }
-    </pz-panel>
+    <!-- Painel de acesso -->
+    <section class="access__panel">
+        <div class="access__box">
+            <header class="access__intro">
+                <h1 class="access__title">{{ heading() }}</h1>
+                <p class="access__subtitle">{{ subtitle() }}</p>
+            </header>
+
+            <div class="access__tabs" role="tablist" aria-label="Entrar ou criar conta">
+                <button
+                    type="button"
+                    role="tab"
+                    class="access__tab"
+                    [class.access__tab--active]="tab() === 'login'"
+                    [attr.aria-selected]="tab() === 'login'"
+                    (click)="select('login')"
+                >
+                    Entrar
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="access__tab"
+                    [class.access__tab--active]="tab() === 'registro'"
+                    [attr.aria-selected]="tab() === 'registro'"
+                    (click)="select('registro')"
+                >
+                    Criar conta
+                </button>
+            </div>
+
+            @if (tab() === 'login') {
+                <pz-login-form />
+                <p class="access__hint">Esqueceu a senha? Fale com a loja.</p>
+            } @else {
+                <pz-register-form />
+            }
+        </div>
+    </section>
 </div>

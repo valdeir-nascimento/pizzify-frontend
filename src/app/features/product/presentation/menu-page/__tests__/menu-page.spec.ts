@@ -28,8 +28,9 @@ describe('MenuPage (vitrine, MSW)', () => {
         await renderProductComponent(MenuPage);
 
         expect(await screen.findByText('Margherita')).toBeTruthy();
-        expect(screen.getByText('Pizzas')).toBeTruthy();
-        // Categoria sem itens disponíveis não aparece.
+        // "Pizzas" aparece como chip e como título de seção; o título é o heading.
+        expect(screen.getByRole('heading', { name: 'Pizzas' })).toBeTruthy();
+        // Categoria sem itens disponíveis não aparece (nem chip, nem seção).
         expect(screen.queryByText('Bebidas')).toBeNull();
         expect(screen.getByText(/R\$/)).toBeTruthy();
     });

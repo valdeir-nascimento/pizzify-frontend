@@ -1,85 +1,123 @@
 <div class="cart">
     <header class="cart__head">
-        <h1 class="pz-title-2">Meu carrinho</h1>
+        <h1 class="pz-title-2">Sua sacola</h1>
         <a routerLink="/cardapio"><pz-button variant="ghost">Continuar comprando</pz-button></a>
     </header>
 
     @if (isEmpty()) {
-        <pz-panel heading="Carrinho">
+        <section class="cart-card cart-empty">
+            <span class="cart-empty__glyph" aria-hidden="true">🛒</span>
             <p class="pz-small">Seu carrinho está vazio.</p>
-        </pz-panel>
+            <a routerLink="/cardapio"><pz-button>Ver cardápio</pz-button></a>
+        </section>
     } @else {
-        <pz-panel heading="Itens">
-            <ul class="cart__list">
-                @for (item of items(); track item.productId) {
-                    <li class="cart__item">
-                        <div class="cart__data">
-                            <span class="cart__name">{{ item.productName }}</span>
-                            <span class="pz-small cart__meta">
-                                {{ unit(item.unitPrice) }} · Subtotal {{ subtotal(item.unitPrice, item.quantity) }}
-                            </span>
-                        </div>
-                        <div class="cart__controls">
-                            <input
-                                class="cart__qty"
-                                type="number"
-                                min="1"
-                                [attr.aria-label]="'Quantidade de ' + item.productName"
-                                [value]="item.quantity"
-                                (input)="onQuantityInput(item.productId, $event)"
-                            />
-                            <pz-button size="sm" variant="ghost" (click)="removeItem(item.productId)">
-                                Remover
-                            </pz-button>
-                        </div>
-                    </li>
-                }
-            </ul>
-            <p class="cart__total">Total: <strong>{{ total().format() }}</strong></p>
-        </pz-panel>
+        <div class="cart__layout">
+            <div class="cart__main">
+                <section class="cart-card">
+                    <ul class="cart__list">
+                        @for (item of items(); track item.productId) {
+                            <li class="cart__item">
+                                <span class="cart__thumb" aria-hidden="true">🍕</span>
+                                <div class="cart__data">
+                                    <span class="cart__name">{{ item.productName }}</span>
+                                    <span class="pz-small cart__meta">{{ unit(item.unitPrice) }}</span>
+                                </div>
+                                <div class="cart-stepper">
+                                    <button
+                                        type="button"
+                                        class="cart-stepper__btn"
+                                        [attr.aria-label]="'Remover uma unidade de ' + item.productName"
+                                        (click)="dec(item)"
+                                    >
+                                        −
+                                    </button>
+                                    <span class="cart-stepper__qty" aria-live="polite">{{ item.quantity }}</span>
+                                    <button
+                                        type="button"
+                                        class="cart-stepper__btn"
+                                        [attr.aria-label]="'Adicionar uma unidade de ' + item.productName"
+                                        (click)="inc(item)"
+                                    >
+                                        +
+                                    </button>
+                                </div>
+                                <span class="cart__line">{{ subtotal(item.unitPrice, item.quantity) }}</span>
+                                <button
+                                    type="button"
+                                    class="cart__remove"
+                                    [attr.aria-label]="'Remover ' + item.productName"
+                                    (click)="removeItem(item.productId)"
+                                >
+                                    Remover
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                </section>
 
-        <pz-panel heading="Finalizar">
-            @if (!hasLink()) {
-                <p class="cart__notice pz-small" role="status">
-                    Complete seu cadastro em "Minha conta" antes de finalizar o pedido.
-                </p>
-                <a routerLink="/minha-conta"><pz-button variant="ghost">Ir para Minha conta</pz-button></a>
-            } @else {
-                <div class="cart__checkout">
-                    <label class="cart__field">
-                        <span class="pz-small">Como deseja receber?</span>
-                        <select class="cart__select" (change)="onTypeChange($event)">
-                            <option
-                                [value]="DeliveryType.ENTREGA"
-                                [selected]="deliveryType() === DeliveryType.ENTREGA"
+                @if (hasLink()) {
+                    <section class="cart-card">
+                        <h2 class="pz-title-3 cart-card__title">Como você quer receber?</h2>
+                        <div class="cart-options">
+                            <button
+                                type="button"
+                                class="cart-option"
+                                [class.cart-option--active]="deliveryType() === DeliveryType.ENTREGA"
+                                [attr.aria-pressed]="deliveryType() === DeliveryType.ENTREGA"
+                                (click)="setType(DeliveryType.ENTREGA)"
                             >
-                                Entrega
-                            </option>
-                            <option
-                                [value]="DeliveryType.RETIRADA"
-                                [selected]="deliveryType() === DeliveryType.RETIRADA"
+                                <span class="cart-option__title">Entrega</span>
+                                <span class="pz-small cart-option__hint">No endereço do cadastro</span>
+                            </button>
+                            <button
+                                type="button"
+                                class="cart-option"
+                                [class.cart-option--active]="deliveryType() === DeliveryType.RETIRADA"
+                                [attr.aria-pressed]="deliveryType() === DeliveryType.RETIRADA"
+                                (click)="setType(DeliveryType.RETIRADA)"
                             >
-                                Retirada
-                            </option>
-                        </select>
-                    </label>
+                                <span class="cart-option__title">Retirar na loja</span>
+                                <span class="pz-small cart-option__hint">Sem endereço</span>
+                            </button>
+                        </div>
 
-                    @if (isDelivery()) {
-                        <label class="cart__field">
-                            <span class="pz-small">Endereço de entrega</span>
-                            <select class="cart__select" (change)="onAddressChange($event)">
-                                <option value="" [selected]="addressId() === ''">Selecione o endereço…</option>
-                                @for (address of addresses(); track address.id) {
-                                    <option [value]="address.id" [selected]="address.id === addressId()">
-                                        {{ address.label }}
-                                    </option>
+                        @if (isDelivery()) {
+                            <label class="cart__field">
+                                <span class="pz-small">Endereço de entrega</span>
+                                <select class="cart__select" (change)="onAddressChange($event)">
+                                    <option value="" [selected]="addressId() === ''">Selecione o endereço…</option>
+                                    @for (address of addresses(); track address.id) {
+                                        <option [value]="address.id" [selected]="address.id === addressId()">
+                                            {{ address.label }}
+                                        </option>
+                                    }
+                                </select>
+                                @if (addressError()) {
+                                    <span class="cart__error pz-small" role="alert">{{ addressError() }}</span>
                                 }
-                            </select>
-                            @if (addressError()) {
-                                <span class="cart__error pz-small" role="alert">{{ addressError() }}</span>
-                            }
-                        </label>
-                    }
+                            </label>
+                        }
+                    </section>
+                }
+            </div>
+
+            <aside class="cart-card cart__summary">
+                @if (!hasLink()) {
+                    <h2 class="pz-title-3 cart-card__title">Quase lá</h2>
+                    <p class="cart__notice pz-small" role="status">
+                        Complete seu cadastro em "Minha conta" antes de finalizar o pedido.
+                    </p>
+                    <a routerLink="/minha-conta"><pz-button variant="ghost">Ir para Minha conta</pz-button></a>
+                } @else {
+                    <h2 class="pz-title-3 cart-card__title">Resumo do pedido</h2>
+                    <div class="cart-summary__row">
+                        <span>Itens</span>
+                        <span>{{ itemCount() }}</span>
+                    </div>
+                    <div class="cart-summary__row cart-summary__row--total">
+                        <span>Total</span>
+                        <strong>{{ total().format() }}</strong>
+                    </div>
 
                     @if (generalError()) {
                         <p class="cart__error pz-small" role="alert">{{ generalError() }}</p>
@@ -88,8 +126,8 @@
                     <pz-button [loading]="submitting()" [disabled]="isEmpty()" (click)="onFinalize()">
                         Finalizar pedido
                     </pz-button>
-                </div>
-            }
-        </pz-panel>
+                }
+            </aside>
+        </div>
     }
 </div>
