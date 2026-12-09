@@ -1,0 +1,107 @@
+.recipe {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-5);
+    max-width: 640px;
+}
+
+.recipe__back {
+    display: inline-block;
+    margin-bottom: var(--pz-space-2);
+    color: var(--pz-text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.recipe__back:hover {
+    color: var(--pz-text);
+}
+
+.recipe__subtitle {
+    margin: var(--pz-space-1) 0 0;
+    color: var(--pz-text-muted);
+}
+
+.recipe__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-1);
+}
+
+.recipe__select,
+.recipe__input {
+    min-height: var(--pz-touch-min);
+    padding: 0 var(--pz-space-3);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 30%, transparent);
+    border-radius: var(--pz-radius-md);
+    background: var(--pz-bg);
+    color: var(--pz-text);
+    font: inherit;
+}
+
+.recipe__muted {
+    color: var(--pz-text-muted);
+}
+
+.recipe__lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-3);
+    padding: var(--pz-space-4);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 12%, transparent);
+    border-radius: var(--pz-radius-lg);
+    background: var(--pz-bg);
+}
+
+.recipe__line {
+    display: grid;
+    grid-template-columns: 1fr 140px auto;
+    gap: var(--pz-space-2);
+    align-items: center;
+}
+
+.recipe__ghost {
+    min-height: var(--pz-touch-min);
+    padding: 0 var(--pz-space-3);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 24%, transparent);
+    border-radius: var(--pz-radius-pill);
+    background: transparent;
+    color: var(--pz-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.recipe__ghost:hover:not(:disabled) {
+    background: var(--pz-bg-subtle);
+}
+
+.recipe__ghost:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.recipe__add {
+    align-self: flex-start;
+}
+
+.recipe__error {
+    margin: 0;
+    padding: var(--pz-space-3) var(--pz-space-4);
+    border-radius: var(--pz-radius-md);
+    background: var(--pz-danger-soft);
+    color: var(--pz-danger-ink);
+}
+
+.recipe__notice {
+    margin: 0;
+    padding: var(--pz-space-3) var(--pz-space-4);
+    border-radius: var(--pz-radius-md);
+    background: var(--pz-success-soft);
+    color: var(--pz-success-ink);
+}
+
+.recipe__actions {
+    display: flex;
+    justify-content: flex-end;
+}

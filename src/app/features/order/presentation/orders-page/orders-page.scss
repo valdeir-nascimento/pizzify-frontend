@@ -17,6 +17,118 @@
     color: var(--pz-text-muted);
 }
 
+.board-card__consume {
+    flex: 1 1 7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--pz-touch-min);
+    padding: var(--pz-space-2) var(--pz-space-3);
+    border: 1px solid color-mix(in srgb, var(--pz-text-muted) 24%, transparent);
+    border-radius: var(--pz-radius-pill);
+    background: transparent;
+    color: var(--pz-text);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+}
+
+.board-card__consume:hover:not(:disabled) {
+    background: var(--pz-bg-subtle);
+}
+
+.board-card__consume:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.board-card__consume:focus-visible {
+    outline: none;
+    box-shadow: var(--pz-focus-ring);
+}
+
+.consume-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--pz-space-4);
+    background: color-mix(in srgb, var(--pz-ink-strong) 45%, transparent);
+    z-index: 20;
+}
+
+.consume-overlay__backdrop {
+    position: absolute;
+    inset: 0;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.consume-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-3);
+    width: min(460px, 100%);
+    padding: var(--pz-space-5);
+    border-radius: var(--pz-radius-xl);
+    background: var(--pz-bg);
+    box-shadow: var(--pz-shadow-lg);
+}
+
+.consume-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pz-space-2);
+}
+
+.consume-panel__close {
+    min-height: var(--pz-touch-min);
+    padding: 0 var(--pz-space-3);
+    border: none;
+    background: transparent;
+    color: var(--pz-text-muted);
+    font: inherit;
+    cursor: pointer;
+}
+
+.consume-panel__lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.consume-panel__line {
+    display: flex;
+    align-items: center;
+    gap: var(--pz-space-3);
+}
+
+.consume-panel__line--ignored {
+    color: var(--pz-text-muted);
+}
+
+.consume-panel__thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--pz-radius-md);
+    background: var(--pz-bg-subtle);
+}
+
 .orders__tools {
     display: flex;
     align-items: flex-end;
@@ -174,16 +286,30 @@
 
 .board-card__foot {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--pz-space-2);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--pz-space-3);
     padding-top: var(--pz-space-3);
     border-top: 1px solid var(--pz-bg-subtle);
 }
 
 .board-card__total {
+    align-self: flex-start;
     font-weight: 800;
     color: var(--pz-ink-strong);
+}
+
+/* Grupo de ações: empilha os primários (full-width) e deixa o par de baixa lado a lado. */
+.board-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pz-space-2);
+}
+
+.board-card__consume-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pz-space-2);
 }
 
 /* ---- Estados ---- */

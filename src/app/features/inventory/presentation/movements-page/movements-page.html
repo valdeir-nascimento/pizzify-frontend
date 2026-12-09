@@ -1,0 +1,66 @@
+<div class="movements">
+    <header class="movements__head">
+        <div>
+            <a class="movements__back" routerLink="/admin/estoque">← Voltar ao estoque</a>
+            <h1 class="pz-title-2">Histórico de movimentações</h1>
+        </div>
+    </header>
+
+    <div class="movements__filters">
+        <label class="movements__filter">
+            <span class="pz-small">Tipo</span>
+            <select class="movements__select" (change)="onTypeChange($event)">
+                <option value="ALL">Todos</option>
+                @for (t of typeOptions; track t) {
+                    <option [value]="t">{{ typeLabel(t) }}</option>
+                }
+            </select>
+        </label>
+        <label class="movements__filter">
+            <span class="pz-small">De</span>
+            <input class="movements__input" type="date" [value]="from()" (change)="onFromChange($event)" />
+        </label>
+        <label class="movements__filter">
+            <span class="pz-small">Até</span>
+            <input class="movements__input" type="date" [value]="to()" (change)="onToChange($event)" />
+        </label>
+    </div>
+
+    @if (generalError()) {
+        <p class="movements__error pz-small" role="alert">{{ generalError() }}</p>
+    }
+
+    @if (loading()) {
+        <p class="pz-small">Carregando…</p>
+    } @else if (isEmpty()) {
+        <section class="movements-empty">
+            <span class="movements-empty__glyph" aria-hidden="true">🗒️</span>
+            <p class="pz-small">Nenhuma movimentação no período.</p>
+        </section>
+    } @else {
+        <div class="movements__table-wrap">
+            <table class="movements__table">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Tipo</th>
+                        <th>Quantidade</th>
+                        <th>Motivo</th>
+                        <th>Origem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (movement of movements(); track movement.id) {
+                        <tr>
+                            <td>{{ when(movement.occurredAt) }}</td>
+                            <td>{{ typeLabel(movement.type) }}</td>
+                            <td class="movements__qty">{{ signed(movement) }}</td>
+                            <td class="movements__muted">{{ movement.reason ?? '—' }}</td>
+                            <td class="movements__muted">{{ origin(movement) }}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

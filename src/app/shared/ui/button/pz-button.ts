@@ -8,6 +8,7 @@ export type PzButtonSize = 'sm' | 'md';
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './pz-button.html',
     styleUrl: './pz-button.scss',
+    host: { '[class.pz-button--block]': 'block()' },
 })
 export class PzButton {
     readonly variant = input<PzButtonVariant>('primary');
@@ -15,4 +16,6 @@ export class PzButton {
     readonly disabled = input(false);
     readonly loading = input(false);
     readonly type = input<'button' | 'submit' | 'reset'>('button');
+    /** Ocupa toda a largura disponível (como o `pz-btn-block` do protótipo). */
+    readonly block = input(false);
 }

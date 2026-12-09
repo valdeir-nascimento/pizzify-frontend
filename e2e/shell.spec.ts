@@ -21,17 +21,16 @@ test.describe('Shell e superfícies', () => {
     await expect(page.getByRole('link', { name: 'Pizzify' })).toBeVisible();
   });
 
-  test('o tema é preservado ao navegar entre páginas', async ({ page }) => {
+  test('o tema é sempre claro e preservado ao navegar entre páginas', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: /tema/i }).click();
     const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    expect(theme).toBe('dark');
+    expect(theme).toBe('light');
 
     await page.getByRole('link', { name: 'UI Kit' }).first().click();
     const themeAfter = await page.evaluate(() =>
       document.documentElement.getAttribute('data-theme'),
     );
-    expect(themeAfter).toBe('dark');
+    expect(themeAfter).toBe('light');
   });
 
   test('a superfície do Painel exige sessão com papel de equipe', async ({ page }) => {

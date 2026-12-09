@@ -39,7 +39,10 @@ export class AdminLayout {
             );
         }
         if (this.session.hasAnyRole([Role.COZINHA, Role.GERENTE, Role.ADMINISTRADOR])) {
-            items.push({ label: 'Cozinha', path: '/admin/cozinha' });
+            items.push(
+                { label: 'Cozinha', path: '/admin/cozinha' },
+                { label: 'Estoque', path: '/admin/estoque' },
+            );
         }
         if (this.session.hasRole(Role.ADMINISTRADOR)) {
             items.push({ label: 'Contas', path: '/admin/contas' });

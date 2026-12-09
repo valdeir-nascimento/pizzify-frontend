@@ -2,6 +2,14 @@
     display: inline-flex;
 }
 
+:host(.pz-button--block) {
+    display: block;
+}
+
+.pz-btn--block {
+    width: 100%;
+}
+
 .pz-btn {
     display: inline-flex;
     align-items: center;

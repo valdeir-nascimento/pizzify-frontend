@@ -1,0 +1,67 @@
+<div class="recipe">
+    <header class="recipe__head">
+        <div>
+            <a class="recipe__back" routerLink="/admin/estoque">← Voltar ao estoque</a>
+            <h1 class="pz-title-2">Fichas técnicas</h1>
+            <p class="pz-small recipe__subtitle">Defina os insumos consumidos por unidade de cada produto.</p>
+        </div>
+    </header>
+
+    @if (generalError()) {
+        <p class="recipe__error pz-small" role="alert">{{ generalError() }}</p>
+    }
+
+    <label class="recipe__field">
+        <span class="pz-small">Produto</span>
+        <select class="recipe__select" (change)="onProductChange($event)">
+            <option value="">Selecione um produto…</option>
+            @for (product of products(); track product.id) {
+                <option [value]="product.id">{{ product.name }}</option>
+            }
+        </select>
+    </label>
+
+    @if (selectedProductId()) {
+        @if (recipeLoaded() && !hasRecipe() && lines().length === 0) {
+            <p class="pz-small recipe__muted">Este produto ainda não tem ficha definida.</p>
+        }
+
+        <section class="recipe__lines">
+            @for (line of lines(); track $index) {
+                <div class="recipe__line">
+                    <select class="recipe__select" [value]="line.stockItemId" (change)="updateLineItem($index, $event)">
+                        <option value="">Insumo…</option>
+                        @for (item of stockItems(); track item.id) {
+                            <option [value]="item.id">{{ item.name }} ({{ unitAbbrev(item.unit) }})</option>
+                        }
+                    </select>
+                    <input
+                        class="recipe__input"
+                        type="number"
+                        min="0"
+                        step="0.001"
+                        placeholder="Qtd por unidade"
+                        [value]="line.quantityPerUnit"
+                        (input)="updateLineQty($index, $event)"
+                    />
+                    <button type="button" class="recipe__ghost" (click)="removeLine($index)" aria-label="Remover linha">✕</button>
+                </div>
+            }
+
+            <button type="button" class="recipe__ghost recipe__add" [disabled]="!canAddLine()" (click)="addLine()">
+                + Adicionar insumo
+            </button>
+        </section>
+
+        @if (formError()) {
+            <p class="recipe__error pz-small" role="alert">{{ formError() }}</p>
+        }
+        @if (savedNotice()) {
+            <p class="recipe__notice pz-small" role="status">{{ savedNotice() }}</p>
+        }
+
+        <div class="recipe__actions">
+            <pz-button [loading]="saving()" (click)="save()">Salvar ficha</pz-button>
+        </div>
+    }
+</div>

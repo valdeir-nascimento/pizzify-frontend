@@ -1,54 +1,31 @@
 import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'light';
 
-const STORAGE_KEY = 'pizzify.theme';
-
+/**
+ * Tema do produto: SOMENTE claro (decisão do usuário). O serviço mantém a API
+ * (`mode`/`set`/`toggle`) por compatibilidade, mas sempre aplica e reporta 'light'.
+ */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
     private readonly document = inject(DOCUMENT);
-    private readonly _mode = signal<ThemeMode>(this.readInitial());
+    private readonly _mode = signal<ThemeMode>('light');
 
     readonly mode = this._mode.asReadonly();
 
     constructor() {
-        this.apply(this._mode());
+        this.apply();
     }
 
-    set(mode: ThemeMode): void {
-        this._mode.set(mode);
-        this.apply(mode);
-        this.persist(mode);
+    set(): void {
+        this.apply();
     }
 
     toggle(): void {
-        this.set(this._mode() === 'light' ? 'dark' : 'light');
+        this.apply();
     }
 
-    private apply(mode: ThemeMode): void {
-        this.document.documentElement.setAttribute('data-theme', mode);
-    }
-
-    private persist(mode: ThemeMode): void {
-        this.storage?.setItem(STORAGE_KEY, mode);
-    }
-
-    private readInitial(): ThemeMode {
-        const stored = this.storage?.getItem(STORAGE_KEY);
-        if (stored === 'light' || stored === 'dark') {
-            return stored;
-        }
-        const prefersDark =
-            typeof this.document.defaultView?.matchMedia === 'function' &&
-            this.document.defaultView.matchMedia('(prefers-color-scheme: dark)').matches;
-        return prefersDark ? 'dark' : 'light';
-    }
-
-    private get storage(): Storage | null {
-        try {
-            return this.document.defaultView?.localStorage ?? null;
-        } catch {
-            return null;
-        }
+    private apply(): void {
+        this.document.documentElement.setAttribute('data-theme', 'light');
     }
 }

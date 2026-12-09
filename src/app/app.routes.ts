@@ -2,15 +2,7 @@ import { Routes } from '@angular/router';
 import { requireRoles } from '@core/auth/role.guard';
 import { Role } from '@core/auth/role';
 
-/**
- * Rotas do shell: uma superfície por raiz, com layout e carregamento sob demanda
- * (loadComponent/loadChildren → chunks por superfície/domínio). Curinga → not-found
- * dentro do layout. Os domínios 015–027 registram suas rotas lazy na superfície adequada.
- */
 export const routes: Routes = [
-    // Superfícies específicas ANTES da raiz do Cliente (que, por ter caminho vazio + curinga,
-    // casa como prefixo e engoliria /admin e /entregador se viesse primeiro).
-    // Superfície do Painel administrativo (equipe/admin)
     {
         path: 'admin',
         canActivate: [requireRoles(Role.ADMINISTRADOR, Role.GERENTE, Role.ATENDENTE, Role.COZINHA)],
@@ -55,6 +47,13 @@ export const routes: Routes = [
                 canActivate: [requireRoles(Role.COZINHA, Role.GERENTE, Role.ADMINISTRADOR)],
                 loadChildren: () =>
                     import('@features/kitchen/kitchen.routes').then((m) => m.kitchenAdminRoutes),
+            },
+            {
+                // Estoque & insumos: gestão operacional (cozinha/gerência/administração).
+                path: 'estoque',
+                canActivate: [requireRoles(Role.COZINHA, Role.GERENTE, Role.ADMINISTRADOR)],
+                loadChildren: () =>
+                    import('@features/inventory/inventory.routes').then((m) => m.inventoryAdminRoutes),
             },
             {
                 path: '**',

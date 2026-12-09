@@ -39,34 +39,6 @@
     color-scheme: light;
 }
 
-:root[data-theme='dark'] {
-    --pz-brand: #ff5468;
-    --pz-brand-hover: #ff7685;
-    --pz-brand-soft: #3a1219;
-    --pz-brand-ink: #ff8a97;
-    --pz-on-brand: #fff;
-    --pz-success: #3ad08a;
-    --pz-success-soft: #0f2a1d;
-    --pz-success-ink: #5fdca0;
-    --pz-warning: #fb3;
-    --pz-warning-soft: #33280c;
-    --pz-warning-ink: #ffcf66;
-    --pz-danger: #ff5468;
-    --pz-danger-soft: #3a1414;
-    --pz-danger-ink: #ff8f87;
-    --pz-bg: #0f0f12;
-    --pz-bg-subtle: #16161b;
-    --pz-text: #f4f4f6;
-    --pz-text-muted: #a8a8b3;
-    --pz-ink-strong: #f4f4f6;
-    --pz-shadow-sm: 0 1px 2px rgb(0 0 0 / 50%);
-    --pz-shadow-md: 0 8px 24px rgb(0 0 0 / 55%);
-    --pz-shadow-lg: 0 24px 64px rgb(0 0 0 / 65%);
-    --pz-focus-ring: 0 0 0 2px #0f0f12, 0 0 0 4px #ff5468;
-
-    color-scheme: dark;
-}
-
 // Tokens independentes de tema (escala), do protótipo
 :root {
     --pz-space-1: 4px;
@@ -88,4 +60,10 @@
 
     // Alvo de toque mínimo (acessibilidade)
     --pz-touch-min: 44px;
+
+    // Superfície decorativa (hero/brand do protótipo) — SEMPRE escura nos dois temas,
+    // como a foto do protótipo; a pill da logo é sempre clara sobre ela.
+    --pz-decor-surface: #16161a;
+    --pz-decor-chip: #fff;
+    --pz-decor-chip-ink: #16161a;
 }

@@ -58,3 +58,19 @@ export interface ProductOptionView {
     readonly name: string;
     readonly price: Money;
 }
+
+/** Linha do consumo de estoque de um pedido (baixa por pedido, feature 025/011). */
+export interface ConsumptionLineView {
+    readonly productId: string;
+    readonly stockItemId: string | null;
+    readonly quantity: number | null;
+    readonly ignored: boolean;
+}
+
+/** Snapshot da baixa de estoque de um pedido (ACL de escrita/leitura do inventory). */
+export interface ConsumptionView {
+    readonly id: string;
+    readonly orderId: string;
+    readonly consumedAt: string;
+    readonly lines: readonly ConsumptionLineView[];
+}

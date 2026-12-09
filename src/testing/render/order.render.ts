@@ -8,13 +8,17 @@ import { CustomersLookupGateway } from '@features/order/application/ports/custom
 import { AddressesLookupGateway } from '@features/order/application/ports/addresses-lookup.gateway';
 import { ProductsLookupGateway } from '@features/order/application/ports/products-lookup.gateway';
 import { KitchenDispatchGateway } from '@features/order/application/ports/kitchen-dispatch.gateway';
+import { InventoryConsumptionGateway } from '@features/order/application/ports/inventory-consumption.gateway';
 import { OrdersHttpGateway } from '@features/order/infrastructure/orders-http.gateway';
 import { CustomersLookupHttpGateway } from '@features/order/infrastructure/customers-lookup-http.gateway';
 import { AddressesLookupHttpGateway } from '@features/order/infrastructure/addresses-lookup-http.gateway';
 import { ProductsLookupHttpGateway } from '@features/order/infrastructure/products-lookup-http.gateway';
 import { KitchenDispatchHttpGateway } from '@features/order/infrastructure/kitchen-dispatch-http.gateway';
+import { InventoryConsumptionHttpGateway } from '@features/order/infrastructure/inventory-consumption-http.gateway';
 import { PlaceOrderUseCase } from '@features/order/application/place-order/place-order.use-case';
 import { DispatchToKitchenUseCase } from '@features/order/application/dispatch-to-kitchen/dispatch-to-kitchen.use-case';
+import { ConsumeStockUseCase } from '@features/order/application/consume-stock/consume-stock.use-case';
+import { GetConsumptionUseCase } from '@features/order/application/get-consumption/get-consumption.use-case';
 import { ListOrdersUseCase } from '@features/order/application/list-orders/list-orders.use-case';
 import { GetOrderUseCase } from '@features/order/application/get-order/get-order.use-case';
 import { AdvanceOrderUseCase } from '@features/order/application/advance-order/advance-order.use-case';
@@ -47,8 +51,11 @@ export function orderProviders() {
         { provide: AddressesLookupGateway, useClass: AddressesLookupHttpGateway },
         { provide: ProductsLookupGateway, useClass: ProductsLookupHttpGateway },
         { provide: KitchenDispatchGateway, useClass: KitchenDispatchHttpGateway },
+        { provide: InventoryConsumptionGateway, useClass: InventoryConsumptionHttpGateway },
         PlaceOrderUseCase,
         DispatchToKitchenUseCase,
+        ConsumeStockUseCase,
+        GetConsumptionUseCase,
         ListOrdersUseCase,
         GetOrderUseCase,
         AdvanceOrderUseCase,

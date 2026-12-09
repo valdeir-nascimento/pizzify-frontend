@@ -5,12 +5,11 @@ import { SessionStore } from '@core/auth/session-store';
 import { ACCESS_ROUTE } from '@core/auth/auth-routes';
 import { PzNav, PzNavItem } from '../nav/pz-nav';
 import { PzToast } from '../toast/pz-toast';
-import { ThemeService } from '../theme/theme-service';
 
 /**
- * Cromo comum das superfícies: cabeçalho (marca + navegação + alternância de tema),
- * barra de carregamento global, área de conteúdo projetada e pilha de toasts.
- * Reflete a sessão (portador atual + sair) e preserva o tema entre superfícies.
+ * Cromo comum das superfícies: cabeçalho (marca + navegação), barra de carregamento
+ * global, área de conteúdo projetada e pilha de toasts. Reflete a sessão (portador
+ * atual + sair). Tema do produto é somente claro.
  */
 @Component({
     selector: 'pz-app-shell',
@@ -29,7 +28,6 @@ export class PzAppShell {
     readonly roleTag = input('');
 
     readonly loading = inject(LoadingService);
-    readonly theme = inject(ThemeService);
     readonly session = inject(SessionStore);
     private readonly router = inject(Router);
 

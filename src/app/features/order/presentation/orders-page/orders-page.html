@@ -26,6 +26,10 @@
         <p class="orders__notice pz-small" role="status">{{ dispatchNotice() }}</p>
     }
 
+    @if (consumeNotice()) {
+        <p class="orders__notice pz-small" role="status">{{ consumeNotice() }}</p>
+    }
+
     @if (loading()) {
         <p class="pz-small">Carregando…</p>
     } @else if (isEmpty()) {
@@ -60,24 +64,50 @@
                                     </a>
                                     <div class="board-card__foot">
                                         <span class="board-card__total">{{ order.total.format() }}</span>
-                                        @if (canAdvance(order)) {
-                                            <pz-button
-                                                size="sm"
-                                                [loading]="busyId() === order.id"
-                                                (click)="advance(order)"
-                                            >
-                                                {{ actionLabel(order) }} →
-                                            </pz-button>
-                                        }
-                                        @if (canDispatch(order)) {
-                                            <pz-button
-                                                size="sm"
-                                                variant="outline"
-                                                [loading]="busyId() === order.id"
-                                                (click)="dispatch(order)"
-                                            >
-                                                Enviar para a cozinha
-                                            </pz-button>
+                                        @if (hasActions(order)) {
+                                            <div class="board-card__actions">
+                                                @if (canAdvance(order)) {
+                                                    <pz-button
+                                                        size="sm"
+                                                        [block]="true"
+                                                        [loading]="busyId() === order.id"
+                                                        (click)="advance(order)"
+                                                    >
+                                                        {{ actionLabel(order) }} →
+                                                    </pz-button>
+                                                }
+                                                @if (canDispatch(order)) {
+                                                    <pz-button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        [block]="true"
+                                                        [loading]="busyId() === order.id"
+                                                        (click)="dispatch(order)"
+                                                    >
+                                                        Enviar para a cozinha
+                                                    </pz-button>
+                                                }
+                                                @if (canConsume(order)) {
+                                                    <div class="board-card__consume-group">
+                                                        <button
+                                                            type="button"
+                                                            class="board-card__consume"
+                                                            [disabled]="busyId() === order.id"
+                                                            (click)="consume(order)"
+                                                        >
+                                                            Dar baixa no estoque
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            class="board-card__consume"
+                                                            [disabled]="busyId() === order.id"
+                                                            (click)="viewConsumption(order)"
+                                                        >
+                                                            Ver consumo
+                                                        </button>
+                                                    </div>
+                                                }
+                                            </div>
                                         }
                                     </div>
                                 </article>
@@ -86,6 +116,32 @@
                     </ul>
                 </section>
             }
+        </div>
+    }
+
+    @if (consumption(); as snapshot) {
+        <div class="consume-overlay">
+            <button type="button" class="consume-overlay__backdrop" aria-label="Fechar" (click)="closeConsumption()"></button>
+            <section class="consume-panel">
+                <header class="consume-panel__head">
+                    <h2 class="pz-title-3">Consumo do pedido #{{ shortId(snapshot.orderId) }}</h2>
+                    <button type="button" class="consume-panel__close" (click)="closeConsumption()" aria-label="Fechar">✕</button>
+                </header>
+                <ul class="consume-panel__lines">
+                    @for (line of snapshot.lines; track line.productId) {
+                        <li class="consume-panel__line" [class.consume-panel__line--ignored]="line.ignored">
+                            <span class="consume-panel__thumb" aria-hidden="true">🍕</span>
+                            <span class="consume-panel__text">
+                                @if (line.ignored) {
+                                    Produto #{{ line.productId.slice(0, 6) }} — ignorado (sem ficha técnica)
+                                } @else {
+                                    Insumo #{{ (line.stockItemId ?? '').slice(0, 6) }} — {{ line.quantity }}
+                                }
+                            </span>
+                        </li>
+                    }
+                </ul>
+            </section>
         </div>
     }
 </div>

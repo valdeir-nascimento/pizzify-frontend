@@ -3,6 +3,7 @@
     [disabled]="disabled() || loading()"
     [attr.aria-busy]="loading() ? 'true' : null"
     [class]="'pz-btn pz-btn--' + variant() + ' pz-btn--' + size()"
+    [class.pz-btn--block]="block()"
 >
     @if (loading()) {
         <span class="pz-btn__spinner" aria-hidden="true"></span>

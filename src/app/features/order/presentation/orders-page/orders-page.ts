@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PzButton } from '@shared/ui/button/pz-button';
-import { CustomerOptionView, OrderView } from '../../application/common/views';
+import { ConsumptionView, CustomerOptionView, OrderView } from '../../application/common/views';
 import { OrderStatus } from '../../domain/order-status';
 import { DeliveryType } from '../../domain/delivery-type';
 import { OrderLifecycle } from '../../domain/order-lifecycle';
@@ -11,6 +11,10 @@ import { AdvanceOrderCommand } from '../../application/advance-order/advance-ord
 import { AdvanceOrderUseCase } from '../../application/advance-order/advance-order.use-case';
 import { DispatchToKitchenCommand } from '../../application/dispatch-to-kitchen/dispatch-to-kitchen.command';
 import { DispatchToKitchenUseCase } from '../../application/dispatch-to-kitchen/dispatch-to-kitchen.use-case';
+import { ConsumeStockCommand } from '../../application/consume-stock/consume-stock.command';
+import { ConsumeStockUseCase } from '../../application/consume-stock/consume-stock.use-case';
+import { GetConsumptionQuery } from '../../application/get-consumption/get-consumption.query';
+import { GetConsumptionUseCase } from '../../application/get-consumption/get-consumption.use-case';
 import { ListActiveCustomersUseCase } from '../../application/lookups/list-active-customers.use-case';
 import { deliveryTypeLabel, orderStatusLabel } from '../order-labels';
 
@@ -40,6 +44,8 @@ export class OrdersPage implements OnInit {
     private readonly listOrders = inject(ListOrdersUseCase);
     private readonly advanceOrder = inject(AdvanceOrderUseCase);
     private readonly dispatchToKitchen = inject(DispatchToKitchenUseCase);
+    private readonly consumeStock = inject(ConsumeStockUseCase);
+    private readonly getConsumption = inject(GetConsumptionUseCase);
     private readonly listCustomers = inject(ListActiveCustomersUseCase);
 
     readonly statusLabel = orderStatusLabel;
@@ -52,6 +58,9 @@ export class OrdersPage implements OnInit {
     readonly busyId = signal<string | null>(null);
     readonly generalError = signal('');
     readonly dispatchNotice = signal('');
+    readonly consumeNotice = signal('');
+    readonly consumption = signal<ConsumptionView | null>(null);
+    readonly consumptionOrderId = signal('');
 
     // Agrupa os pedidos em colunas por status (quadro kanban).
     readonly board = computed<readonly BoardColumn[]>(() => {
@@ -95,12 +104,14 @@ export class OrdersPage implements OnInit {
         void this.reload();
     }
 
-    /** Pode avançar pela trilha do tipo (entrega × retirada)? */
     canAdvance(order: OrderView): boolean {
         return OrderLifecycle.podeAvancar(order.status, order.deliveryType);
     }
 
-    /** Rótulo da ação de avanço conforme o estado atual. */
+    hasActions(order: OrderView): boolean {
+        return this.canAdvance(order) || this.canDispatch(order) || this.canConsume(order);
+    }
+
     actionLabel(order: OrderView): string {
         switch (order.status) {
             case OrderStatus.RECEBIDO:
@@ -112,7 +123,6 @@ export class OrdersPage implements OnInit {
         }
     }
 
-    /** Horário curto (HH:MM) a partir do carimbo de criação. */
     time(createdAt: string): string {
         const date = new Date(createdAt);
         return Number.isNaN(date.getTime())
@@ -149,7 +159,6 @@ export class OrdersPage implements OnInit {
         );
     }
 
-    /** Pedido em preparo pode ser enviado à cozinha (o backend só abre comanda nesse estado). */
     canDispatch(order: OrderView): boolean {
         return order.status === OrderStatus.EM_PREPARO;
     }
@@ -167,6 +176,54 @@ export class OrdersPage implements OnInit {
                     notification.errors[0]?.message ?? 'Não foi possível enviar para a cozinha.',
                 ),
         );
+    }
+
+    canConsume(order: OrderView): boolean {
+        return order.status !== OrderStatus.RECEBIDO && order.status !== OrderStatus.CANCELADO;
+    }
+
+    async consume(order: OrderView): Promise<void> {
+        this.busyId.set(order.id);
+        this.consumeNotice.set('');
+        this.generalError.set('');
+        const result = await this.consumeStock.execute(ConsumeStockCommand.of(order.id));
+        this.busyId.set(null);
+        result.fold(
+            (view) => {
+                this.consumeNotice.set(`Baixa de estoque registrada para o pedido #${this.shortId(order.id)}.`);
+                this.consumption.set(view);
+                this.consumptionOrderId.set(order.id);
+            },
+            (notification) =>
+                this.generalError.set(
+                    notification.errors[0]?.message ?? 'Não foi possível dar baixa no estoque.',
+                ),
+        );
+    }
+
+    async viewConsumption(order: OrderView): Promise<void> {
+        this.busyId.set(order.id);
+        this.generalError.set('');
+        this.consumeNotice.set('');
+        const result = await this.getConsumption.execute(GetConsumptionQuery.of(order.id));
+        this.busyId.set(null);
+        result.fold(
+            (view) => {
+                if (view) {
+                    this.consumption.set(view);
+                    this.consumptionOrderId.set(order.id);
+                } else {
+                    this.consumeNotice.set(`Pedido #${this.shortId(order.id)} ainda não teve baixa de estoque.`);
+                }
+            },
+            (notification) =>
+                this.generalError.set(notification.errors[0]?.message ?? 'Não foi possível consultar o consumo.'),
+        );
+    }
+
+    closeConsumption(): void {
+        this.consumption.set(null);
+        this.consumptionOrderId.set('');
     }
 
     customerName(id: string): string {

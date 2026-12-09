@@ -28,16 +28,6 @@
             </nav>
 
             <div class="shell__sidefoot">
-                <button
-                    class="shell__theme"
-                    type="button"
-                    [attr.aria-label]="
-                        theme.mode() === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
-                    "
-                    (click)="theme.toggle()"
-                >
-                    {{ theme.mode() === 'dark' ? '☀' : '☾' }}
-                </button>
                 @if (session.isAuthenticated()) {
                     <span class="shell__user" title="Portador autenticado">
                         {{ session.principal()?.displayName }}
@@ -55,16 +45,6 @@
                 {{ brand() }}
             </a>
             <pz-nav [items]="navItems()" />
-            <button
-                class="shell__theme"
-                type="button"
-                [attr.aria-label]="
-                    theme.mode() === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
-                "
-                (click)="theme.toggle()"
-            >
-                {{ theme.mode() === 'dark' ? '☀' : '☾' }}
-            </button>
             @if (session.isAuthenticated()) {
                 <span class="shell__user" title="Portador autenticado">
                     {{ session.principal()?.displayName }}

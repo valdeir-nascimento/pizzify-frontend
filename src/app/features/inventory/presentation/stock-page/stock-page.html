@@ -1,0 +1,204 @@
+<div class="stock">
+    <header class="stock__head">
+        <div>
+            <h1 class="pz-title-2">Estoque</h1>
+            <p class="pz-small stock__subtitle">Controle os insumos e o saldo da pizzaria.</p>
+        </div>
+        <pz-button (click)="openCreate()">Novo insumo</pz-button>
+    </header>
+
+    <div class="stock__filters">
+        <label class="stock__filter">
+            <span class="pz-small">Situação</span>
+            <select class="stock__select" (change)="onStatusChange($event)">
+                <option value="ALL">Todos</option>
+                <option value="ATIVO">Ativos</option>
+                <option value="INATIVO">Inativos</option>
+            </select>
+        </label>
+        <label class="stock__filter stock__filter--grow">
+            <span class="pz-small">Buscar por nome</span>
+            <input
+                class="stock__input"
+                type="search"
+                placeholder="ex.: muçarela"
+                [value]="nameFilter()"
+                (input)="onNameInput($event)"
+                (keyup.enter)="applyNameFilter()"
+            />
+        </label>
+        <button type="button" class="stock__ghost" (click)="applyNameFilter()">Filtrar</button>
+    </div>
+
+    @if (hasLow()) {
+        <section class="stock__alert" role="status">
+            <strong>{{ lowStock().length }}</strong>
+            {{ lowStock().length === 1 ? 'insumo abaixo do mínimo' : 'insumos abaixo do mínimo' }}:
+            {{ lowNames() }} {{ lowStock().length === 1 ? 'precisa' : 'precisam' }} de reposição.
+        </section>
+    }
+
+    @if (generalError()) {
+        <p class="stock__error pz-small" role="alert">{{ generalError() }}</p>
+    }
+
+    @if (loading()) {
+        <p class="pz-small">Carregando…</p>
+    } @else if (isEmpty()) {
+        <section class="stock-empty">
+            <span class="stock-empty__glyph" aria-hidden="true">📦</span>
+            <p class="pz-small">Nenhum insumo por aqui.</p>
+        </section>
+    } @else {
+        <div class="stock__table-wrap">
+            <table class="stock__table">
+                <thead>
+                    <tr>
+                        <th>Insumo</th>
+                        <th>Em estoque</th>
+                        <th>Mínimo</th>
+                        <th>Situação</th>
+                        <th class="stock__col-actions"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (item of items(); track item.id) {
+                        <tr [class.stock__row--inactive]="item.status === 'INATIVO'">
+                            <td class="stock__name">
+                                {{ item.name }}
+                                @if (item.status === 'INATIVO') {
+                                    <span class="stock__tag">Inativo</span>
+                                }
+                            </td>
+                            <td>{{ qty(item.currentQuantity) }} {{ unitAbbrev(item.unit) }}</td>
+                            <td class="stock__muted">{{ qty(item.minimumQuantity) }} {{ unitAbbrev(item.unit) }}</td>
+                            <td>
+                                <span class="stock__badge" [class]="'stock__badge--' + situationToneFor(item)">
+                                    {{ situationLabelFor(item) }}
+                                </span>
+                            </td>
+                            <td class="stock__actions">
+                                <button
+                                    type="button"
+                                    class="stock__ghost"
+                                    [disabled]="item.status === 'INATIVO'"
+                                    (click)="openMovement(item, movementTypes[0])"
+                                >
+                                    + Entrada
+                                </button>
+                                <a class="stock__ghost" [routerLink]="[item.id, 'movimentacoes']">Histórico</a>
+                                <button type="button" class="stock__ghost" (click)="openAdjust(item)">Ajustar</button>
+                                <button type="button" class="stock__ghost" (click)="openEdit(item)">Editar</button>
+                                <button
+                                    type="button"
+                                    class="stock__ghost"
+                                    [disabled]="busyId() === item.id"
+                                    (click)="toggleStatus(item)"
+                                >
+                                    {{ item.status === 'ATIVO' ? 'Inativar' : 'Ativar' }}
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (mode() !== 'none') {
+        <div class="stock__overlay">
+            <button type="button" class="stock__backdrop" aria-label="Fechar" (click)="closeForm()"></button>
+            <section class="stock__panel">
+                @if (mode() === 'create' || mode() === 'edit') {
+                    <h2 class="pz-title-3">{{ mode() === 'create' ? 'Novo insumo' : 'Editar insumo' }}</h2>
+                    <label class="stock__field">
+                        <span class="pz-small">Nome</span>
+                        <input class="stock__input" [value]="fName()" (input)="fName.set($any($event.target).value)" />
+                    </label>
+                    <label class="stock__field">
+                        <span class="pz-small">Unidade</span>
+                        <select class="stock__select" [value]="fUnit()" (change)="fUnit.set($any($event.target).value)">
+                            @for (u of unitOptions; track u) {
+                                <option [value]="u">{{ unitLabel(u) }}</option>
+                            }
+                        </select>
+                    </label>
+                    <label class="stock__field">
+                        <span class="pz-small">Quantidade mínima</span>
+                        <input
+                            class="stock__input"
+                            type="number"
+                            min="0"
+                            step="0.001"
+                            [value]="fMin()"
+                            (input)="fMin.set($any($event.target).value)"
+                        />
+                    </label>
+                    @if (formError()) {
+                        <p class="stock__error pz-small" role="alert">{{ formError() }}</p>
+                    }
+                    <div class="stock__panel-actions">
+                        <pz-button variant="ghost" (click)="closeForm()">Cancelar</pz-button>
+                        <pz-button [loading]="busyId() !== null" (click)="submitItem()">Salvar</pz-button>
+                    </div>
+                } @else if (mode() === 'movement') {
+                    <h2 class="pz-title-3">Movimentar · {{ selected()?.name }}</h2>
+                    <label class="stock__field">
+                        <span class="pz-small">Tipo</span>
+                        <select class="stock__select" [value]="fMovementType()" (change)="fMovementType.set($any($event.target).value)">
+                            @for (t of movementTypes; track t) {
+                                <option [value]="t">{{ t === 'ENTRADA' ? 'Entrada' : t === 'SAIDA' ? 'Saída' : 'Perda' }}</option>
+                            }
+                        </select>
+                    </label>
+                    <label class="stock__field">
+                        <span class="pz-small">Quantidade</span>
+                        <input
+                            class="stock__input"
+                            type="number"
+                            min="0"
+                            step="0.001"
+                            [value]="fQty()"
+                            (input)="fQty.set($any($event.target).value)"
+                        />
+                    </label>
+                    <label class="stock__field">
+                        <span class="pz-small">Motivo (opcional)</span>
+                        <input class="stock__input" [value]="fReason()" (input)="fReason.set($any($event.target).value)" />
+                    </label>
+                    @if (formError()) {
+                        <p class="stock__error pz-small" role="alert">{{ formError() }}</p>
+                    }
+                    <div class="stock__panel-actions">
+                        <pz-button variant="ghost" (click)="closeForm()">Cancelar</pz-button>
+                        <pz-button [loading]="busyId() !== null" (click)="submitMovement()">Registrar</pz-button>
+                    </div>
+                } @else if (mode() === 'adjust') {
+                    <h2 class="pz-title-3">Ajustar saldo · {{ selected()?.name }}</h2>
+                    <label class="stock__field">
+                        <span class="pz-small">Quantidade apurada</span>
+                        <input
+                            class="stock__input"
+                            type="number"
+                            min="0"
+                            step="0.001"
+                            [value]="fQty()"
+                            (input)="fQty.set($any($event.target).value)"
+                        />
+                    </label>
+                    <label class="stock__field">
+                        <span class="pz-small">Motivo (opcional)</span>
+                        <input class="stock__input" [value]="fReason()" (input)="fReason.set($any($event.target).value)" />
+                    </label>
+                    @if (formError()) {
+                        <p class="stock__error pz-small" role="alert">{{ formError() }}</p>
+                    }
+                    <div class="stock__panel-actions">
+                        <pz-button variant="ghost" (click)="closeForm()">Cancelar</pz-button>
+                        <pz-button [loading]="busyId() !== null" (click)="submitAdjust()">Ajustar</pz-button>
+                    </div>
+                }
+            </section>
+        </div>
+    }
+</div>

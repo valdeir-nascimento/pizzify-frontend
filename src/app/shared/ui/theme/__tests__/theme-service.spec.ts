@@ -1,40 +1,27 @@
 import { TestBed } from '@angular/core/testing';
 import { ThemeService } from '../theme-service';
 
-describe('ThemeService', () => {
+describe('ThemeService (somente tema claro)', () => {
     beforeEach(() => {
-        localStorage.clear();
         document.documentElement.removeAttribute('data-theme');
         TestBed.configureTestingModule({});
     });
 
-    it('aplica o tema no atributo data-theme e persiste a preferência', () => {
+    it('aplica o tema claro no atributo data-theme ao iniciar', () => {
         const theme = TestBed.inject(ThemeService);
 
-        theme.set('dark');
-
-        expect(theme.mode()).toBe('dark');
-        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-        expect(localStorage.getItem('pizzify.theme')).toBe('dark');
+        expect(theme.mode()).toBe('light');
+        expect(document.documentElement.getAttribute('data-theme')).toBe('light');
     });
 
-    it('alterna entre claro e escuro', () => {
+    it('permanece em claro mesmo ao alternar/definir', () => {
         const theme = TestBed.inject(ThemeService);
-        theme.set('light');
-
-        theme.toggle();
-        expect(theme.mode()).toBe('dark');
 
         theme.toggle();
         expect(theme.mode()).toBe('light');
-    });
 
-    it('restaura a preferência persistida ao iniciar', () => {
-        localStorage.setItem('pizzify.theme', 'dark');
-
-        const theme = TestBed.inject(ThemeService);
-
-        expect(theme.mode()).toBe('dark');
-        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+        theme.set();
+        expect(theme.mode()).toBe('light');
+        expect(document.documentElement.getAttribute('data-theme')).toBe('light');
     });
 });
